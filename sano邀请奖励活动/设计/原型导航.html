@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SANO · 邀请奖励原型导航</title>
+  <link rel="stylesheet" href="源文件/styles.css">
+  <style>
+    body { background: #f4f2fc; }
+    main { width: min(100% - 32px, 1000px); margin: 32px auto; }
+    .intro { padding: clamp(22px, 5vw, 42px); color: white; background: linear-gradient(120deg, #14223f, #432783 85%); border-radius: 20px; }
+    .intro .brand { margin: 0 0 12px; font-size: 18px; }
+    .intro h1 { font-size: clamp(28px, 6vw, 44px); line-height: 1.2; }
+    .intro p { margin-top: 12px; color: #e7defc; }
+    h2 { margin: 24px 0 9px; font-size: 19px; }
+    ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 10px; list-style: none; margin: 0; padding: 0; }
+    li a { display: block; height: 100%; border: 1px solid #e1d9f3; border-radius: 12px; background: white; padding: 15px; }
+    li a:hover { border-color: #9f89e0; background: #fbf8ff; }
+    li small { display: block; margin-top: 5px; }
+    .reference { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <div class="brand">SANO</div>
+      <h1>邀请充值返现原型</h1>
+      <p>从个人中心体验邀请收益，或在管理端查明细、调整提成比例。金额、账号及活动时间均为演示数据。</p>
+    </header>
+    <section><h2>App 与 H5</h2><ul>
+      <li><a href="源文件/index.html#profile"><strong>个人中心 ↗</strong><small>点击「邀请收益」打开 H5。</small></a></li>
+      <li><a href="源文件/index.html#h5"><strong>邀请收益 · 进行中 ↗</strong><small>查看金额、查询用户 ID、点击 ? 阅读活动规则。</small></a></li>
+      <li><a href="源文件/index.html#before"><strong>活动未开始 ↗</strong><small>查看活动开放周期和邀请时间筛选。</small></a></li>
+      <li><a href="源文件/index.html#ended"><strong>活动已结束 ↗</strong><small>历史收益及官方锁定到期结果仍可查询。</small></a></li>
+      <li><a href="源文件/index.html#empty"><strong>暂无邀请用户 ↗</strong><small>体验初始空态。</small></a></li>
+      <li><a href="源文件/index.html#canceled"><strong>特殊身份取消 ↗</strong><small>查看仍保留的历史收益与锁定奖励。</small></a></li>
+      <li><a href="源文件/index.html#matured"><strong>官方订单满60天 ↗</strong><small>查看官方到期到账，并切换全部历史邀请。</small></a></li>
+    </ul></section>
+    <section><h2>管理端</h2><ul>
+      <li><a href="源文件/index.html#admin"><strong>充值返现总览 ↗</strong><small>查看订单到期明细，展开演示工具模拟身份、充值与60天到账。</small></a></li>
+      <li><a href="源文件/index.html#config"><strong>活动配置 ↗</strong><small>编辑起止时间及两类提成比例，查看保存结果。</small></a></li>
+      
+    </ul></section>
+    <footer class="reference"><a href="../需求文档/邀请奖励活动产品设计.md">产品设计文档</a><a href="交互关系说明.md">原型操作说明</a></footer>
+  </main>
+</body>
+</html>
