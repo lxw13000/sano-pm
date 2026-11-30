@@ -1,0 +1,147 @@
+[
+  {
+    "id": "host-week",
+    "title": "主播 · 本周任务",
+    "group": "主播 H5"
+  },
+  {
+    "id": "host-last",
+    "title": "主播 · 上周待领取",
+    "group": "主播 H5"
+  },
+  {
+    "id": "host-low",
+    "title": "主播 · 最高达成 Lv.1",
+    "group": "主播 H5"
+  },
+  {
+    "id": "host-claimed",
+    "title": "主播 · 上周已领取",
+    "group": "主播 H5"
+  },
+  {
+    "id": "host-none",
+    "title": "主播 · 上周未达成",
+    "group": "主播 H5"
+  },
+  {
+    "id": "host-share-only",
+    "title": "主播 · 仅分享达成",
+    "group": "主播 H5"
+  },
+  {
+    "id": "host-settling",
+    "title": "主播 · 周一结算前",
+    "group": "主播 H5"
+  },
+  {
+    "id": "host-expired",
+    "title": "主播 · 周内失效",
+    "group": "主播 H5"
+  },
+  {
+    "id": "host-future",
+    "title": "主播 · 身份待生效",
+    "group": "主播 H5"
+  },
+  {
+    "id": "host-error",
+    "title": "主播 · 加载失败",
+    "group": "主播 H5"
+  },
+  {
+    "id": "peak",
+    "title": "主播 · 高峰直播数据",
+    "group": "主播 H5"
+  },
+  {
+    "id": "share-upload",
+    "title": "主播 · 上传分享",
+    "group": "主播 H5"
+  },
+  {
+    "id": "share-history",
+    "title": "主播 · 分享记录",
+    "group": "主播 H5"
+  },
+  {
+    "id": "guild-home",
+    "title": "公会 · 优质主播入口",
+    "group": "公会 H5"
+  },
+  {
+    "id": "guild-apply",
+    "title": "公会 · 申请表单",
+    "group": "公会 H5"
+  },
+  {
+    "id": "guild-list",
+    "title": "公会 · 申请列表",
+    "group": "公会 H5"
+  },
+  {
+    "id": "admin-applications",
+    "title": "后台 · 申请列表",
+    "group": "Web 管理端"
+  },
+  {
+    "id": "admin-review",
+    "title": "后台 · 审核申请",
+    "group": "Web 管理端"
+  },
+  {
+    "id": "admin-add",
+    "title": "后台 · 手动添加",
+    "group": "Web 管理端"
+  },
+  {
+    "id": "admin-task",
+    "title": "后台 · 任务数据",
+    "group": "Web 管理端"
+  },
+  {
+    "id": "admin-peaks",
+    "title": "后台 · 高峰时段",
+    "group": "Web 管理端"
+  },
+  {
+    "id": "admin-shares",
+    "title": "后台 · 分享审核",
+    "group": "Web 管理端"
+  },
+  {
+    "id": "admin-rewards",
+    "title": "后台 · 奖励领取记录",
+    "group": "Web 管理端"
+  },
+  {
+    "id": "admin-rules",
+    "title": "后台 · 现有 JSON 配置",
+    "group": "Web 管理端"
+  },
+  {
+    "id": "admin-host-detail",
+    "title": "后台 · 主播用户详情",
+    "group": "Web 管理端"
+  },
+  {
+    "id": "admin-inspection",
+    "title": "后台 · 近七天巡查记录",
+    "group": "Web 管理端"
+  },
+  {
+    "id": "admin-task-30",
+    "title": "后台 · 30$任务数据",
+    "group": "Web 管理端"
+  },
+  {
+    "id": "admin-task-special",
+    "title": "后台 · 15$特殊任务数据",
+    "group": "Web 管理端"
+  },
+  {
+    "id": "admin-task-30-special",
+    "title": "后台 · 30$特殊任务数据",
+    "group": "Web 管理端"
+  }
+]
