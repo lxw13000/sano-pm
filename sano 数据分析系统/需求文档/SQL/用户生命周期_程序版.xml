@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- MyBatis select片段：复制至现有mapper内，勿将此片段单独作为mapper扫描。
+     参数dayStart/dayEnd/asOfDay为YYYYMMDD整数；其余筛选可传null。
+     稳定版：按用户聚合，再按注册日期汇总；全部D0-D90阶段及dayNLoginCount、asOfLoginCount。
+     所有值使用#{}绑定；国家/性别/主来源不影响安装数。
+-->
+<select id="selectUserLifecycle" parameterType="map" resultType="map">
+WITH RECURSIVE
+cal AS (
+    SELECT STR_TO_DATE(CAST(#{dayStart,jdbcType=INTEGER} AS CHAR), '%Y%m%d') AS d
+    WHERE #{dayStart,jdbcType=INTEGER} &lt;= LEAST(#{dayEnd,jdbcType=INTEGER}, #{asOfDay,jdbcType=INTEGER})
+      AND DATEDIFF(STR_TO_DATE(CAST(LEAST(#{dayEnd,jdbcType=INTEGER}, #{asOfDay,jdbcType=INTEGER}) AS CHAR), '%Y%m%d'),
+                   STR_TO_DATE(CAST(#{dayStart,jdbcType=INTEGER} AS CHAR), '%Y%m%d')) &lt; 1000
+      AND #{asOfDay,jdbcType=INTEGER} &lt;= CAST(DATE_FORMAT(CURDATE(), '%Y%m%d') AS UNSIGNED)
+      AND (#{sourceCode,jdbcType=TINYINT} IS NULL OR #{sourceCode,jdbcType=TINYINT} IN (1,2,3))
+    UNION ALL
+    SELECT DATE_ADD(c.d, INTERVAL 1 DAY)
+    FROM cal c WHERE c.d &lt; STR_TO_DATE(CAST(LEAST(#{dayEnd,jdbcType=INTEGER}, #{asOfDay,jdbcType=INTEGER}) AS CHAR), '%Y%m%d')
+),
+inst AS (
+    SELECT i.day_int AS dayInt, COUNT(*) AS install
+    FROM sano_user_install i
+    WHERE i.day_int BETWEEN #{dayStart,jdbcType=INTEGER} AND LEAST(#{dayEnd,jdbcType=INTEGER}, #{asOfDay,jdbcType=INTEGER})
+    <if test="adChannel != null and adChannel.trim() != ''">
+      AND i.ad_channel = TRIM(#{adChannel,jdbcType=VARCHAR})
+    </if>
+    <if test="adAccount != null and adAccount.trim() != ''">
+      AND i.ad_account = TRIM(#{adAccount,jdbcType=VARCHAR})
+    </if>
+
+    GROUP BY i.day_int
+),
+reg AS (
+    SELECT
+        r.user_id, r.day_int AS reg_day,
+        STR_TO_DATE(CAST(r.day_int AS CHAR), '%Y%m%d') AS reg_date,
+        CAST(DATE_FORMAT(DATE_ADD(STR_TO_DATE(CAST(r.day_int AS CHAR), '%Y%m%d'), INTERVAL 0 DAY), '%Y%m%d') AS UNSIGNED) AS d0,
+        CAST(DATE_FORMAT(DATE_ADD(STR_TO_DATE(CAST(r.day_int AS CHAR), '%Y%m%d'), INTERVAL 1 DAY), '%Y%m%d') AS UNSIGNED) AS d1,
+        CAST(DATE_FORMAT(DATE_ADD(STR_TO_DATE(CAST(r.day_int AS CHAR), '%Y%m%d'), INTERVAL 3 DAY), '%Y%m%d') AS UNSIGNED) AS d3,
+        CAST(DATE_FORMAT(DATE_ADD(STR_TO_DATE(CAST(r.day_int AS CHAR), '%Y%m%d'), INTERVAL 7 DAY), '%Y%m%d') AS UNSIGNED) AS d7,
+        CAST(DATE_FORMAT(DATE_ADD(STR_TO_DATE(CAST(r.day_int AS CHAR), '%Y%m%d'), INTERVAL 14 DAY), '%Y%m%d') AS UNSIGNED) AS d14,
+        CAST(DATE_FORMAT(DATE_ADD(STR_TO_DATE(CAST(r.day_int AS CHAR), '%Y%m%d'), INTERVAL 30 DAY), '%Y%m%d') AS UNSIGNED) AS d30,
+        CAST(DATE_FORMAT(DATE_ADD(STR_TO_DATE(CAST(r.day_int AS CHAR), '%Y%m%d'), INTERVAL 60 DAY), '%Y%m%d') AS UNSIGNED) AS d60,
+        CAST(DATE_FORMAT(DATE_ADD(STR_TO_DATE(CAST(r.day_int AS CHAR), '%Y%m%d'), INTERVAL 90 DAY), '%Y%m%d') AS UNSIGNED) AS d90
+    FROM sano_user_register r
+    WHERE r.day_int BETWEEN #{dayStart,jdbcType=INTEGER} AND LEAST(#{dayEnd,jdbcType=INTEGER}, #{asOfDay,jdbcType=INTEGER})
+    <if test="countryCode != null and countryCode.trim() != ''">
+      AND r.country_code = TRIM(#{countryCode,jdbcType=VARCHAR})
+    </if>
+    <if test="sex != null">
+      AND r.sex = #{sex,jdbcType=TINYINT}
+    </if>
+    <if test="sourceCode != null">
+      AND r.source_code = #{sourceCode,jdbcType=TINYINT}
+    </if>
+    <if test="adChannel != null and adChannel.trim() != ''">
+      AND r.ad_channel = TRIM(#{adChannel,jdbcType=VARCHAR})
+    </if>
+    <if test="adAccount != null and adAccount.trim() != ''">
+      AND r.ad_account = TRIM(#{adAccount,jdbcType=VARCHAR})
+    </if>
+
+),
+user_days AS (
+    SELECT
+        r.reg_day, r.user_id, a.day_int AS active_day,
+        r.d0,
+        r.d1,
+        r.d3,
+        r.d7,
+        r.d14,
+        r.d30,
+        r.d60,
+        r.d90,
+        COALESCE(a.recharge_apple_coin, 0)
+      + COALESCE(a.recharge_google_coin, 0)
+      + COALESCE(a.recharge_third_coin, 0)
+      + COALESCE(a.recharge_seller_coin, 0) / 10000.0 AS amount_usd
+    FROM reg r
+    LEFT JOIN sano_user_active a
+      ON a.user_id = r.user_id
+     AND a.day_int BETWEEN r.reg_day AND #{asOfDay,jdbcType=INTEGER}
+     AND a.day_int &gt;= #{dayStart,jdbcType=INTEGER}
+),
+per_user AS (
+    SELECT
+        reg_day AS dayInt, user_id,
+        MAX(CASE WHEN active_day = #{asOfDay,jdbcType=INTEGER} THEN 1 ELSE 0 END) AS as_of_login,
+        MIN(CASE WHEN amount_usd &gt; 0 THEN active_day END) AS first_pay_day,
+        SUM(amount_usd) AS total_amt,
+        MAX(CASE WHEN active_day = d0 THEN 1 ELSE 0 END) AS keep0,
+        SUM(CASE WHEN active_day &lt;= d0 THEN amount_usd ELSE 0 END) AS amt0,
+        MAX(CASE WHEN active_day = d1 THEN 1 ELSE 0 END) AS keep1,
+        SUM(CASE WHEN active_day &lt;= d1 THEN amount_usd ELSE 0 END) AS amt1,
+        MAX(CASE WHEN active_day = d3 THEN 1 ELSE 0 END) AS keep3,
+        SUM(CASE WHEN active_day &lt;= d3 THEN amount_usd ELSE 0 END) AS amt3,
+        MAX(CASE WHEN active_day = d7 THEN 1 ELSE 0 END) AS keep7,
+        SUM(CASE WHEN active_day &lt;= d7 THEN amount_usd ELSE 0 END) AS amt7,
+        MAX(CASE WHEN active_day = d14 THEN 1 ELSE 0 END) AS keep14,
+        SUM(CASE WHEN active_day &lt;= d14 THEN amount_usd ELSE 0 END) AS amt14,
+        MAX(CASE WHEN active_day = d30 THEN 1 ELSE 0 END) AS keep30,
+        SUM(CASE WHEN active_day &lt;= d30 THEN amount_usd ELSE 0 END) AS amt30,
+        MAX(CASE WHEN active_day = d60 THEN 1 ELSE 0 END) AS keep60,
+        SUM(CASE WHEN active_day &lt;= d60 THEN amount_usd ELSE 0 END) AS amt60,
+        MAX(CASE WHEN active_day = d90 THEN 1 ELSE 0 END) AS keep90,
+        SUM(CASE WHEN active_day &lt;= d90 THEN amount_usd ELSE 0 END) AS amt90
+    FROM user_days
+    GROUP BY reg_day, user_id
+),
+user_summary AS (
+    SELECT per_user.*,
+        DATEDIFF(STR_TO_DATE(CAST(first_pay_day AS CHAR), '%Y%m%d'),
+                 STR_TO_DATE(CAST(dayInt AS CHAR), '%Y%m%d')) AS first_pay_age
+    FROM per_user
+),
+m AS (
+    SELECT
+        dayInt, COUNT(*) AS registered,
+        SUM(as_of_login) AS as_of_login,
+        SUM(CASE WHEN first_pay_day IS NOT NULL THEN 1 ELSE 0 END) AS total_pay,
+        SUM(total_amt) AS total_amt,
+        SUM(keep0) AS day0_keep,
+        SUM(CASE WHEN first_pay_age &lt;= 0 THEN 1 ELSE 0 END) AS day0_pay,
+        SUM(amt0) AS day0_amt,
+        SUM(keep1) AS day1_keep,
+        SUM(CASE WHEN first_pay_age &lt;= 1 THEN 1 ELSE 0 END) AS day1_pay,
+        SUM(amt1) AS day1_amt,
+        SUM(keep3) AS day3_keep,
+        SUM(CASE WHEN first_pay_age &lt;= 3 THEN 1 ELSE 0 END) AS day3_pay,
+        SUM(amt3) AS day3_amt,
+        SUM(keep7) AS day7_keep,
+        SUM(CASE WHEN first_pay_age &lt;= 7 THEN 1 ELSE 0 END) AS day7_pay,
+        SUM(amt7) AS day7_amt,
+        SUM(keep14) AS day14_keep,
+        SUM(CASE WHEN first_pay_age &lt;= 14 THEN 1 ELSE 0 END) AS day14_pay,
+        SUM(amt14) AS day14_amt,
+        SUM(keep30) AS day30_keep,
+        SUM(CASE WHEN first_pay_age &lt;= 30 THEN 1 ELSE 0 END) AS day30_pay,
+        SUM(amt30) AS day30_amt,
+        SUM(keep60) AS day60_keep,
+        SUM(CASE WHEN first_pay_age &lt;= 60 THEN 1 ELSE 0 END) AS day60_pay,
+        SUM(amt60) AS day60_amt,
+        SUM(keep90) AS day90_keep,
+        SUM(CASE WHEN first_pay_age &lt;= 90 THEN 1 ELSE 0 END) AS day90_pay,
+        SUM(amt90) AS day90_amt
+    FROM user_summary
+    GROUP BY dayInt
+),
+cohort AS (
+    SELECT CAST(DATE_FORMAT(c.d, '%Y%m%d') AS UNSIGNED) AS cohort_day,
+           DATEDIFF(STR_TO_DATE(CAST(#{asOfDay,jdbcType=INTEGER} AS CHAR), '%Y%m%d'), c.d) AS age_days,
+           COALESCE(i.install, 0) AS install, m.*
+    FROM cal c
+    LEFT JOIN inst i ON i.dayInt = CAST(DATE_FORMAT(c.d, '%Y%m%d') AS UNSIGNED)
+    LEFT JOIN m ON m.dayInt = CAST(DATE_FORMAT(c.d, '%Y%m%d') AS UNSIGNED)
+)
+SELECT
+    c.cohort_day AS dayInt,
+    c.install,
+    COALESCE(c.registered, 0) AS `register`,
+    COALESCE(c.as_of_login, 0) AS asOfLoginCount,
+    '日期、广告渠道、广告账户' AS installFilterScope,
+    CASE WHEN NULLIF(TRIM(#{countryCode,jdbcType=VARCHAR}), '') IS NULL AND #{sex,jdbcType=TINYINT} IS NULL AND #{sourceCode,jdbcType=TINYINT} IS NULL THEN 1 ELSE 0 END AS installRegRateApplicable,
+    CASE WHEN NOT (NULLIF(TRIM(#{countryCode,jdbcType=VARCHAR}), '') IS NULL AND #{sex,jdbcType=TINYINT} IS NULL AND #{sourceCode,jdbcType=TINYINT} IS NULL) THEN 'scope_mismatch' WHEN c.install = 0 THEN 'no_installs' ELSE 'available' END AS installRegRateStatus,
+    CASE WHEN NULLIF(TRIM(#{countryCode,jdbcType=VARCHAR}), '') IS NULL AND #{sex,jdbcType=TINYINT} IS NULL AND #{sourceCode,jdbcType=TINYINT} IS NULL THEN ROUND(1.0 * CAST(COALESCE(c.registered, 0) AS DECIMAL(32,12)) / NULLIF(c.install, 0), 6) ELSE NULL END AS installRegRate,
+    COALESCE(c.total_pay, 0) AS totalRechargeCount,
+    ROUND(COALESCE(c.total_amt, 0), 2) AS totalRechargeAmount,
+    ROUND(1.0 * CAST(c.total_pay AS DECIMAL(32,12)) / NULLIF(c.registered, 0), 6) AS totalRechargeRate,
+    ROUND(CAST(c.total_amt AS DECIMAL(38,12)) / NULLIF(c.registered, 0), 4) AS totalARPU,
+    ROUND(CAST(c.total_amt AS DECIMAL(38,12)) / NULLIF(c.total_pay, 0), 4) AS totalARPPU,
+    CASE WHEN c.age_days &gt;= 0 THEN COALESCE(c.day0_keep, 0) ELSE NULL END AS day0LoginCount,
+    CASE WHEN c.age_days &gt;= 0 THEN COALESCE(c.day0_pay, 0) ELSE NULL END AS day0Recharge,
+    CASE WHEN c.age_days &gt;= 0 THEN ROUND(COALESCE(c.day0_amt, 0), 2) ELSE NULL END AS day0RechargeAmount,
+    CASE WHEN c.age_days &gt;= 0 THEN ROUND(1.0 * CAST(c.day0_pay AS DECIMAL(32,12)) / NULLIF(c.registered, 0), 6) ELSE NULL END AS day0RechargeRate,
+    CASE WHEN c.age_days &gt;= 0 THEN ROUND(CAST(c.day0_amt AS DECIMAL(38,12)) / NULLIF(c.registered, 0), 4) ELSE NULL END AS day0ARPU,
+    CASE WHEN c.age_days &gt;= 0 THEN ROUND(CAST(c.day0_amt AS DECIMAL(38,12)) / NULLIF(c.day0_pay, 0), 4) ELSE NULL END AS day0ARPPU,
+    CASE WHEN c.age_days &gt;= 1 THEN COALESCE(c.day1_keep, 0) ELSE NULL END AS day1LoginCount,
+    CASE WHEN c.age_days &gt;= 1 THEN ROUND(1.0 * CAST(c.day1_keep AS DECIMAL(32,12)) / NULLIF(c.registered, 0), 6) ELSE NULL END AS day1Keep,
+    CASE WHEN c.age_days &gt;= 1 THEN COALESCE(c.day1_pay, 0) ELSE NULL END AS day1Recharge,
+    CASE WHEN c.age_days &gt;= 1 THEN ROUND(COALESCE(c.day1_amt, 0), 2) ELSE NULL END AS day1RechargeAmount,
+    CASE WHEN c.age_days &gt;= 1 THEN ROUND(1.0 * CAST(c.day1_pay AS DECIMAL(32,12)) / NULLIF(c.registered, 0), 6) ELSE NULL END AS day1RechargeRate,
+    CASE WHEN c.age_days &gt;= 1 THEN ROUND(CAST(c.day1_amt AS DECIMAL(38,12)) / NULLIF(c.registered, 0), 4) ELSE NULL END AS day1ARPU,
+    CASE WHEN c.age_days &gt;= 1 THEN ROUND(CAST(c.day1_amt AS DECIMAL(38,12)) / NULLIF(c.day1_pay, 0), 4) ELSE NULL END AS day1ARPPU,
+    CASE WHEN c.age_days &gt;= 3 THEN COALESCE(c.day3_keep, 0) ELSE NULL END AS day3LoginCount,
+    CASE WHEN c.age_days &gt;= 3 THEN ROUND(1.0 * CAST(c.day3_keep AS DECIMAL(32,12)) / NULLIF(c.registered, 0), 6) ELSE NULL END AS day3Keep,
+    CASE WHEN c.age_days &gt;= 3 THEN COALESCE(c.day3_pay, 0) ELSE NULL END AS day3Recharge,
+    CASE WHEN c.age_days &gt;= 3 THEN ROUND(COALESCE(c.day3_amt, 0), 2) ELSE NULL END AS day3RechargeAmount,
+    CASE WHEN c.age_days &gt;= 3 THEN ROUND(1.0 * CAST(c.day3_pay AS DECIMAL(32,12)) / NULLIF(c.registered, 0), 6) ELSE NULL END AS day3RechargeRate,
+    CASE WHEN c.age_days &gt;= 3 THEN ROUND(CAST(c.day3_amt AS DECIMAL(38,12)) / NULLIF(c.registered, 0), 4) ELSE NULL END AS day3ARPU,
+    CASE WHEN c.age_days &gt;= 3 THEN ROUND(CAST(c.day3_amt AS DECIMAL(38,12)) / NULLIF(c.day3_pay, 0), 4) ELSE NULL END AS day3ARPPU,
+    CASE WHEN c.age_days &gt;= 7 THEN COALESCE(c.day7_keep, 0) ELSE NULL END AS day7LoginCount,
+    CASE WHEN c.age_days &gt;= 7 THEN ROUND(1.0 * CAST(c.day7_keep AS DECIMAL(32,12)) / NULLIF(c.registered, 0), 6) ELSE NULL END AS day7Keep,
+    CASE WHEN c.age_days &gt;= 7 THEN COALESCE(c.day7_pay, 0) ELSE NULL END AS day7Recharge,
+    CASE WHEN c.age_days &gt;= 7 THEN ROUND(COALESCE(c.day7_amt, 0), 2) ELSE NULL END AS day7RechargeAmount,
+    CASE WHEN c.age_days &gt;= 7 THEN ROUND(1.0 * CAST(c.day7_pay AS DECIMAL(32,12)) / NULLIF(c.registered, 0), 6) ELSE NULL END AS day7RechargeRate,
+    CASE WHEN c.age_days &gt;= 7 THEN ROUND(CAST(c.day7_amt AS DECIMAL(38,12)) / NULLIF(c.registered, 0), 4) ELSE NULL END AS day7ARPU,
+    CASE WHEN c.age_days &gt;= 7 THEN ROUND(CAST(c.day7_amt AS DECIMAL(38,12)) / NULLIF(c.day7_pay, 0), 4) ELSE NULL END AS day7ARPPU,
+    CASE WHEN c.age_days &gt;= 14 THEN COALESCE(c.day14_keep, 0) ELSE NULL END AS day14LoginCount,
+    CASE WHEN c.age_days &gt;= 14 THEN ROUND(1.0 * CAST(c.day14_keep AS DECIMAL(32,12)) / NULLIF(c.registered, 0), 6) ELSE NULL END AS day14Keep,
+    CASE WHEN c.age_days &gt;= 14 THEN COALESCE(c.day14_pay, 0) ELSE NULL END AS day14Recharge,
+    CASE WHEN c.age_days &gt;= 14 THEN ROUND(COALESCE(c.day14_amt, 0), 2) ELSE NULL END AS day14RechargeAmount,
+    CASE WHEN c.age_days &gt;= 14 THEN ROUND(1.0 * CAST(c.day14_pay AS DECIMAL(32,12)) / NULLIF(c.registered, 0), 6) ELSE NULL END AS day14RechargeRate,
+    CASE WHEN c.age_days &gt;= 14 THEN ROUND(CAST(c.day14_amt AS DECIMAL(38,12)) / NULLIF(c.registered, 0), 4) ELSE NULL END AS day14ARPU,
+    CASE WHEN c.age_days &gt;= 14 THEN ROUND(CAST(c.day14_amt AS DECIMAL(38,12)) / NULLIF(c.day14_pay, 0), 4) ELSE NULL END AS day14ARPPU,
+    CASE WHEN c.age_days &gt;= 30 THEN COALESCE(c.day30_keep, 0) ELSE NULL END AS day30LoginCount,
+    CASE WHEN c.age_days &gt;= 30 THEN ROUND(1.0 * CAST(c.day30_keep AS DECIMAL(32,12)) / NULLIF(c.registered, 0), 6) ELSE NULL END AS day30Keep,
+    CASE WHEN c.age_days &gt;= 30 THEN COALESCE(c.day30_pay, 0) ELSE NULL END AS day30Recharge,
+    CASE WHEN c.age_days &gt;= 30 THEN ROUND(COALESCE(c.day30_amt, 0), 2) ELSE NULL END AS day30RechargeAmount,
+    CASE WHEN c.age_days &gt;= 30 THEN ROUND(1.0 * CAST(c.day30_pay AS DECIMAL(32,12)) / NULLIF(c.registered, 0), 6) ELSE NULL END AS day30RechargeRate,
+    CASE WHEN c.age_days &gt;= 30 THEN ROUND(CAST(c.day30_amt AS DECIMAL(38,12)) / NULLIF(c.registered, 0), 4) ELSE NULL END AS day30ARPU,
+    CASE WHEN c.age_days &gt;= 30 THEN ROUND(CAST(c.day30_amt AS DECIMAL(38,12)) / NULLIF(c.day30_pay, 0), 4) ELSE NULL END AS day30ARPPU,
+    CASE WHEN c.age_days &gt;= 60 THEN COALESCE(c.day60_keep, 0) ELSE NULL END AS day60LoginCount,
+    CASE WHEN c.age_days &gt;= 60 THEN ROUND(1.0 * CAST(c.day60_keep AS DECIMAL(32,12)) / NULLIF(c.registered, 0), 6) ELSE NULL END AS day60Keep,
+    CASE WHEN c.age_days &gt;= 60 THEN COALESCE(c.day60_pay, 0) ELSE NULL END AS day60Recharge,
+    CASE WHEN c.age_days &gt;= 60 THEN ROUND(COALESCE(c.day60_amt, 0), 2) ELSE NULL END AS day60RechargeAmount,
+    CASE WHEN c.age_days &gt;= 60 THEN ROUND(1.0 * CAST(c.day60_pay AS DECIMAL(32,12)) / NULLIF(c.registered, 0), 6) ELSE NULL END AS day60RechargeRate,
+    CASE WHEN c.age_days &gt;= 60 THEN ROUND(CAST(c.day60_amt AS DECIMAL(38,12)) / NULLIF(c.registered, 0), 4) ELSE NULL END AS day60ARPU,
+    CASE WHEN c.age_days &gt;= 60 THEN ROUND(CAST(c.day60_amt AS DECIMAL(38,12)) / NULLIF(c.day60_pay, 0), 4) ELSE NULL END AS day60ARPPU,
+    CASE WHEN c.age_days &gt;= 90 THEN COALESCE(c.day90_keep, 0) ELSE NULL END AS day90LoginCount,
+    CASE WHEN c.age_days &gt;= 90 THEN ROUND(1.0 * CAST(c.day90_keep AS DECIMAL(32,12)) / NULLIF(c.registered, 0), 6) ELSE NULL END AS day90Keep,
+    CASE WHEN c.age_days &gt;= 90 THEN COALESCE(c.day90_pay, 0) ELSE NULL END AS day90Recharge,
+    CASE WHEN c.age_days &gt;= 90 THEN ROUND(COALESCE(c.day90_amt, 0), 2) ELSE NULL END AS day90RechargeAmount,
+    CASE WHEN c.age_days &gt;= 90 THEN ROUND(1.0 * CAST(c.day90_pay AS DECIMAL(32,12)) / NULLIF(c.registered, 0), 6) ELSE NULL END AS day90RechargeRate,
+    CASE WHEN c.age_days &gt;= 90 THEN ROUND(CAST(c.day90_amt AS DECIMAL(38,12)) / NULLIF(c.registered, 0), 4) ELSE NULL END AS day90ARPU,
+    CASE WHEN c.age_days &gt;= 90 THEN ROUND(CAST(c.day90_amt AS DECIMAL(38,12)) / NULLIF(c.day90_pay, 0), 4) ELSE NULL END AS day90ARPPU
+FROM cohort c
+ORDER BY c.cohort_day DESC;
+</select>
