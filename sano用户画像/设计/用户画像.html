@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SANO · 用户画像</title><style>@charset "UTF-8";
+:root{--bg:#f3f5f9;--paper:#fff;--ink:#202d46;--muted:#748099;--line:#e7ebf3;--violet:#6c4de6;--soft:#f0ecff;--green:#16866e;--orange:#b16c12;--red:#c44a60;--nav:#152239;--shadow:0 4px 20px #1a2b4807}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}button,input,select{font:inherit}button,select{cursor:pointer}button{border:1px solid #dfe4ef;border-radius:7px;background:white;color:var(--ink);padding:8px 13px;font-size:14px;transition:.15s}button:hover{border-color:#b6a9ed;background:#faf8ff}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible{outline:3px solid #b3a1fa;outline-offset:3px}input,select{border:1px solid #dde3ed;background:white;padding:8px 10px;border-radius:6px;color:var(--ink);font-size:14px;min-width:0}select{appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,#748099 50%),linear-gradient(135deg,#748099 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 11px) 50%;background-size:4px 4px;background-repeat:no-repeat}h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-.6px}h2{font-size:18px}h3{font-size:16px}small,.small{font-size:13px}.muted,small{color:var(--muted)}.num{font-variant-numeric:tabular-nums}.green{color:var(--green)}.red{color:var(--red)}.purple{color:var(--violet)}.orange{color:var(--orange)}.primary{background:var(--violet);border-color:var(--violet);color:white}.primary:hover{background:#5c3dd0;color:white}.text{border:0;background:transparent;color:var(--violet);padding:3px 0}.text:hover{background:transparent;text-decoration:underline}.quiet{background:#f7f8fc}.badge{font-size:12px;line-height:1.5;padding:4px 8px;display:inline-flex;align-items:center;gap:5px;border-radius:5px;white-space:nowrap;background:#f0f2f7;color:#68758c}.badge.purple{background:#f0ebff;color:#6c4de6}.badge.green{background:#e9f7f1;color:#16866e}.badge.orange{background:#fff4df;color:#a46b15}.badge.red{background:#fff0f1;color:#b6475a}.flex{display:flex;align-items:center;gap:12px}.between{display:flex;justify-content:space-between;align-items:center;gap:16px}.wrap{flex-wrap:wrap}.spacer{flex:1}.sidebar{position:fixed;inset:0 auto 0 0;width:204px;background:var(--nav);color:#a7b4c9;padding:28px 18px;display:flex;flex-direction:column;z-index:5}.brand{font-size:28px;font-weight:750;letter-spacing:3px;color:white;margin:0 12px 32px}.brand span{display:block;font-size:10px;font-weight:500;letter-spacing:1.8px;color:#8191ad;margin-top:4px}.nav-caption{font-size:12px;letter-spacing:1px;margin:18px 12px 10px;color:#72839e}.side-link{border:0;color:#b7c1d3;background:transparent;text-align:left;padding:12px 14px;margin:3px 0;display:flex;gap:12px;align-items:center}.side-link:hover{background:#ffffff0a;color:white}.side-link.active{background:#ffffff13;color:white;box-shadow:inset 3px 0 #9f8aff}.side-icon{font-size:18px;width:20px}.side-foot{margin-top:auto;padding:18px 12px 0;border-top:1px solid #ffffff12;font-size:12px;color:#8091ac}.workspace{margin-left:204px}.topbar{height:62px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;font-size:13px}.topbar .crumb{color:#8390a5}.demo-chip{font-size:12px;color:#7e6ab2;background:#f5f1ff;padding:5px 9px;border-radius:5px}.main{max-width:1660px;margin:auto;padding:25px 30px 45px}.page-title{margin-bottom:20px}.page-title p{font-size:13px;color:var(--muted);margin-top:4px}.context-bar{display:flex;align-items:center;gap:8px}.context-bar label{font-size:13px;color:var(--muted)}.profile{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:22px 24px;display:flex;gap:24px;align-items:center;margin-bottom:16px}.avatar{width:76px;height:76px;border-radius:22px;background:linear-gradient(145deg,#b4a3f3,#6f54bd);display:flex;align-items:center;justify-content:center;font-size:32px;color:white;flex-shrink:0;position:relative}.avatar::after{content:"LINA";position:absolute;bottom:5px;left:0;right:0;text-align:center;font-size:8px;letter-spacing:2px;color:#eee6ff}.profile-name{font-size:23px;font-weight:700;margin-right:8px}.profile-main{min-width:290px}.profile-main p{font-size:13px;margin:4px 0 10px;color:var(--muted)}.profile-meta{display:flex;gap:9px;flex-wrap:wrap}.profile-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;flex:1;border-left:1px solid var(--line);padding-left:26px}.profile-stats small{display:block;margin-bottom:5px}.profile-stats b{font-size:20px;font-weight:650}.profile-actions{display:flex;flex-direction:column;gap:8px}.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);background:white;padding:0 24px;border-radius:9px 9px 0 0;overflow:auto;margin-bottom:22px;position:sticky;top:0;z-index:4;box-shadow:0 3px 8px #25355205}.tabs button{padding:16px 1px;border:0;background:none;white-space:nowrap;border-radius:0;color:#6e7a91;position:relative}.tabs button.active{color:var(--violet);font-weight:650}.tabs button.active::after{content:"";height:3px;position:absolute;bottom:0;left:0;right:0;background:var(--violet);border-radius:4px}.content-heading{margin:2px 0 18px}.content-heading p{font-size:13px;color:var(--muted);margin-top:3px}.period{display:flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap}.segmented{display:flex;gap:3px;padding:3px;background:#f1f3f8;border-radius:7px}.segmented button{background:transparent;border:0;padding:6px 11px;color:#728098;white-space:nowrap}.segmented button.active{background:white;color:var(--violet);box-shadow:0 2px 5px #293c5310}.grid{display:grid;gap:18px}.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}.cols5{grid-template-columns:repeat(5,minmax(0,1fr))}.main-side{grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr)}.card{border:1px solid var(--line);border-radius:10px;background:white;padding:21px;box-shadow:var(--shadow);min-width:0}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.card-head p{font-size:13px;color:var(--muted);margin-top:3px}.mb{margin-bottom:18px}.mt{margin-top:18px}.metric-label{color:var(--muted);font-size:13px}.metric-value{font-size:27px;font-weight:650;letter-spacing:-.6px;margin:7px 0}.metric-foot{font-size:13px;color:var(--muted)}.metric-foot button{font-size:13px}.metric{position:relative}.metric .corner{position:absolute;top:17px;right:17px;border-radius:8px;background:#f4f1fc;color:#a08acb;padding:4px 8px;font-size:15px}.metric.featured{background:#f7f4ff;border-color:#e6ddff}.metric.featured .metric-value{color:var(--violet)}.hero-story{background:linear-gradient(110deg,#fff,#f9f7ff);border-left:3px solid #9980eb}.hero-story h2{font-size:21px;line-height:1.7;margin:9px 0 8px}.hero-story p{font-size:14px;line-height:1.8;color:#67758e}.story-links{display:flex;gap:18px;margin-top:15px}.eyebrow{font-size:12px;letter-spacing:1px;color:#8a75b8}.todo{padding:13px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}.todo:last-child{border-bottom:0}.todo-icon{width:29px;height:29px;border-radius:8px;display:grid;place-items:center;background:#f4f0ff;color:var(--violet);flex-shrink:0}.todo p{font-size:14px}.todo small{display:block;margin-top:3px}.todo .text{margin-left:auto;white-space:nowrap;font-size:13px}.value-card{position:relative;padding:22px}.value-head{display:flex;align-items:center;gap:10px;margin-bottom:18px}.value-head .symbol{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;background:#f1edff;color:var(--violet)}.value-head small{margin-left:auto}.value-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 5px}.value-facts small{display:block;margin-bottom:5px}.value-facts b{font-size:21px;font-weight:650}.insight{padding:11px 13px;border-radius:6px;background:#f7f8fc;color:#68758c;font-size:13px;margin-top:16px;line-height:1.8}.insight.warning{background:#fff7e8;color:#9b6a23}.insight.info{background:#f1edfc;color:#78639e}.section-label{font-size:16px;margin:23px 0 13px}.rule{border-top:1px solid var(--line);margin:18px 0}.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 26px}.kv.three{grid-template-columns:repeat(3,minmax(0,1fr))}.kv div{min-width:0}.kv dt{font-size:13px;color:var(--muted);margin-bottom:5px}.kv dd{margin:0;font-size:14px;overflow-wrap:anywhere}.table-wrap{overflow:auto;width:100%}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}th{font-size:13px;color:#76829a;background:#f6f8fc;text-align:left;font-weight:550;padding:12px 14px}td{padding:14px;border-bottom:1px solid #edf0f6}tr:last-child td{border-bottom:0}tbody tr:hover{background:#fbfaff}.amount{text-align:right;font-variant-numeric:tabular-nums}.table-note{font-size:12px;color:#929db0;margin-top:12px}.pagination{display:flex;align-items:center;gap:7px;margin-top:17px;font-size:13px;color:var(--muted)}.pagination button{padding:4px 9px}.pagination .active{color:var(--violet);border-color:#cbbbfa;background:#f4efff}.filters{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:17px;padding:12px;background:#f8f9fc;border-radius:7px}.filters label{font-size:13px;color:#748099;display:flex;align-items:center;gap:7px}.filters input[type=search]{width:190px}.empty{padding:38px 15px;text-align:center;color:#8d99ac;font-size:14px}.empty b{font-size:17px;display:block;color:#77859a;margin-bottom:6px}.chart{width:100%;display:block;height:235px}.chart text{font-family:inherit;font-size:12px;fill:#8a96aa}.chart .gridline{stroke:#e9edf5;stroke-dasharray:4 4}.chart-dot{cursor:pointer}.chart-dot:hover{r:6;stroke:#fff;stroke-width:3}.chart-bar{cursor:pointer}.chart-bar:hover{opacity:.75}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;color:#7e8a9e;margin-top:6px}.legend i{display:inline-block;width:8px;height:8px;background:var(--c);border-radius:2px;margin-right:6px}.rank-row{display:grid;grid-template-columns:22px minmax(75px,100px) 1fr 75px;gap:10px;align-items:center;font-size:13px;margin:17px 0}.rank-row button{text-align:left;white-space:nowrap}.rank-track{background:#f5f6fa;border-radius:4px;height:9px}.rank-fill{height:100%;border-radius:4px;background:var(--violet)}.donut-layout{display:flex;gap:22px;align-items:center;justify-content:center}.donut{height:160px;width:160px;border-radius:50%;position:relative;flex-shrink:0}.donut::before{content:"";position:absolute;inset:24px;border-radius:50%;background:white}.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:13px}.donut-center b{font-size:20px}.breakdown{font-size:13px;flex:1}.breakdown p{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:10px 0}.breakdown i{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--c);margin-right:6px}.progress{width:100%;height:6px;background:#ebeef5;border-radius:10px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;background:var(--violet);border-radius:10px}.task-header{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:19px}.task-kind{display:flex;gap:10px}.task-kind button{padding:9px 18px}.task-kind .active{background:var(--soft);color:var(--violet);border-color:#d7cafc}.task-number{font-size:24px;font-weight:650;line-height:1.4}.task-table .progress{min-width:125px}.task-table td{vertical-align:middle}.task-table small{display:block;margin-top:5px}.requirement{display:flex;gap:12px;align-items:center}.requirement b{font-size:23px}.day-detail{background:#f7f8fc;padding:16px;border-radius:8px;margin-top:16px}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.calendar .weekday{text-align:center;color:#8793a7;font-size:13px;padding:8px}.calendar button{min-height:86px;padding:10px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.calendar button.active{background:#f4efff;border:1px solid #9c83f4}.calendar button:disabled{background:#f8f9fc;opacity:.45}.calendar .daymarks{display:flex;gap:4px;flex-wrap:wrap}.daymarks span{font-size:10px;padding:2px 4px;border-radius:3px;background:#e9effe;color:#597eb9}.daymarks .live{background:#eee7ff;color:#875bc1}.event{display:flex;gap:14px;padding-bottom:21px;position:relative;font-size:14px}.event::before{content:"";position:absolute;left:4px;top:13px;bottom:0;width:1px;background:#e8e3f4}.event:last-child::before{display:none}.event-dot{width:9px;height:9px;background:#b9a5ed;border:2px solid #efe9fc;border-radius:50%;margin-top:6px;flex-shrink:0}.event small{display:block;margin-bottom:4px}.photos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.photo-btn{padding:0;border:0;background:none;overflow:hidden;border-radius:7px;position:relative}.portrait{width:100%;height:115px;position:relative;overflow:hidden;background:linear-gradient(135deg,#e2e4ed,#bab3d6)}.portrait::before{content:"";position:absolute;width:36%;height:42%;border-radius:50%;background:#ffffff55;left:32%;top:16%;box-shadow:0 -8px 0 #5e51702b}.portrait::after{content:"";position:absolute;width:80%;height:58%;border-radius:50% 50% 0 0;background:#62677929;bottom:-12%;left:10%}.portrait.tone1{background:linear-gradient(135deg,#e5dcda,#c7b0a9)}.portrait.tone2{background:linear-gradient(135deg,#dbe9e3,#9cb3a8)}.portrait.tone3{background:linear-gradient(135deg,#dce5f3,#a4b2ca)}.photo-time{display:block;position:absolute;bottom:0;left:0;right:0;background:#27374c7a;color:white;font-size:11px;text-align:center;padding:3px}.id-photos{display:flex;gap:14px}.id-photo{width:110px;flex-shrink:0}.id-photo .portrait{height:128px;border:6px solid #eaf0f7;border-radius:6px}.id-photo small{display:block;text-align:center;margin-top:6px}.balance-row{padding:12px;background:#f7f4ff;border-radius:7px;margin-bottom:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}.balance-row b{display:block;margin-top:6px;font-size:21px}.flow{display:flex;align-items:end;gap:17px;height:180px;border-bottom:1px solid var(--line);padding:10px 10px 26px;margin-bottom:25px}.flow-col{flex:1;text-align:center;font-size:12px;position:relative}.flow-col .column{border-radius:6px 6px 0 0;min-height:4px;background:#c9baf8}.flow-col b{display:block;margin-bottom:6px;font-size:14px}.flow-col small{position:absolute;top:100%;left:0;right:0;margin-top:5px;font-size:11px}.overlay{position:fixed;inset:0;background:#15223d60;display:flex;align-items:center;justify-content:center;z-index:30;padding:28px;backdrop-filter:blur(2px)}.overlay.drawer{justify-content:flex-end;padding:0}.dialog{background:white;box-shadow:0 25px 80px #10223b40;border-radius:13px;width:min(100%,980px);max-height:90vh;display:flex;flex-direction:column;overflow:hidden}.drawer .dialog{width:min(94vw,1120px);height:100vh;max-height:100vh;border-radius:12px 0 0 12px}.dialog-head{display:flex;justify-content:space-between;gap:18px;align-items:center;padding:21px 26px;border-bottom:1px solid var(--line)}.dialog-head p{font-size:13px;color:var(--muted);margin-top:4px}.dialog-body{padding:24px 26px;overflow:auto;overscroll-behavior:contain}.dialog-foot{padding:15px 26px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:9px}.close{font-size:21px;padding:0;width:32px;height:32px;border:0;color:#8a95a8;background:#f7f8fb}.dialog-meta{display:flex;justify-content:space-between;gap:20px;padding:15px 18px;background:#f6f7fc;border-radius:7px;margin-bottom:18px;font-size:14px}.dialog-meta small{display:block;margin-bottom:3px}.preview-portrait{max-width:420px;margin:auto;position:relative}.preview-portrait .portrait{height:430px;border-radius:8px}.watermark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform:rotate(-23deg);color:#ffffff9c;font-size:16px;pointer-events:none}.lightbox-caption{text-align:center;margin:17px 0;font-size:13px;color:var(--muted)}#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#23314b;color:white;padding:11px 20px;border-radius:8px;z-index:100;font-size:14px;box-shadow:0 5px 30px #14223a30;display:none}.notice{padding:12px 16px;background:#f5f2fd;color:#77658f;border:1px solid #e9e1f6;border-radius:7px;font-size:13px;margin-bottom:18px}.notice.warning{background:#fff8ea;border-color:#f3e5c4;color:#936b2d}.locked{min-height:140px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#8b97ab;gap:7px;background:repeating-linear-gradient(135deg,#fafbfe,#fafbfe 8px,#f6f8fc 8px,#f6f8fc 9px);border-radius:8px}.locked b{color:#6f7c93}.error{color:var(--red);font-size:13px;margin:8px 0}.skip{position:fixed;top:-50px}.skip:focus{top:5px;background:white;padding:8px;z-index:99}.subnav{display:flex;gap:20px;margin-bottom:20px;border-bottom:1px solid var(--line)}.subnav button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:9px 0;color:#7c879c}.subnav .active{color:var(--violet);border-bottom-color:var(--violet)}.copy{padding:0 5px;font-size:12px;border:0;background:none;color:#9984c5}.footer-note{font-size:12px;color:#929db0;text-align:center;margin-top:30px}.file-link{font-size:13px;line-height:1.9}.reward-detail{display:none}.wide{width:100%}.checked{color:var(--green)}.row-expanded td{background:#f8f6fe;white-space:normal}.row-expanded p{font-size:13px;line-height:1.8}.list-entry{width:100%;text-align:left;padding:16px;border-radius:8px;display:flex;align-items:center;gap:15px}.list-avatar{width:46px;height:46px;border-radius:13px;background:#eee8fb;color:#8c71c2;display:grid;place-items:center;font-size:20px}.finance-rule{font-size:21px;text-align:center;margin:22px 0;color:#6d54ab}.search-banner{background:#fff;border:1px solid var(--line);padding:15px 20px;border-radius:8px;margin-bottom:20px}.role-card{border:1px solid var(--line);border-radius:8px;padding:16px}.role-card h3{margin-bottom:8px}.role-card p{font-size:13px;color:var(--muted);margin:5px 0}.mini-stat{display:flex;justify-content:space-between;font-size:14px;padding:9px 0;border-bottom:1px solid var(--line)}.mini-stat:last-child{border-bottom:0}
+@media(min-width:1700px){.main{padding-left:40px;padding-right:40px}.profile{padding:25px 28px}}@media(max-width:1250px){.sidebar{width:176px;padding:23px 13px}.workspace{margin-left:176px}.main{padding:20px}.profile{gap:17px;padding:18px}.profile-main{min-width:240px}.profile-stats{gap:15px;padding-left:18px}.profile-stats b{font-size:17px}.profile-actions{display:none}.tabs{gap:18px}.cols5{grid-template-columns:repeat(3,1fr)}.value-facts b{font-size:18px}.card{padding:17px}.metric-value{font-size:24px}.photos{grid-template-columns:repeat(4,1fr)}}@media(max-width:1000px){.sidebar{width:66px;padding:20px 8px}.brand{font-size:16px;letter-spacing:0;margin:0 4px 30px}.brand span,.side-link .label,.nav-caption,.side-foot{display:none}.side-link{padding:12px;justify-content:center}.workspace{margin-left:66px}.cols4{grid-template-columns:repeat(2,1fr)}.profile-stats{grid-template-columns:repeat(2,1fr)}.cols3{grid-template-columns:repeat(2,1fr)}.context-bar label{display:none}.main-side{grid-template-columns:1fr}.profile-main{min-width:220px}.cols2{gap:13px}.photos{grid-template-columns:repeat(5,1fr)}.kv.three{grid-template-columns:repeat(2,1fr)}}@media(max-width:720px){body{font-size:15px}.sidebar{display:none}.workspace{margin-left:0}.topbar{padding:0 15px;height:52px}.topbar .crumb{display:none}.main{padding:17px 12px}.page-title{align-items:flex-start;gap:12px;flex-wrap:wrap}h1{font-size:23px}.profile{flex-wrap:wrap;gap:15px}.avatar{width:60px;height:60px;font-size:26px}.profile-main{min-width:0;flex:1}.profile-stats{flex-basis:100%;border:0;padding:14px 0 0;border-top:1px solid var(--line);grid-template-columns:repeat(4,1fr);gap:10px}.profile-stats small{font-size:11px}.profile-stats b{font-size:15px}.profile-name{font-size:21px}.tabs{gap:20px;padding:0 15px}.cols2,.cols3,.main-side{grid-template-columns:1fr}.cols4,.cols5{grid-template-columns:repeat(2,minmax(0,1fr))}.between.content-heading{align-items:flex-start;flex-wrap:wrap}.metric-value{font-size:24px}.calendar button{min-height:70px;padding:7px}.calendar{gap:4px}.daymarks span{font-size:9px;padding:1px 2px}.calendar .daymarks{gap:2px}.card{padding:16px}.value-facts{gap:8px}.value-facts b{font-size:18px}.dialog-body{padding:18px}.dialog-head{padding:18px}.overlay{padding:12px}.dialog-meta{flex-wrap:wrap;gap:10px}.photos{grid-template-columns:repeat(3,1fr)}.kv.three{grid-template-columns:repeat(2,1fr)}.period input{max-width:140px}.context-bar select{max-width:140px}.task-header{gap:12px}.donut-layout{gap:14px}.donut{width:135px;height:135px}.table-wrap{margin-bottom:3px}.hero-story h2{font-size:18px}.story-links{gap:12px;flex-wrap:wrap}.preview-portrait .portrait{height:330px}}@media print{.sidebar,.topbar,.context-bar,.profile-actions,.tabs,.overlay{display:none}.workspace{margin:0}.main{padding:0}.card{break-inside:avoid;box-shadow:none}.footer-note{display:none}}
+/* Confirmed summary, task and inspection updates · 2026-11-30 */
+.profile.profile-v3{display:grid;grid-template-columns:minmax(292px,.9fr) minmax(0,2.15fr) 108px;column-gap:20px;row-gap:12px;padding:21px 22px 13px;align-items:start}
+.summary-identity{display:flex;gap:14px;align-items:center;min-width:0}.summary-identity .avatar{width:62px;height:62px;border-radius:50%;font-size:27px}.summary-identity .avatar::after{bottom:7px;font-size:7px}.summary-identity .profile-main{min-width:0;flex:1}.summary-name{gap:6px;align-items:center}.summary-name .profile-name{font-size:21px;margin:0}.summary-name .badge{font-size:11px;padding:3px 6px}.summary-id{font-size:12px;color:#7a879f;line-height:1.9}.summary-id>span{margin-left:7px}.summary-identity .profile-meta{gap:5px;margin-top:8px}.summary-identity .profile-meta .badge{font-size:11px;padding:3px 6px}.profile-overview{border-left:1px solid var(--line);padding-left:20px;min-width:0;align-self:center}.summary-metrics{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:11px}.summary-stat{min-width:0}.summary-stat small{display:block;font-size:12px;margin-bottom:7px;white-space:nowrap}.summary-value{background:none;border:0;border-radius:3px;padding:0;font-size:16px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.5px;text-align:left}.summary-value:hover{background:none;color:var(--violet);text-decoration:underline}.summary-secondary{display:flex;gap:11px 17px;flex-wrap:wrap;margin-top:20px;font-size:12px;color:#79869d;align-items:center}.summary-secondary button{font-size:12px}.profile-v3 .profile-actions{display:flex;flex-direction:column;gap:7px;align-self:center}.profile-v3 .profile-actions button{font-size:13px;padding:6px 10px}.summary-timestamps{grid-column:1/-1;display:flex;justify-content:flex-end;gap:22px;color:#9aa5b7;font-size:11px}
+.overlay.task-drawer>.dialog{width:min(94vw,1440px)}.overlay.inspection-drawer>.dialog{width:min(94vw,1600px)}.task-drawer .dialog-body{background:#f7f8fc}.task-drawer .task-table th,.task-drawer .task-table td{font-size:13px;padding:12px}.task-drawer .task-table td small{display:block;font-size:11px;white-space:nowrap}.task-drawer .task-table button{font-size:13px}.task-drawer .task-table .progress{min-width:100px}.task-drawer .task-table .badge{font-size:11px}.task-drawer .metric-value{font-size:25px}.task-drawer .task-table .table-wrap{overscroll-behavior-x:contain}.share-facts{display:grid;grid-template-columns:1.2fr 1fr 1fr .7fr;gap:25px;align-items:start}.share-facts small{display:block;font-size:13px;margin-bottom:7px}.share-facts b{display:block;font-size:23px;font-weight:650}.share-facts .progress{max-width:230px}.share-reward{border-left:3px solid #5caa95}.task-drawer .task-header{margin-bottom:13px}.task-drawer .task-header h3{font-size:19px}.task-drawer [data-section=daily-tasks] th{white-space:nowrap}
+.inspection-identity{padding:0 0 19px;border-bottom:1px solid var(--line);margin-bottom:20px}.inspection-avatar{width:54px;height:54px;display:grid;place-items:center;border-radius:13px;color:white;font-size:26px;background:linear-gradient(145deg,#baa9e7,#6f54bd);box-shadow:inset 0 0 0 2px #ead7a6}.inspection-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;font-size:13px;margin-top:20px;color:#7e8ba1}.inspection-meta b{color:#465b7e;margin-left:10px}.inspection-layout{display:grid;grid-template-columns:minmax(230px,28%) minmax(0,1fr);gap:20px;align-items:start}.inspection-room{border:1px solid var(--line);border-radius:8px;padding:18px;position:sticky;top:0}.inspection-cover{aspect-ratio:3/4.2;border-radius:9px;background:#f0ebff;color:#a18bca;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px}.inspection-cover>span{font-size:60px}.inspection-cover>small{color:#a18bca}.inspection-room-facts{font-size:13px;color:#8490a3;margin-top:20px}.inspection-room-facts p{margin:9px 0}.inspection-room-facts b{color:#526580}.inspection-gallery,.inspection-detection{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:white;min-width:0}.inspection-heading{padding:17px 19px;border-bottom:1px solid var(--line)}.inspection-dates{background:none;padding:14px 18px 10px;gap:6px;border-radius:0}.inspection-dates button{border:1px solid #e1e4ef;background:white;padding:6px 10px;font-size:12px;box-shadow:none}.inspection-dates .active{background:#f1ebff;border-color:#c6b2fa}.inspection-gallery-scroll{max-height:520px;overflow-y:auto;overscroll-behavior:contain;padding:13px 19px 0}.inspection-gallery-scroll h3{font-size:14px}.inspection-gallery .photos{grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}.inspection-gallery .portrait{height:auto;aspect-ratio:3/4}.inspection-gallery .photo-time{font-size:10px}.inspection-gallery .wide{font-size:12px;padding:7px}.inspection-note{padding:0 19px 13px;margin:0}.inspection-detection{margin-top:18px}.inspection-detection table{font-size:12px}.inspection-detection th{font-size:12px}.inspection-detection td{padding:11px}.inspection-content{min-width:0}
+@media(min-width:1650px){.summary-value{font-size:18px}.summary-metrics{gap:18px}.summary-secondary{gap:25px}.profile.profile-v3{grid-template-columns:330px minmax(0,1fr) 112px}.summary-stat small{font-size:13px}.summary-identity .profile-meta .badge{font-size:12px}.summary-id{font-size:13px}}
+@media(max-width:1249px){.profile.profile-v3{grid-template-columns:280px minmax(0,1fr) 100px;column-gap:15px;padding:18px 17px 12px}.summary-identity{gap:10px}.summary-identity .avatar{width:48px;height:48px;font-size:23px}.summary-identity .avatar::after{font-size:6px;bottom:5px}.summary-name .profile-name{font-size:19px}.profile-overview{padding-left:14px}.summary-metrics{gap:7px}.summary-value{font-size:14px;letter-spacing:-.6px}.summary-stat small{font-size:11px}.summary-secondary{gap:5px 13px;margin-top:16px}.summary-secondary,.summary-secondary button{font-size:11px}.profile-v3 .profile-actions button{padding:6px 8px}}
+@media(max-width:1100px){.profile.profile-v3{grid-template-columns:minmax(0,1fr) 112px}.profile-overview{grid-row:2;grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:16px 0 0}.profile-v3 .profile-actions{grid-column:2;grid-row:1}.summary-identity .avatar{width:62px;height:62px}.summary-identity .profile-meta .badge{font-size:12px}.summary-value{font-size:16px}.summary-secondary,.summary-secondary button{font-size:12px}.summary-secondary{margin-top:13px}.summary-stat small{font-size:12px}.inspection-gallery .photos{grid-template-columns:repeat(4,minmax(0,1fr))}.inspection-gallery-scroll{max-height:480px}}
+@media(max-width:720px){.profile.profile-v3{grid-template-columns:minmax(0,1fr);gap:14px;padding:16px}.summary-identity .avatar{width:54px;height:54px}.profile-v3 .profile-actions{grid-column:1;grid-row:3;flex-direction:row;display:flex}.profile-v3 .profile-actions button{flex:1;padding:8px}.summary-metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 10px}.summary-value{font-size:14px}.summary-timestamps{flex-wrap:wrap;justify-content:flex-start;gap:3px;font-size:10px}.summary-secondary{gap:4px 12px}.share-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.share-facts b{font-size:20px}.task-drawer .task-header{align-items:flex-start}.task-drawer .task-header .spacer{display:none}.task-drawer .task-header{justify-content:space-between}.task-drawer .grid.cols3{grid-template-columns:1fr}.inspection-layout{grid-template-columns:1fr}.inspection-room{position:static;display:grid;grid-template-columns:100px minmax(0,1fr);gap:16px;padding:12px}.inspection-cover{aspect-ratio:3/4}.inspection-cover>span{font-size:34px}.inspection-cover>small{font-size:8px}.inspection-meta{grid-template-columns:1fr;gap:6px;margin-top:13px}.inspection-meta b{margin-left:5px}.inspection-identity .between{align-items:flex-start;flex-wrap:wrap}.inspection-gallery .photos{grid-template-columns:repeat(3,minmax(0,1fr))}.inspection-gallery-scroll{max-height:430px;padding:12px}.inspection-heading{padding:13px}.inspection-dates{padding:12px}.inspection-room-facts{margin-top:0}.overlay.task-drawer>.dialog,.overlay.inspection-drawer>.dialog{width:96vw}.summary-identity .profile-main{min-width:0}.summary-id{font-size:11px}.summary-id>span{display:block;margin-left:0}.summary-identity .profile-meta .badge{font-size:10px}.summary-name .profile-name{font-size:20px}.summary-name .badge{font-size:10px}}
+/* Full-width summary and factual overview · V2.2 */
+.workspace>.main{width:100%;max-width:none;margin:0;padding:16px 20px 30px}.workspace>.topbar{height:46px;padding:0 20px}.topbar-tools{display:flex;align-items:center;gap:15px}.topbar .context-bar label{font-size:12px}.topbar .context-bar select{font-size:12px;padding:5px 25px 5px 9px}.topbar .demo-chip{font-size:11px;padding:3px 7px}.workspace .footer-note{margin-top:18px}.workspace .tabs{margin-bottom:16px;gap:30px;padding:0 20px;border-radius:8px}.workspace .tabs button{padding:13px 1px;font-size:14px}
+.profile.profile-v3.profile-v4{display:block;padding:0;margin-bottom:12px;border-radius:10px;overflow:hidden}.profile-v4 .profile-toolbar{min-height:43px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:7px 17px;border-bottom:1px solid #edf0f6}.profile-v4 .profile-action-strip{display:flex;align-items:center;gap:12px}.profile-v4 .profile-actions{display:flex;flex-direction:row;gap:8px}.profile-v4 .profile-actions button,.profile-v4 .refresh-button,.profile-v4 .back-button{font-size:12px;padding:5px 11px;line-height:1.5}.profile-v4 .back-button{color:#79869d;background:#fafbfe}.profile-v4 .refresh-button{color:#79869d;border-color:transparent;background:#f6f8fc}.profile-v4 .summary-body{display:grid;grid-template-columns:340px minmax(0,1fr);align-items:center;gap:24px;position:relative;padding:14px 20px 29px;min-height:122px}.profile-v4 .summary-identity{gap:14px;align-items:center}.profile-v4 .summary-identity .avatar{width:58px;height:58px}.profile-v4 .profile-main{min-width:0}.profile-v4 .summary-name{gap:6px}.profile-v4 .summary-name .profile-name{font-size:21px}.profile-v4 .summary-id{line-height:1.8;font-size:11px;display:flex;align-items:center;gap:3px;flex-wrap:wrap}.profile-v4 .summary-id>span{margin-left:0}.profile-v4 .secondary-id{white-space:nowrap}.profile-v4 .summary-location{font-size:11px;line-height:1.8;color:#8490a5}.profile-v4 .profile-meta{gap:5px;margin-top:5px}.profile-v4 .profile-meta .badge{font-size:10px;padding:3px 6px}.profile-v4 .profile-overview{grid-row:auto;grid-column:auto;border-left:1px solid var(--line);border-top:0;padding:0 0 0 24px;min-width:0;align-self:center}.profile-v4 .summary-metrics{grid-template-columns:repeat(7,minmax(0,1fr));gap:16px}.profile-v4 .summary-stat small{font-size:12px;margin-bottom:7px}.profile-v4 .summary-value{font-size:17px;letter-spacing:-.3px;font-weight:650}.profile-v4 .summary-secondary{margin-top:19px;gap:8px 25px;font-size:11px}.profile-v4 .summary-secondary button{font-size:11px}.profile-v4 .summary-timestamps{position:absolute;right:20px;bottom:8px;display:flex;gap:21px;font-size:10px;line-height:1.5}
+.overview-section-heading,.overview-period{display:flex;align-items:center;justify-content:space-between;gap:12px}.overview-section-heading{margin-bottom:9px}.overview-section-heading h2,.overview-period h2{font-size:15px;font-weight:650}.overview-section-heading small{font-size:11px}.today-band{display:grid;grid-template-columns:2fr 3fr 2fr;gap:0;background:white;border:1px solid var(--line);border-radius:9px;box-shadow:var(--shadow);padding:13px 0 12px}.today-group{padding:0 20px;min-width:0;border-right:1px solid var(--line)}.today-group:last-child{border-right:0}.today-group-title{display:flex;align-items:center;gap:7px;color:#75829b;font-size:12px;margin-bottom:6px}.today-group-title::before{content:"";width:3px;height:10px;border-radius:2px;background:#9a86e3}.today-group.spending .today-group-title::before{background:#eeac47}.today-group.streaming .today-group-title::before{background:#78aa9e}.today-group-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.today-group.spending .today-group-items{grid-template-columns:repeat(3,minmax(0,1fr))}.today-item{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:5px 0 2px;border:0;border-radius:5px;background:white;text-align:left;min-width:0}.today-item:hover{background:#faf8ff;box-shadow:0 0 0 7px #faf8ff}.today-label{font-size:12px;color:#7e8a9f;white-space:nowrap}.today-value{font-size:24px;line-height:1.5;letter-spacing:-.5px;font-weight:650;white-space:nowrap}.today-item.emphasis .today-value{font-size:26px;color:#6c4de6}.today-group.spending .today-item:not(.emphasis) .today-value{font-size:22px}.today-note{font-size:10px;color:#9aa5b7;white-space:nowrap}.today-group.streaming .today-value{font-size:22px}.overview-period{margin:16px 0 10px}.overview-period>span{font-size:11px;color:#8c98aa}.overview-charts{gap:14px;margin-bottom:14px}.overview-chart{position:relative;padding:16px 18px 12px}.overview-chart .card-head{margin-bottom:7px}.overview-chart h3,.overview-rank h3,.overview-status h3{font-size:15px}.overview-chart .card-head p,.overview-rank .card-head p,.overview-status .card-head p{font-size:11px;margin-top:4px;color:#8c97aa}.overview-chart .card-head>.text{font-size:11px;white-space:nowrap}.overview-svg{display:block;width:100%;height:235px;overflow:visible}.overview-svg text{font:11px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;fill:#8f9caf}.overview-svg .gridline{stroke:#e9edf6;stroke-dasharray:3 4}.overview-svg g[data-a]{cursor:pointer;outline:none}.overview-svg g[data-a]:hover>.overview-day-highlight,.overview-svg g[data-a]:focus>.overview-day-highlight{fill:#f1f2fa;fill-opacity:.7}.overview-legend{margin-top:3px;gap:8px 15px;font-size:10px;align-items:center;min-height:18px}.overview-legend i{width:7px;height:7px;margin-right:5px}.legend-help{margin-left:auto;color:#a2aabb;font-size:9px}.overview-tooltip{position:absolute;z-index:8;min-width:190px;max-width:235px;background:#fffffff5;border:1px solid #e8eaf2;box-shadow:0 5px 22px #24354d21;border-radius:7px;padding:11px 13px;font-size:12px;pointer-events:none}.overview-tooltip[hidden]{display:none}.overview-tooltip>b{font-size:12px;font-weight:550;display:block;margin-bottom:7px;color:#64738c}.overview-tooltip>div{display:flex;justify-content:space-between;align-items:center;gap:20px;line-height:1.9}.overview-tooltip strong{font-weight:550;font-size:12px}.overview-tooltip i{display:inline-block;width:7px;height:7px;background:var(--c);border-radius:50%;margin-right:6px}.overview-tooltip small{display:block;margin-top:6px;font-size:10px;color:#9aa5b7}.chart-empty{height:245px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.overview-bottom{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.15fr) minmax(260px,.8fr);gap:14px;align-items:stretch}.overview-rank,.overview-status{padding:16px 18px;min-width:0}.overview-rank .card-head,.overview-status .card-head{margin-bottom:14px}.overview-rank table{table-layout:fixed;font-size:12px}.overview-rank th{font-size:11px;padding:10px 6px}.overview-rank th:nth-child(1){width:8%}.overview-rank th:nth-child(2){width:26%}.overview-rank th:nth-child(3){width:45%}.overview-rank th:nth-child(4){width:21%;text-align:right}.overview-rank td{padding:12px 6px;vertical-align:middle;white-space:normal;font-size:12px;overflow-wrap:anywhere}.overview-rank td:nth-child(4){text-align:right;white-space:nowrap}.overview-rank td>small{display:block;font-size:10px;color:#9ba7ba;margin-top:3px}.overview-rank .rank-person{font-size:12px;text-align:left;color:#53647e;line-height:1.6;max-width:100%;overflow-wrap:anywhere}.rank-guild{font-size:10px;color:#9aa6b8;line-height:1.7}.rank-guild span{display:block}.rank-guild b{font-size:10px;font-weight:500;color:#52647d}.rank-guild button{font-size:10px;color:#52647d;padding:0;text-align:left;line-height:1.7}.rank-amount{font-size:12px;color:#34435e}.rank-composition{margin-top:12px}.rank-composition>div:first-child{display:flex;gap:6px 10px;flex-wrap:wrap;font-size:10px;color:#8b96a9}.rank-composition span>i{display:inline-block;width:6px;height:6px;background:var(--c);margin-right:4px;border-radius:1px}.composition-track{display:flex;width:100%;height:6px;background:#f0f2f7;border-radius:4px;overflow:hidden;margin-top:8px}.composition-track i{display:block;height:100%}.rank-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}.rank-footer .text{font-size:11px}.rank-footer small{font-size:9px;white-space:nowrap}.overview-status-list{margin:0;padding:0 0 10px;border-bottom:1px solid var(--line)}.overview-status-list>div{display:grid;grid-template-columns:65px minmax(0,1fr);gap:8px;margin:12px 0;font-size:12px}.overview-status-list dt{color:#8e9aae;font-size:11px}.overview-status-list dd{margin:0;font-size:12px}.overview-status-list .text{font-size:12px;text-align:left}.status-badges{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.status-badges .badge{font-size:10px}.pending-fact{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff8eb;border:1px solid #f7e7c7;color:#9b762d;border-radius:6px;padding:9px 10px;font-size:11px;margin-top:12px}.pending-fact b{font-weight:650}.pending-fact .text{font-size:11px;white-space:nowrap}.status-footer{display:flex;gap:18px;margin-top:17px}.status-footer .text{font-size:11px}
+@media(min-width:1900px){.profile-v4 .summary-body{grid-template-columns:370px minmax(0,1fr);gap:30px;min-height:124px}.profile-v4 .summary-value{font-size:20px}.profile-v4 .summary-stat small{font-size:13px}.profile-v4 .summary-secondary,.profile-v4 .summary-secondary button{font-size:12px}.profile-v4 .summary-id,.profile-v4 .summary-location{font-size:12px}.profile-v4 .profile-meta .badge{font-size:11px}.overview-svg{height:250px}.today-value{font-size:27px}.today-group.streaming .today-value{font-size:26px}.today-group.spending .today-item:not(.emphasis) .today-value{font-size:24px}.today-label{font-size:13px}.overview-rank td{font-size:13px;padding-top:13px;padding-bottom:13px}.overview-rank .rank-person{font-size:13px}.rank-guild,.rank-guild b,.rank-guild button{font-size:11px}.overview-status-list>div{margin:15px 0}.rank-footer small{font-size:10px}}
+@media(max-width:1249px){.workspace>.main{padding:14px 16px 25px}.profile-v4 .summary-body{grid-template-columns:290px minmax(0,1fr);gap:18px;padding-left:17px;padding-right:17px}.profile-v4 .profile-overview{padding-left:18px}.profile-v4 .summary-metrics{gap:9px}.profile-v4 .summary-value{font-size:15px}.profile-v4 .summary-stat small{font-size:11px}.profile-v4 .summary-secondary{gap:6px 15px}.profile-v4 .summary-identity .avatar{width:49px;height:49px}.profile-v4 .summary-name .profile-name{font-size:20px}.today-group{padding:0 15px}.today-group-items{gap:9px}.today-value{font-size:21px}.today-item.emphasis .today-value{font-size:23px}.today-group.spending .today-item:not(.emphasis) .today-value,.today-group.streaming .today-value{font-size:20px}.today-note{font-size:9px}.overview-bottom{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(240px,.8fr)}.overview-rank,.overview-status{padding:14px 12px}.overview-rank th{font-size:10px;padding-left:4px;padding-right:4px}.overview-rank td{padding-left:4px;padding-right:4px}.rank-footer{flex-wrap:wrap}.legend-help{display:none}}
+@media(max-width:1100px){.profile-v4 .summary-body{grid-template-columns:280px minmax(0,1fr);gap:16px;min-height:158px}.profile-v4 .summary-metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 13px}.profile-v4 .summary-secondary{margin-top:12px}.overview-bottom{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-bottom>.overview-status{grid-column:1/-1}.overview-status-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.overview-status-list>div{grid-template-columns:1fr;gap:3px;margin:0}.overview-status .status-badges{display:inline-flex;margin:12px 20px 0 0}.overview-status .pending-fact{display:inline-flex;margin:12px 0 0}.overview-status .status-footer{margin-top:10px}.today-band{grid-template-columns:repeat(2,minmax(0,1fr))}.today-group.spending{grid-column:1/-1;grid-row:2;border-top:1px solid var(--line);border-right:0;margin-top:12px;padding-top:10px}.today-group.streaming{grid-column:2;grid-row:1}.overview-charts{grid-template-columns:1fr 1fr}.overview-svg{height:220px}.overview-legend{font-size:9px}.overview-chart{padding:14px}.overview-chart .card-head{align-items:flex-start}.overview-chart h3{font-size:14px}.overview-chart .card-head p{font-size:10px}}
+@media(max-width:800px){.overview-charts{grid-template-columns:1fr}.overview-svg{height:235px}.overview-bottom{grid-template-columns:1fr}.overview-bottom>.overview-status{grid-column:auto}.overview-status-list{display:block}.overview-status-list>div{display:grid;grid-template-columns:80px minmax(0,1fr);margin:10px 0}.overview-period{align-items:flex-start;flex-direction:column;gap:3px}.overview-rank th{font-size:11px}.overview-rank .rank-person{font-size:13px}.rank-guild,.rank-guild b,.rank-guild button{font-size:11px}.rank-footer{flex-wrap:nowrap}.rank-footer small{font-size:9px}}
+@media(max-width:720px){.workspace>.main{padding:10px 12px 20px}.workspace>.topbar{height:42px;padding:0 12px}.topbar .demo-chip{display:none}.topbar-tools{width:100%;justify-content:flex-end}.topbar .context-bar{gap:7px}.profile-v4 .profile-toolbar{padding:8px 12px;flex-wrap:wrap;gap:8px}.profile-v4 .profile-action-strip{width:100%;gap:7px;justify-content:space-between}.profile-v4 .profile-actions{display:flex;flex-direction:row;gap:6px;width:auto;flex:1}.profile-v4 .profile-actions button{font-size:11px;padding:6px 8px;flex:1}.profile-v4 .refresh-button{font-size:11px;padding:6px}.profile-v4 .summary-body{display:flex;flex-direction:column;gap:12px;align-items:stretch;padding:13px 14px 35px}.profile-v4 .summary-identity .avatar{width:50px;height:50px}.profile-v4 .profile-overview{border-left:0;border-top:1px solid var(--line);padding:12px 0 0}.profile-v4 .summary-id{font-size:11px;display:block}.profile-v4 .summary-id .secondary-id{display:inline-block;margin-left:5px}.profile-v4 .summary-name .profile-name{font-size:20px}.profile-v4 .summary-metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 10px}.profile-v4 .summary-value{font-size:13px}.profile-v4 .summary-stat small{font-size:10px}.profile-v4 .summary-secondary,.profile-v4 .summary-secondary button{font-size:10px}.profile-v4 .summary-timestamps{left:14px;right:14px;bottom:7px;gap:2px;justify-content:flex-start;flex-wrap:wrap;font-size:9px}.workspace .tabs{padding:0 13px;gap:22px;margin-bottom:13px}.workspace .tabs button{font-size:13px;padding:11px 0}.overview-section-heading{align-items:flex-start;flex-wrap:wrap;gap:4px}.overview-section-heading small{font-size:10px}.today-group{padding:0 12px}.today-group-title{font-size:11px}.today-label{font-size:11px}.today-value{font-size:21px}.today-group.streaming .today-value{font-size:17px}.today-item.emphasis .today-value{font-size:22px}.today-group.spending .today-item:not(.emphasis) .today-value{font-size:18px}.today-note{font-size:8px}.today-group.spending .today-group-items{gap:7px}.today-item{gap:3px}.overview-svg{height:215px}.overview-chart .card-head>.text{font-size:10px}.overview-chart h3,.overview-rank h3,.overview-status h3{font-size:14px}.overview-period>span{font-size:10px}.overview-legend{gap:6px 11px;font-size:9px}.overview-status .pending-fact{display:flex}.overview-status .status-badges{display:flex}.overview-rank td>small{font-size:9px}.rank-guild,.rank-guild b,.rank-guild button{font-size:10px}.overview-rank .rank-person{font-size:12px}.rank-amount{font-size:11px}}
+
+@media(min-width:1250px){.profile-v4 .summary-body{grid-template-columns:400px minmax(0,1fr);min-height:122px}.profile-v4 .summary-metrics{gap:13px}.profile-v4 .summary-value{font-size:16px}}
+@media(min-width:1900px){.profile-v4 .summary-body{grid-template-columns:440px minmax(0,1fr);min-height:122px}.profile-v4 .summary-value{font-size:19px}.profile-v4 .summary-secondary{gap:25px}}
+.overview-chart .overview-svg{height:224px}.overview-svg text{font-size:11px}
+/* Fixed-period recent value summary · V2.3 */
+.recent-value-section{margin-top:16px}.recent-value-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.recent-value-grid.user-only{grid-template-columns:1fr}.recent-value-card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:9px;padding:14px 18px 15px;box-shadow:var(--shadow);position:relative}.recent-value-card>h3{font-size:15px;font-weight:650;line-height:1.5;margin:0 0 9px}.recent-value-card.host-value{border-top:2px solid #a28be8}.recent-value-card.user-value{border-top:2px solid #78b5a5}.recent-value-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.recent-value-metric{min-width:0}.recent-value-metric+div{border-left:1px solid #edf0f6;padding-left:24px}.recent-value-button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:0;background:none;border-radius:4px;padding:0;max-width:100%;line-height:1.5}.recent-value-button:hover{background:none;color:var(--violet)}.recent-value-button:hover .recent-value-number,.recent-value-button:hover .recent-duration-number{text-decoration:underline;text-underline-offset:4px}.recent-value-label{font-size:12px;color:#8591a6;white-space:nowrap}.recent-value-number{font-size:29px;font-weight:650;letter-spacing:-.5px;line-height:1.5;white-space:nowrap;color:#273751}.host-value .recent-value-number{color:#6c4de6}.recent-duration-number{font-size:25px;font-weight:600;letter-spacing:-.3px;line-height:1.74;white-space:nowrap;color:#43546f}.recent-change{display:block;font-size:12px;line-height:1.6;margin-top:1px;color:#8995a7;font-variant-numeric:tabular-nums}.recent-change.increase{color:#248e78}.recent-change.decrease{color:#b37552}.recent-change.zero-base,.recent-change.equal{color:#8995a7}.recent-duration-split{display:flex;flex-wrap:wrap;gap:3px 17px;color:#8793a8;font-size:12px;line-height:1.6;margin-top:1px}.recent-duration-split>span{white-space:nowrap}.recent-value-card .locked{min-height:80px;font-size:13px}.recent-value-card .locked small{font-size:11px}.relationship-heading{margin:16px 0 10px}.overview-bottom>.overview-status{align-self:start}.current-restrictions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:15px 0;font-size:12px;color:#8592a8}.current-restrictions .badge{font-size:11px;padding:4px 11px}
+@media(min-width:1900px){.recent-value-card{padding:15px 20px 16px}.recent-value-card>h3{font-size:16px}.recent-value-label{font-size:13px}.recent-value-number{font-size:32px}.recent-duration-number{font-size:27px;line-height:1.78}.recent-change,.recent-duration-split{font-size:13px}.recent-value-metric+div{padding-left:30px}.recent-value-columns{gap:30px}}
+@media(max-width:1249px){.recent-value-columns{gap:15px}.recent-value-metric+div{padding-left:15px}.recent-value-number{font-size:25px}.recent-duration-number{font-size:22px;line-height:1.7}.recent-value-card{padding:13px 15px 14px}.recent-change,.recent-duration-split{font-size:11px}.recent-duration-split{gap:2px 10px}.recent-value-label{font-size:11px}}
+@media(max-width:850px){.recent-value-grid{grid-template-columns:1fr}.recent-value-number{font-size:28px}.recent-duration-number{font-size:24px;line-height:1.75}.recent-value-card>h3{font-size:15px}.recent-value-label{font-size:12px}.recent-change,.recent-duration-split{font-size:12px}.recent-value-metric+div{padding-left:22px}.recent-value-columns{gap:22px}}
+@media(max-width:480px){.recent-value-card{padding:13px 14px 14px}.recent-value-number{font-size:25px}.recent-duration-number{font-size:22px;line-height:1.72}.recent-value-columns{gap:13px}.recent-value-metric+div{padding-left:13px}.recent-value-label{font-size:11px}.recent-change{font-size:11px}.recent-duration-split{font-size:10px;gap:1px 9px}.recent-value-section{margin-top:14px}.recent-value-card>h3{margin-bottom:8px}.relationship-heading small{font-size:10px}}
+/* Admin task drawers · V2.5: compact structure, readable text */
+.task-drawer .dialog-head{padding:16px 22px;flex-shrink:0}.task-drawer .dialog-head h2{font-size:20px;line-height:1.5}.task-drawer .dialog-head p{font-size:13px;margin-top:3px}.task-drawer .dialog-body{padding:16px 22px 22px;background:#f6f8fc;flex:1;min-height:0}.task-drawer .dialog-foot{padding:12px 22px;flex-shrink:0;justify-content:space-between;align-items:center}.task-drawer .dialog-foot small{font-size:13px}.task-drawer .dialog-foot button{font-size:14px;padding:8px 15px}
+.task-control-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:14px;min-height:38px}.task-control-row>.text{font-size:14px;white-space:nowrap}.task-config-label{display:flex;align-items:center;gap:9px;color:#67768e;font-size:14px}.task-config-label select{font-size:14px;padding:8px 30px 8px 10px;min-width:168px}.task-period-inline{display:flex;gap:10px;align-items:center;font-size:14px;color:#53627c}.task-period-inline small{font-size:13px}.task-control-row .segmented button{font-size:14px;padding:7px 12px}
+.task-reward-overview{display:flex;gap:24px;align-items:center;padding:16px 18px;background:#f1edff;border:1px solid #e4dcfc;border-radius:9px;margin-bottom:14px;min-width:0}.task-total-reward{min-width:198px;flex-shrink:0}.task-total-reward>span{display:block;font-size:14px;color:#66557f}.task-total-reward>div{display:flex;align-items:baseline;gap:9px;margin-top:3px}.task-total-reward b{font-size:28px;font-weight:650;line-height:1.3;color:#6c4de6;font-variant-numeric:tabular-nums}.reward-unit{font-size:13px;color:#7f7296}.task-total-reward>small{font-size:13px;display:block;margin-top:3px;color:#7c7192}.task-reward-breakdown{display:flex;gap:20px;flex-wrap:wrap;max-width:470px;font-size:13px;color:#7a6c94}.task-reward-breakdown>span{display:flex;flex-direction:column;gap:4px;white-space:nowrap}.task-reward-breakdown b{font-size:16px;color:#57466e;font-weight:600;font-variant-numeric:tabular-nums}.task-agent-reward{border-left:1px solid #dcd4ed;padding-left:24px;flex-shrink:0}.task-agent-reward>span{display:block;font-size:13px;color:#7a6c94}.task-agent-reward>b{display:block;font-size:20px;line-height:1.5;font-weight:600;color:#655276;white-space:nowrap}.task-reward-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-left:auto}.task-reward-side .badge{font-size:13px}.task-reward-side .text{font-size:14px;white-space:nowrap}.task-reward-note{font-size:14px;color:#67577d}.task-reward-note small{font-size:13px;display:inline-block;margin-top:4px}
+.task-section{background:white;border:1px solid var(--line);border-radius:9px;padding:16px 14px 14px;margin-bottom:14px;min-width:0}.task-section:last-child{margin-bottom:0}.compact-section-heading{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px;min-height:26px}.compact-section-heading h3{font-size:16px;font-weight:650;white-space:nowrap}.compact-section-heading>small{font-size:13px;color:#748099}.compact-section-heading>.text{font-size:14px;white-space:nowrap}.task-drawer .task-section table{font-size:14px;min-width:1190px}.task-drawer .task-section th{font-size:13px;padding:10px 9px;color:#65748d;background:#f5f7fb}.task-drawer .task-section td{font-size:14px;padding:10px 9px;vertical-align:middle}.task-drawer .task-section td>b{font-size:14px;font-weight:600}.task-drawer .task-section td small{font-size:13px;color:#75829a;line-height:1.5;margin-top:3px;display:block}.task-drawer .task-section td button{font-size:14px}.task-drawer .task-section td>.badge{font-size:13px;padding:4px 8px}.task-drawer .task-section .task-group-cell{background:#fcfcff;min-width:174px;vertical-align:middle}.task-group-cell>b{display:block;color:#43546f}.task-drawer .task-current-income{display:block;font-size:17px;font-weight:600;line-height:1.5;margin-top:6px;text-align:left}.task-drawer .task-section .task-group-cell small{font-size:13px;margin-top:2px}.task-drawer .task-gate-link{color:#435b7a;font-size:14px;font-weight:500;padding:2px 0;white-space:nowrap}.task-drawer .task-gate-link:hover{color:var(--violet)}.task-inline-progress{display:grid;grid-template-columns:minmax(65px,1fr) 49px;gap:8px;align-items:center;min-width:145px}.task-drawer .task-table .task-inline-progress .progress{height:6px;min-width:0;margin:0;max-width:230px}.task-inline-progress>small{font-size:13px!important;text-align:right;margin:0!important}.task-drawer .tier-income-target>.text{font-size:14px;padding:2px 0;margin-bottom:5px}.task-drawer .tier-income-target .task-inline-progress{min-width:140px}.tier-label{font-size:13px;color:#786291;background:#f2effa;border-radius:4px;padding:4px 7px;white-space:nowrap}.selected-tier>td{background:#fcfbff}.peak-exempt{color:#748099;font-size:14px}.task-context-note{font-size:13px;color:#748099;margin-top:12px;padding-left:10px;border-left:2px solid #b6c5e3;line-height:1.65}
+.task-section.compact-share{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr .8fr;gap:24px;align-items:center;border-left:3px solid #83b8a6;padding:14px 16px}.compact-share h3{font-size:16px;margin:0 0 4px;font-weight:650}.compact-share small{display:block;font-size:13px;color:#748099;line-height:1.6}.compact-share b{display:block;font-size:20px;font-weight:600;line-height:1.5;margin-top:4px;color:#43546f;font-variant-numeric:tabular-nums}.compact-share .purple{color:var(--violet)}.compact-share .progress{height:5px;margin:7px 0 0;max-width:170px}.compact-share .badge{font-size:13px;padding:4px 8px;margin-top:5px}.compact-share .share-state small:last-child{font-size:13px;margin-top:3px}
+.task-drawer .task-daily-section table{min-width:1000px}.task-drawer .task-daily-section td{font-size:14px;padding:9px}.task-drawer .task-daily-section td>.badge{font-size:13px;padding:3px 8px}.task-drawer .task-daily-section td button{font-size:14px}.task-daily-section .task-future{color:#8d9bb1}.task-daily-section .task-future .badge{background:#f4f6fa;color:#8d9bb1}.daily-rule-select{display:flex;align-items:center;gap:9px;color:#748099;font-size:13px}.daily-rule-select select{font-size:14px;padding:7px 30px 7px 10px;max-width:270px}.daily-rule-caption{font-size:13px;color:#748099;margin:0 0 12px;line-height:1.6}
+@media(max-width:1100px){.task-reward-overview{flex-wrap:wrap;gap:16px 24px}.task-reward-breakdown{max-width:none}.task-reward-side{margin-left:auto}.task-section.compact-share{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.compact-share .share-intro{grid-column:1/-1;display:flex;gap:14px;align-items:center}.task-period-inline{flex-wrap:wrap;gap:4px 10px}}
+@media(max-width:600px){.task-drawer .dialog-head{padding:14px 16px}.task-drawer .dialog-body{padding:14px 12px 18px}.task-drawer .dialog-foot{padding:12px}.task-drawer .dialog-foot small{max-width:210px}.task-control-row{gap:10px}.task-control-row .spacer{display:none}.task-control-row .task-period-inline{order:3;flex-basis:100%}.task-control-row .segmented{margin-left:auto}.task-config-label select{min-width:0;max-width:170px}.task-reward-overview{padding:14px;gap:14px}.task-total-reward{min-width:170px}.task-reward-side{align-items:flex-start;margin-left:0}.task-reward-breakdown{order:3;flex-basis:100%;gap:24px}.task-agent-reward{border-left:0;padding-left:0}.task-section{padding:14px 12px}.task-section.compact-share{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.compact-share .share-intro{display:block}.compact-section-heading{gap:10px}.daily-rule-select{order:3;flex-basis:100%;flex-wrap:wrap}.daily-rule-select select{max-width:100%}.task-daily-section .compact-section-heading>.text{margin-left:auto}}
+
+.super-task-group+.super-task-group{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}.super-task-heading{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:0 0 12px}.super-task-heading h3{font-size:15px;color:#43546f}.super-task-heading>span:not(.spacer){display:flex;align-items:center;gap:10px;color:#748099;font-size:13px}.task-drawer .super-task-heading .task-current-income{display:inline-block;font-size:18px;margin-top:0;white-space:nowrap}.super-task-heading>.text{font-size:14px;white-space:nowrap}.task-drawer .super-task-group table{min-width:1050px}.super-tier-hint{font-size:13px;color:#748099;margin-top:8px}.super-task-group .tier-label+small{white-space:nowrap}.task-drawer .super-task-group td:first-child{min-width:92px}
+@media(max-width:600px){.super-task-heading{gap:10px}.super-task-heading>span:not(.spacer){order:3;flex-basis:100%}.super-task-heading>.text{margin-left:auto}}
+
+.task-drawer .super-task-group table{table-layout:fixed}.super-task-group th:nth-child(1){width:8%}.super-task-group th:nth-child(2){width:12%}.super-task-group th:nth-child(3){width:14%}.super-task-group th:nth-child(4){width:23%}.super-task-group th:nth-child(5),.super-task-group th:nth-child(6){width:14%}.super-task-group th:nth-child(7){width:15%}
+
+/* Task comparison values · V2.6 */
+.task-income-ratio{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-bottom:7px;font-variant-numeric:tabular-nums}.task-drawer .task-income-ratio .text{font-size:14px;padding:0;line-height:1.6;white-space:nowrap}.task-income-ratio .task-actual-income{font-weight:650}.task-income-ratio .task-income-threshold{color:#536681}.ratio-divider{color:#7f8ba1}.task-drawer .task-section .tier-income-target{min-width:207px}.task-duration-ratio{display:inline-flex;align-items:baseline;gap:7px;white-space:nowrap;font-variant-numeric:tabular-nums}.duration-threshold{color:#6b7890}.task-duration-ratio>span:first-child{color:#354b68;font-weight:500}.task-future .task-duration-ratio>span:first-child{color:#8d9bb1}
+
+/* Premium reward groups align with super-host hierarchy · V2.7 */
+.premium-task-group+.premium-task-group{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}.task-drawer .premium-task-group table{table-layout:fixed;min-width:1240px}.premium-task-group th:nth-child(1){width:6%}.premium-task-group th:nth-child(2){width:12%}.premium-task-group th:nth-child(3),.premium-task-group th:nth-child(4){width:13%}.premium-task-group th:nth-child(5){width:22%}.premium-task-group th:nth-child(6){width:12%}.premium-task-group th:nth-child(7),.premium-task-group th:nth-child(8){width:11%}
+</style></head><body><a class="skip" href="#content">跳至内容</a><div id="app"></div><div id="layers"></div><div id="toast" role="status"></div><script>'use strict';
+// User-supplied premium configuration: monetary fields are integers scaled by 1000.
+const PREMIUM_HOST_CONFIG_RAW=[
+  {
+    "code": "PREMIUM_HOST_15",
+    "name": "优质主播15$",
+    "type": 1,
+    "incomeRules": [
+      {
+        "level": 1,
+        "validDays": 5,
+        "validDayHours": 2,
+        "totalLiveHours": 18,
+        "dailyPeakHours": 2,
+        "incomeThreshold": 1000,
+        "hostReward": 150000000,
+        "agentReward": 10000000
+      },
+      {
+        "level": 2,
+        "validDays": 5,
+        "validDayHours": 2,
+        "totalLiveHours": 18,
+        "dailyPeakHours": 2,
+        "incomeThreshold": 1000000000,
+        "hostReward": 350000000,
+        "agentReward": 20000000
+      }
+    ],
+    "luckyGiftIncomeRules": [
+      {
+        "level": 1,
+        "validDays": 5,
+        "validDayHours": 2,
+        "totalLiveHours": 18,
+        "dailyPeakHours": 2,
+        "incomeThreshold": 500000000,
+        "hostReward": 120000000,
+        "agentReward": 10000000
+      },
+      {
+        "level": 2,
+        "validDays": 5,
+        "validDayHours": 2,
+        "totalLiveHours": 18,
+        "dailyPeakHours": 2,
+        "incomeThreshold": 1000000000,
+        "hostReward": 280000000,
+        "agentReward": 20000000
+      }
+    ],
+    "shareRewardRule": {
+      "validCount": 1,
+      "hostReward": 10000000
+    }
+  },
+  {
+    "code": "PREMIUM_HOST_30",
+    "name": "优质主播30$",
+    "type": 1,
+    "incomeRules": [
+      {
+        "level": 1,
+        "validDays": 5,
+        "validDayHours": 2,
+        "totalLiveHours": 18,
+        "dailyPeakHours": 2,
+        "incomeThreshold": 1000,
+        "hostReward": 300000000,
+        "agentReward": 10000000
+      },
+      {
+        "level": 2,
+        "validDays": 5,
+        "validDayHours": 2,
+        "totalLiveHours": 18,
+        "dailyPeakHours": 2,
+        "incomeThreshold": 1500000000,
+        "hostReward": 450000000,
+        "agentReward": 20000000
+      }
+    ],
+    "luckyGiftIncomeRules": [
+      {
+        "level": 1,
+        "validDays": 5,
+        "validDayHours": 2,
+        "totalLiveHours": 18,
+        "dailyPeakHours": 2,
+        "incomeThreshold": 1000000000,
+        "hostReward": 280000000,
+        "agentReward": 10000000
+      },
+      {
+        "level": 2,
+        "validDays": 5,
+        "validDayHours": 2,
+        "totalLiveHours": 18,
+        "dailyPeakHours": 2,
+        "incomeThreshold": 1500000000,
+        "hostReward": 450000000,
+        "agentReward": 20000000
+      }
+    ],
+    "shareRewardRule": {
+      "validCount": 1,
+      "hostReward": 10000000
+    }
+  },
+  {
+    "code": "PREMIUM_HOST_15_SPECIAL",
+    "name": "优质主播15$特殊",
+    "type": 2,
+    "incomeRules": [
+      {
+        "level": 1,
+        "validDays": 5,
+        "validDayHours": 1,
+        "totalLiveHours": 18,
+        "dailyPeakHours": 0,
+        "incomeThreshold": 1000,
+        "hostReward": 150000000,
+        "agentReward": 10000000
+      },
+      {
+        "level": 2,
+        "validDays": 5,
+        "validDayHours": 1,
+        "totalLiveHours": 18,
+        "dailyPeakHours": 0,
+        "incomeThreshold": 1000000000,
+        "hostReward": 350000000,
+        "agentReward": 20000000
+      }
+    ],
+    "luckyGiftIncomeRules": [
+      {
+        "level": 1,
+        "validDays": 5,
+        "validDayHours": 1,
+        "totalLiveHours": 18,
+        "dailyPeakHours": 0,
+        "incomeThreshold": 500000000,
+        "hostReward": 120000000,
+        "agentReward": 10000000
+      },
+      {
+        "level": 2,
+        "validDays": 5,
+        "validDayHours": 1,
+        "totalLiveHours": 18,
+        "dailyPeakHours": 0,
+        "incomeThreshold": 1000000000,
+        "hostReward": 280000000,
+        "agentReward": 20000000
+      }
+    ],
+    "shareRewardRule": {
+      "validCount": 1,
+      "hostReward": 10000000
+    }
+  },
+  {
+    "code": "PREMIUM_HOST_30_SPECIAL",
+    "name": "优质主播30$特殊",
+    "type": 2,
+    "incomeRules": [
+      {
+        "level": 1,
+        "validDays": 5,
+        "validDayHours": 1,
+        "totalLiveHours": 18,
+        "dailyPeakHours": 0,
+        "incomeThreshold": 1000,
+        "hostReward": 300000000,
+        "agentReward": 10000000
+      },
+      {
+        "level": 2,
+        "validDays": 5,
+        "validDayHours": 1,
+        "totalLiveHours": 18,
+        "dailyPeakHours": 0,
+        "incomeThreshold": 1500000000,
+        "hostReward": 450000000,
+        "agentReward": 20000000
+      }
+    ],
+    "luckyGiftIncomeRules": [
+      {
+        "level": 1,
+        "validDays": 5,
+        "validDayHours": 1,
+        "totalLiveHours": 18,
+        "dailyPeakHours": 0,
+        "incomeThreshold": 1000000000,
+        "hostReward": 280000000,
+        "agentReward": 10000000
+      },
+      {
+        "level": 2,
+        "validDays": 5,
+        "validDayHours": 1,
+        "totalLiveHours": 18,
+        "dailyPeakHours": 0,
+        "incomeThreshold": 1500000000,
+        "hostReward": 450000000,
+        "agentReward": 20000000
+      }
+    ],
+    "shareRewardRule": {
+      "validCount": 1,
+      "hostReward": 10000000
+    }
+  }
+];
+const PREMIUM_HOST_AMOUNT_SCALE=1000;
+const normalizePremiumRule=r=>({...r,incomeThreshold:r.incomeThreshold/PREMIUM_HOST_AMOUNT_SCALE,hostReward:r.hostReward/PREMIUM_HOST_AMOUNT_SCALE,agentReward:r.agentReward/PREMIUM_HOST_AMOUNT_SCALE});
+const PREMIUM_HOST_CONFIG=PREMIUM_HOST_CONFIG_RAW.map(c=>({...c,incomeRules:c.incomeRules.map(normalizePremiumRule),luckyGiftIncomeRules:c.luckyGiftIncomeRules.map(normalizePremiumRule),shareRewardRule:{...c.shareRewardRule,hostReward:c.shareRewardRule.hostReward/PREMIUM_HOST_AMOUNT_SCALE}}));
+// User screenshot: super-host amounts are business diamonds, without premium scaling.
+const SUPER_HOST_CONFIG={
+  "code": "SUPER_HOST_100K",
+  "name": "superhonst 100K",
+  "liveModes": [
+    "直播",
+    "语音房"
+  ],
+  "incomeRules": [
+    {
+      "level": 1,
+      "validDays": 5,
+      "totalLiveHours": 15,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 100000,
+      "hostReward": 19000,
+      "agentReward": 10000,
+      "validDayHours": 1
+    },
+    {
+      "level": 2,
+      "validDays": 5,
+      "totalLiveHours": 15,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 300000,
+      "hostReward": 70000,
+      "agentReward": 10000,
+      "validDayHours": 1
+    },
+    {
+      "level": 3,
+      "validDays": 5,
+      "totalLiveHours": 15,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 500000,
+      "hostReward": 100000,
+      "agentReward": 10000,
+      "validDayHours": 1
+    },
+    {
+      "level": 4,
+      "validDays": 5,
+      "totalLiveHours": 15,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 900000,
+      "hostReward": 200000,
+      "agentReward": 15000,
+      "validDayHours": 1
+    },
+    {
+      "level": 5,
+      "validDays": 5,
+      "totalLiveHours": 15,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 1500000,
+      "hostReward": 300000,
+      "agentReward": 30000,
+      "validDayHours": 1
+    },
+    {
+      "level": 6,
+      "validDays": 5,
+      "totalLiveHours": 15,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 2500000,
+      "hostReward": 520000,
+      "agentReward": 30000,
+      "validDayHours": 1
+    },
+    {
+      "level": 7,
+      "validDays": 5,
+      "totalLiveHours": 15,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 3500000,
+      "hostReward": 700000,
+      "agentReward": 40000,
+      "validDayHours": 1
+    },
+    {
+      "level": 8,
+      "validDays": 5,
+      "totalLiveHours": 15,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 5500000,
+      "hostReward": 1100000,
+      "agentReward": 50000,
+      "validDayHours": 1
+    },
+    {
+      "level": 9,
+      "validDays": 4,
+      "totalLiveHours": 12,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 8000000,
+      "hostReward": 1600000,
+      "agentReward": 50000,
+      "validDayHours": 1
+    },
+    {
+      "level": 10,
+      "validDays": 4,
+      "totalLiveHours": 12,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 12000000,
+      "hostReward": 2400000,
+      "agentReward": 100000,
+      "validDayHours": 1
+    },
+    {
+      "level": 11,
+      "validDays": 4,
+      "totalLiveHours": 12,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 20000000,
+      "hostReward": 4000000,
+      "agentReward": 100000,
+      "validDayHours": 1
+    },
+    {
+      "level": 12,
+      "validDays": 4,
+      "totalLiveHours": 12,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 35000000,
+      "hostReward": 6600000,
+      "agentReward": 200000,
+      "validDayHours": 1
+    },
+    {
+      "level": 13,
+      "validDays": 4,
+      "totalLiveHours": 10,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 45000000,
+      "hostReward": 8500000,
+      "agentReward": 300000,
+      "validDayHours": 1
+    },
+    {
+      "level": 14,
+      "validDays": 4,
+      "totalLiveHours": 10,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 60000000,
+      "hostReward": 11000000,
+      "agentReward": 400000,
+      "validDayHours": 1
+    },
+    {
+      "level": 15,
+      "validDays": 4,
+      "totalLiveHours": 10,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 80000000,
+      "hostReward": 15000000,
+      "agentReward": 700000,
+      "validDayHours": 1
+    },
+    {
+      "level": 16,
+      "validDays": 4,
+      "totalLiveHours": 10,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 100000000,
+      "hostReward": 19000000,
+      "agentReward": 900000,
+      "validDayHours": 1
+    }
+  ],
+  "luckyGiftIncomeRules": [
+    {
+      "level": 1,
+      "validDays": 5,
+      "totalLiveHours": 15,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 100000,
+      "hostReward": 40000,
+      "agentReward": 10000,
+      "validDayHours": 1
+    },
+    {
+      "level": 2,
+      "validDays": 5,
+      "totalLiveHours": 15,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 300000,
+      "hostReward": 140000,
+      "agentReward": 10000,
+      "validDayHours": 1
+    },
+    {
+      "level": 3,
+      "validDays": 5,
+      "totalLiveHours": 15,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 500000,
+      "hostReward": 230000,
+      "agentReward": 20000,
+      "validDayHours": 1
+    },
+    {
+      "level": 4,
+      "validDays": 5,
+      "totalLiveHours": 15,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 900000,
+      "hostReward": 420000,
+      "agentReward": 30000,
+      "validDayHours": 1
+    },
+    {
+      "level": 5,
+      "validDays": 5,
+      "totalLiveHours": 15,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 1500000,
+      "hostReward": 700000,
+      "agentReward": 50000,
+      "validDayHours": 1
+    },
+    {
+      "level": 6,
+      "validDays": 5,
+      "totalLiveHours": 15,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 2500000,
+      "hostReward": 1190000,
+      "agentReward": 60000,
+      "validDayHours": 1
+    },
+    {
+      "level": 7,
+      "validDays": 5,
+      "totalLiveHours": 15,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 3500000,
+      "hostReward": 1660000,
+      "agentReward": 80000,
+      "validDayHours": 1
+    },
+    {
+      "level": 8,
+      "validDays": 5,
+      "totalLiveHours": 15,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 5500000,
+      "hostReward": 2650000,
+      "agentReward": 100000,
+      "validDayHours": 1
+    },
+    {
+      "level": 9,
+      "validDays": 4,
+      "totalLiveHours": 12,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 8000000,
+      "hostReward": 3700000,
+      "agentReward": 300000,
+      "validDayHours": 1
+    },
+    {
+      "level": 10,
+      "validDays": 4,
+      "totalLiveHours": 12,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 12000000,
+      "hostReward": 5500000,
+      "agentReward": 500000,
+      "validDayHours": 1
+    },
+    {
+      "level": 11,
+      "validDays": 4,
+      "totalLiveHours": 12,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 20000000,
+      "hostReward": 9200000,
+      "agentReward": 800000,
+      "validDayHours": 1
+    },
+    {
+      "level": 12,
+      "validDays": 4,
+      "totalLiveHours": 12,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 35000000,
+      "hostReward": 16500000,
+      "agentReward": 1000000,
+      "validDayHours": 1
+    },
+    {
+      "level": 13,
+      "validDays": 4,
+      "totalLiveHours": 10,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 45000000,
+      "hostReward": 20500000,
+      "agentReward": 2000000,
+      "validDayHours": 1
+    },
+    {
+      "level": 14,
+      "validDays": 4,
+      "totalLiveHours": 10,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 60000000,
+      "hostReward": 27000000,
+      "agentReward": 3000000,
+      "validDayHours": 1
+    },
+    {
+      "level": 15,
+      "validDays": 4,
+      "totalLiveHours": 10,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 80000000,
+      "hostReward": 36000000,
+      "agentReward": 4000000,
+      "validDayHours": 1
+    },
+    {
+      "level": 16,
+      "validDays": 4,
+      "totalLiveHours": 10,
+      "dailyPeakHours": 0,
+      "incomeThreshold": 100000000,
+      "hostReward": 44000000,
+      "agentReward": 10000000,
+      "validDayHours": 1
+    }
+  ]
+};
+</script><script>'use strict';
+const TODAY='2026-11-30', $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,p=0)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:p,maximumFractionDigits:p}),usd=n=>'$'+fmt(n,2),sum=(rows,key)=>rows.reduce((n,r)=>n+(Number(r[key])||0),0);
+const addDays=(d,n)=>new Date(Date.parse(d+'T00:00:00+08:00')+n*86400000+8*3600000).toISOString().slice(0,10);
+const inRange=(r,range)=>r.date>=range.start&&r.date<=range.end;
+const rangeFor=n=>({start:addDays(TODAY,1-n),end:TODAY});
+const state={tab:'overview',role:'super',permission:'full',range:rangeFor(7),finance:rangeFor(7),income:rangeFor(7),liveSub:'business',taskKind:'super',week:'current',premium:0,calendarMonth:'2026-11',calendarDay:TODAY,financeType:'all',financeStatus:'all',financeQuery:'',financePage:1,consType:'all',rankKind:'normal',riskDate:'all',riskType:'all',riskPage:1,liveQuery:'',liveType:'all',livePage:1,incomeCollapsed:false,showList:false,listQuery:'',origin:false,galDay:'all',galCount:{},updated:'2026-11-30 11:20:08'};
+const daily=Array.from({length:30},(_,i)=>{const day=i+1,date='2026-11-'+String(day).padStart(2,'0'),last=day>=23&&day<=29,today=day===30;return {date,login:day!==5&&day!==12,loginTimes:today?3:2+i%4,minutes:today?180:last?180:day%5===0?0:100+day*4,peak:today?120:last?125:60+day,normal:today?0:last?50000:18000+day*1200,luxury:today?24038.7:last?80000:12000+day*900,lucky:today?576.96:last?150000:5000+day*1800,game:today?0:last?10000:2000+day*150,consumeNormal:today?320:120+day*7,consumeLucky:today?286:85+day*5,consumeGame:today?180.3:45+day*2,shop:today?40:12+day%6*3,vip:today?30:day===25?30:0,returnLucky:today?126.4:36+day*2,returnGame:today?88.2:15+day*.7,jackpot:day===27?500:0,roomNormal:today?680:750+day*22,roomLucky:today?340:320+day*10,roomGame:today?180:120+day*6,roomShop:today?40:40+day%6*8,viewers:today?1420:1600+day*32,sessions:today?2:last?3:day%5===0?0:3,reward:today?0:18+day%4*4};}).map(r=>({...r,superValidDay:r.minutes>0,taskMinutes:r.minutes,minutes:r.minutes+(r.sessions>1?60:0),income:(r.normal+r.luxury+r.lucky+r.game)/10000,consume:r.consumeNormal+r.consumeLucky+r.consumeGame+r.shop+r.vip,returns:r.returnLucky+r.returnGame}));
+const transactions=[];
+daily.forEach((d,i)=>{if(i%2===0||d.date===TODAY){transactions.push({id:'RC'+d.date.replaceAll('-','')+'001',date:d.date,time:d.date+' 09:42:18',cat:'official',channel:i%3===0?'Apple':'Google',usd:80+i*4.25,status:'成功',kind:'充值',dealer:'—'});transactions.push({id:'RC'+d.date.replaceAll('-','')+'002',date:d.date,time:d.date+' 10:18:06',cat:'third',channel:['USDT','非USDT','找币商'][i%3],usd:110+i*5.362,status:'成功',kind:'充值',dealer:i%3===2?'DS-8821':'—'})}if(i%6===0)transactions.push({id:'DC'+d.date.replaceAll('-',''),date:d.date,time:d.date+' 14:35:10',cat:'dealer',channel:['USDT','非USDT','找币商'][i%3],usd:35+i,status:'成功',kind:'充值',dealer:'DS-8821'});if(i%3===0||d.date===TODAY){let amount=60+i*2;transactions.push({id:'WA'+d.date.replaceAll('-',''),date:d.date,time:d.date+' 08:10:00',cat:'withdraw',channel:'提现申请',usd:amount,status:'已申请',kind:'提现申请',dealer:'—'});transactions.push({id:'WD'+d.date.replaceAll('-',''),date:d.date,time:d.date+' 11:10:00',cat:'withdraw',channel:i%2===0?'Payroll':'非Payroll',usd:amount*.97,status:'成功',kind:'成功打款',dealer:'—'})}});
+transactions.push({id:'RC20261130003',date:TODAY,time:TODAY+' 10:36:00',cat:'third',channel:'USDT',usd:200,status:'处理中',kind:'充值',dealer:'—'},{id:'RC20261130004',date:TODAY,time:TODAY+' 10:41:00',cat:'official',channel:'Google',usd:100,status:'失败',kind:'充值',dealer:'—'});
+const people=[['Arun','882016','G-1024',.31],['Mina','552193','G-2048',.23],['Nok','761829','G-1024',.17],['June','620418','G-1024',.08],['Ploy','991205','G-3091',.05],['Amy','340872','G-7621',.04],['Riya','820123','G-3201',.03],['Mira','66302','G-2011',.025],['Ruby','37026694','G-1024',.015],['Nita','208164','G-2080',.01]];
+const risks=[{id:'RK-3001',date:TODAY,time:'10:18:26',type:'挂播检测',strategy:'静态画面',result:'命中',status:'已处理',room:'RM-880218',photos:8},{id:'RK-2901',date:'2026-11-29',time:'09:42:10',type:'真人比对',strategy:'人像比对',result:'不一致',status:'已关播',room:'RM-880109',photos:2},{id:'RK-2801',date:'2026-11-28',time:'07:08:44',type:'挂播检测',strategy:'无人像',result:'命中',status:'待处理',room:'RM-879901',photos:10},{id:'RK-2701',date:'2026-11-27',time:'14:22:13',type:'真人比对',strategy:'人像比对',result:'一致',status:'未触发',room:'RM-879820',photos:2}];
+const sessions=daily.flatMap(d=>Array.from({length:d.sessions},(_,i)=>({id:'RM-'+d.date.replaceAll('-','').slice(2)+i,date:d.date,type:i===0?'单人直播':'多人视频',minutes:i===0?d.taskMinutes:Math.round((d.minutes-d.taskMinutes)/(d.sessions-1)),viewers:Math.round(d.viewers/d.sessions),time:['08:32','14:10','20:00'][i],income:d.income/d.sessions})));
+const tabs=[['overview','概览'],['activity','活跃日历'],['identity','身份与关系'],['finance','资产与交易'],['consumption','消费与收益'],['live','直播分析'],['risk','风控记录']];
+const isHost=()=>state.role!=='consumer',roles=()=>state.role==='super'?['超级主播']:state.role==='premium'?['优质主播']:['消费用户'];
+const selected=(range=state.range)=>daily.filter(d=>inRange(d,range));
+const data=(range=state.range)=>{const rows=selected(range),income=sum(rows,'income'),minutes=sum(rows,'minutes'),consume=sum(rows,'consume'),viewers=sum(rows,'viewers'),count=sum(rows,'sessions'),roomNormal=sum(rows,'roomNormal'),roomLucky=sum(rows,'roomLucky'),roomGame=sum(rows,'roomGame'),roomShop=sum(rows,'roomShop'),net=roomNormal*.16+roomLucky*.011+roomGame*.02+roomShop,cost=sum(rows,'reward');return {rows,income,minutes,consume,viewers,count,roomNormal,roomLucky,roomGame,roomShop,net,cost,profit:net-cost,returns:sum(rows,'returns'),jackpot:sum(rows,'jackpot')};};
+const financeData=(range=state.finance)=>{const rows=transactions.filter(r=>inRange(r,range)),ok=rows.filter(r=>r.status==='成功'),total=cat=>sum(ok.filter(r=>r.cat===cat),'usd'),official=total('official'),third=total('third'),dealer=total('dealer'),withdraw=sum(ok.filter(r=>r.kind==='成功打款'),'usd'),apply=sum(rows.filter(r=>r.kind==='提现申请'),'usd');return {rows,ok,official,third,dealer,withdraw,apply,risk:ok.filter(r=>r.cat==='official').reduce((n,r)=>n+BigInt(Math.round(r.usd*1000000)),0n)*4n>ok.filter(r=>r.cat==='third').reduce((n,r)=>n+BigInt(Math.round(r.usd*1000000)),0n)*5n};};
+function button(label,a,extra='',cls=''){return `<button type="button" class="${cls}" data-a="${a}" ${extra}>${label}</button>`}
+function badge(text,color=''){return `<span class="badge ${color}">${text}</span>`}
+function heading(title,desc='',right=''){return `<div class="between content-heading"><div><h2>${title}</h2>${desc?`<p>${desc}</p>`:''}</div>${right}</div>`}
+function card(title,body,action='',sub=''){return `<section class="card"><div class="card-head"><div><h3>${title}</h3>${sub?`<p>${sub}</p>`:''}</div>${action}</div>${body}</section>`}
+function metric(label,value,foot='',featured=false,icon='◈'){return `<div class="card metric ${featured?'featured':''}"><span class="corner">${icon}</span><div class="metric-label">${label}</div><div class="metric-value num">${value}</div><div class="metric-foot">${foot}</div></div>`}
+function kv(pairs,three=false){return `<dl class="kv ${three?'three':''}">${pairs.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`}
+function table(headers,rows,empty='当前条件下暂无记录'){return `<div class="table-wrap"><table><thead><tr>${headers.map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.join(''):`<tr><td colspan="${headers.length}"><div class="empty"><b>暂无记录</b>${empty}</div></td></tr>`}</tbody></table></div>`}
+function row(cells,cls=''){return `<tr class="${cls}">${cells.map(c=>`<td>${c}</td>`).join('')}</tr>`}
+function pager(total,page,a){const pages=Math.ceil(total/6);return `<div class="pagination"><span>共 ${total} 条 · 每页6条</span><span class="spacer"></span>${button('上一页',a,`data-page="${page-1}" ${page<=1?'disabled':''}`)}${Array.from({length:pages},(_,i)=>button(i+1,a,`data-page="${i+1}"`,i+1===page?'active':'')).join('')}${button('下一页',a,`data-page="${page+1}" ${page>=pages?'disabled':''}`)}</div>`}
+function locked(label='该模块'){return `<div class="locked"><b>无权限查看${label}</b><small>可在右上角切换至完整查看，体验授权后的内容</small></div>`}
+function period(kind='global',r=state.range){return `<div class="period"><div class="segmented">${[7,30].map(n=>button('近'+n+'天','range',`data-kind="${kind}" data-days="${n}"`,r.start===rangeFor(n).start&&r.end===TODAY?'active':'')).join('')}</div>${button('自定义','custom-range',`data-kind="${kind}"`)}<small>${r.start.slice(5)} ～ ${r.end.slice(5)} · UTC+8</small></div>`}
+function progress(value,max){return `<div class="progress" title="${fmt(value,2)} / ${fmt(max,2)}"><i style="width:${Math.max(0,Math.min(100,value/max*100))}%"></i></div>`}
+function chart(rows,series,opts={}){const W=650,H=225,L=48,R=18,T=20,B=35,plotH=H-T-B,plotW=W-L-R,max=Math.max(1,...rows.flatMap(r=>series.map(s=>Number(r[s.key])||0)))*1.15,dx=plotW/Math.max(1,rows.length-1),x=i=>L+(rows.length===1?plotW/2:i*dx),y=v=>T+plotH-(v/max)*plotH;return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.title||'每日数据趋势，点击日期查看明细')}">${[0,.25,.5,.75,1].map(t=>`<line class="gridline" x1="${L}" x2="${W-R}" y1="${T+plotH*t}" y2="${T+plotH*t}"/><text x="${L-9}" y="${T+plotH*t+4}" text-anchor="end">${fmt(max*(1-t),opts.decimal||0)}</text>`).join('')}<text x="${L}" y="11">${opts.unit||'$'}</text>${series.map(s=>`<polyline fill="none" stroke="${s.color}" stroke-width="2.5" points="${rows.map((r,i)=>x(i)+','+y(r[s.key])).join(' ')}"/>${rows.map((r,i)=>`<circle class="chart-dot" tabindex="0" role="button" aria-label="${r.date} ${s.name} ${fmt(r[s.key],2)}" data-a="chart-day" data-date="${r.date}" data-domain="${opts.domain||'income'}" cx="${x(i)}" cy="${y(r[s.key])}" r="3.3" fill="${s.color}"><title>${r.date} · ${s.name}：${fmt(r[s.key],2)}${opts.unit||'美元'}，点击查看明细</title></circle>`).join('')}`).join('')}${rows.map((r,i)=>(rows.length<=10||i%5===0||i===rows.length-1)?`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${r.date.slice(5)}</text>`:'').join('')}</svg><div class="legend">${series.map(s=>`<span><i style="--c:${s.color}"></i>${s.name}</span>`).join('')}<span class="spacer"></span><span>点击数据点查看当日明细</span></div>`}
+function ranks(total,kind='source',limit=5){return people.slice(0,limit).map(([name,id,guild,share],i)=>{if(kind==='dest')share=[.28,.2,.14,.1,.07,.05,.04,.03,.02,.01][i];let v=total*share;return `<div class="rank-row"><span class="muted">${i+1}</span>${button(name,'person',`data-id="${id}"`,'text')}<div class="rank-track"><div class="rank-fill" style="width:${share/.31*100}%;background:${kind==='source'?'#a18ae6':'#e8b66f'}"></div></div><b class="amount">${usd(v)}</b></div>`}).join('')}
+function photo(i=0,large=false){return `<div class="portrait tone${i%4}" ${large?'style="height:430px"':''}></div>`}
+function render(){
+ const scroll=window.scrollY,context=`<div class="context-bar"><label for="demo-role">演示身份</label><select id="demo-role" aria-label="查看场景"><option value="super" ${state.role==='super'?'selected':''}>超级主播</option><option value="premium" ${state.role==='premium'?'selected':''}>优质主播</option><option value="consumer" ${state.role==='consumer'?'selected':''}>消费用户</option></select><select id="demo-permission" aria-label="权限场景"><option value="full" ${state.permission==='full'?'selected':''}>完整查看</option><option value="basic" ${state.permission==='basic'?'selected':''}>基础权限</option></select></div>`;
+ document.title='SANO · '+(tabs.find(t=>t[0]===state.tab)?.[1]||'用户详情');
+ $('#app').innerHTML=`<aside class="sidebar"><div class="brand">SANO<span>OPERATIONS CONSOLE</span></div><div class="nav-caption">工作空间</div>${button('<span class="side-icon">⌂</span><span class="label">用户管理</span>','list','','side-link '+(!state.showList?'active':''))}${button('<span class="side-icon">♧</span><span class="label">主播管理</span>','host-list','','side-link '+(state.showList?'active':''))}<div class="nav-caption">当前用户</div>${button('<span class="side-icon">◉</span><span class="label">用户画像</span>','tab','data-tab="overview"','side-link '+(!state.showList?'active':''))}${button('<span class="side-icon">◇</span><span class="label">主播任务</span>','tasks','','side-link')}${button('<span class="side-icon">▧</span><span class="label">巡查记录</span>','gallery','','side-link')}<div class="side-foot">Sano Time · UTC+8<br>用户画像 · 交互设计 V2.3<br><br>所有数据均为演示数据</div></aside>
+ <div class="workspace"><header class="topbar"><span class="crumb">用户管理 / 用户详情 / ${state.showList?'用户列表':tabs.find(t=>t[0]===state.tab)?.[1]}</span><div class="topbar-tools"><span class="demo-chip">交互原型 · 示例数据</span>${context}</div></header><main class="main">
+ ${state.showList?`<div class="page-title"><h1>主播与用户列表</h1></div>`+listPage():profile()+`<nav class="tabs" aria-label="用户详情栏目">${tabs.map(([id,label])=>button(label,'tab',`data-tab="${id}" aria-current="${state.tab===id?'page':'false'}"`,state.tab===id?'active':'')).join('')}</nav><div id="content" tabindex="-1">${pageContent()}</div>`}
+ <div class="footer-note">示例用户与业务数据 · 页面时间统一为 UTC+8 · 更新于 ${state.updated}</div></main></div>`;
+ window.scrollTo(0,scroll);
+}
+function profile(){
+ const today=data({start:TODAY,end:TODAY}),funds=financeData({start:'0001-01-01',end:TODAY}),secret=state.permission==='basic',amount=v=>secret?'无权限':v;
+ const stat=(label,value,a='profile-finance',extra='')=>`<div class="summary-stat"><small>${label}</small>${button(value,a,extra,'summary-value')}</div>`;
+ return `<section class="profile profile-v3 profile-v4" aria-label="用户摘要" data-time-scope="current-history"><div class="profile-toolbar">${button(state.origin?'返回申请列表':'返回用户列表','back-list','','back-button')}<div class="profile-action-strip"><div class="profile-actions">${button('身份与资料','tab','data-tab="identity"')}${button('主播任务','tasks',isHost()?'':'disabled title="当前用户没有主播身份"','primary')}${button('直播巡查','gallery',isHost()?'':'disabled title="当前用户没有直播记录"')}</div>${button('刷新数据','refresh','','refresh-button')}</div></div>
+ <div class="summary-body"><div class="summary-identity"><div class="avatar" aria-label="Lina头像示意">L</div><div class="profile-main">
+  <div class="flex wrap summary-name"><span class="profile-name">Lina_Star</span>${badge('未在播')}${button('账号正常','tab','data-tab="risk" title="查看账号风险与限制"','badge green')}</div>
+  <div class="summary-id">用户ID：102938475 ${button('复制','copy','data-value="102938475" aria-label="复制用户ID"','copy')} <span class="secondary-id">系统ID：29188996 ${button('复制','copy','data-value="29188996" aria-label="复制系统ID"','copy')}</span></div><div class="summary-location">泰国 / TH · 女</div>
+  <div class="profile-meta">${roles().map(r=>badge(r,'purple')).join('')}${badge('公会成员','orange')}${badge('Payroll')}${button('实名认证通过','auth','','badge green')}${badge('VIP 6','orange')}</div>
+ </div></div><div class="profile-overview"><div class="summary-metrics">
+  ${stat('财富等级','Lv.42')}${stat('魅力等级','Lv.36')}${stat('金币余额',amount('1,286,400'))}${stat('钻石余额',amount('92,680,000'))}${stat('累计充值',amount(usd(funds.official+funds.third)),'profile-cumulative','data-kind="recharge"')}${stat('累计提现',amount(usd(funds.withdraw)),'profile-cumulative','data-kind="withdraw"')}${stat('今日直播',isHost()?overviewDuration(today.minutes):'0小时0分','live-day',`data-date="${TODAY}"`)}
+ </div><div class="summary-secondary"><span>主播综合评分 ${button(isHost()?'86.4':'—','score','data-kind="host"','text')}</span><span>用户综合评分 ${button('79.8','score','data-kind="user"','text')}</span><span>幸运礼物EV ${button('96.55%','ev-info','','text')}</span></div></div><div class="summary-timestamps"><span>注册于 2025-03-18 14:22:06</span><span>更新于 ${state.updated}</span></div></div></section>`;
+}
+function listPage(){const has=!state.listQuery||('Lina_Star102938475'.toLowerCase().includes(state.listQuery.toLowerCase()));return `<div class="search-banner"><form id="list-form" class="flex"><input name="query" type="search" value="${esc(state.listQuery)}" placeholder="搜索昵称或用户ID" aria-label="搜索用户"><button class="primary" type="submit">查询</button>${button('重置','list-reset')}</form></div>${card('用户列表',table(['用户','身份','所属公会','审核状态','账号状态','操作'],has?[row(['<b>Lina_Star</b><br><small>102938475</small>',roles().join(' / '),'Bright Star / G-1024',badge('已通过','green'),badge('正常','green'),button('用户详情','open-user','','text')])]:[]))}`}
+function pageContent(){return ({overview,activity,identity,finance,consumption,live,risk})[state.tab]()}
+let overviewRenderedWidth=0;
+function overviewPlotWidth(){const w=window.innerWidth,sidebar=w>1250?204:w>1000?176:w>720?66:0,padding=w>1249?40:w>720?32:24,columns=w>800?2:1,cardPadding=w>1100?36:28;return Math.max(260,Math.round((w-sidebar-padding-(columns===2?14:0))/columns-cardPadding-2))}
+function overviewDuration(minutes){return Math.floor(minutes/60)+'小时'+Math.round(minutes%60)+'分'}
+function overview(){
+ overviewRenderedWidth=window.innerWidth;
+ const range=rangeFor(7),d=data(range),f=financeData({start:TODAY,end:TODAY}),today=data({start:TODAY,end:TODAY}),secret=state.permission==='basic',liveRows=isHost()?sessions.filter(r=>r.date===TODAY):[];
+ const value=v=>secret?'无权限':v,item=(kind,label,v,note,cls='')=>button(`<span class="today-label">${label}</span><strong class="today-value num">${v}</strong><span class="today-note">${note}</span>`,'overview-today',`data-kind="${kind}"`,'today-item '+cls);
+ return `<section class="overview-today" data-time-scope="today"><div class="overview-section-heading"><h2>今日关键数据</h2><small>${TODAY} · 截至${state.updated.slice(11,16)} · UTC+8</small></div><div class="today-band">
+ <section class="today-group money"><div class="today-group-title">资金进出</div><div class="today-group-items">${item('recharge','今日充值',value(usd(f.official+f.third)),'支付成功金额')}${item('withdraw','今日提现',value(usd(f.withdraw)),'按实际打款成功时间')}</div></section>
+ <section class="today-group spending"><div class="today-group-title">消费与返奖</div><div class="today-group-items">${item('consume','今日消费',value(usd(today.consume)),'五类消费合计','emphasis')}${item('returns','今日返奖',value(usd(today.returns)),'幸运礼物 + 游戏')}${item('jackpot','Jackpot中奖',value(usd(today.jackpot)),'独立于返奖统计')}</div></section>
+ <section class="today-group streaming"><div class="today-group-title">直播活动</div><div class="today-group-items">${item('single','单人直播',overviewDuration(sum(liveRows.filter(r=>r.type==='单人直播'),'minutes')),'今日有效时长')}${item('multi','多人直播',overviewDuration(sum(liveRows.filter(r=>r.type!=='单人直播'),'minutes')),'今日有效时长')}</div></section></div></section>
+${recentValueSection()}
+ <div class="overview-period" data-section="behavior-heading"><h2>查看行为</h2><span>${range.start} ～ ${range.end} · 含今日，今日数据截至${state.updated.slice(11,16)}</span></div>
+ ${secret?`<div class="mb">${locked('消费、收入及关系数据')}</div>`:`<div class="overview-charts grid cols2"><section class="card overview-chart"><div class="card-head"><div><h3>近7天消费构成</h3><p>堆叠高度看总消费，颜色看各类消费构成</p></div>${button('消费分析','tab','data-tab="consumption"','text')}</div>${overviewConsumptionChart(d.rows)}<div class="overview-tooltip" role="tooltip" hidden></div></section><section class="card overview-chart"><div class="card-head"><div><h3>近7天直播趋势</h3><p>柱状图看时长，折线看观看人次与直播场次</p></div>${button('直播分析','tab','data-tab="live"','text')}</div>${isHost()?overviewLiveChart(d.rows):'<div class="empty chart-empty"><b>暂无直播数据</b>当前用户没有主播身份</div>'}<div class="overview-tooltip" role="tooltip" hidden></div></section></div>`}
+ <div class="overview-section-heading relationship-heading"><h2>追查关系</h2><small>金额统计近7天 · 组织归属及限制为当前状态</small></div><div class="overview-bottom" data-time-scope="recent-and-current">${secret?'':overviewRankCard('source')+overviewRankCard('dest')}${overviewStatusCard()}</div>`;
+}
+
+function recentValuePeriods(){const current=rangeFor(7);return {current,previous:{start:addDays(current.start,-7),end:addDays(current.start,-1)}}}
+function recentValueChange(current,previous){
+ if(!Number.isFinite(current)||!Number.isFinite(previous))return {kind:'unknown',label:'暂无可比数据',percent:null};
+ const now=Math.round(current*1000000),before=Math.round(previous*1000000);
+ if(before===0)return now===0?{kind:'equal',label:'较前7天 无变化',percent:0}:{kind:'zero-base',label:'前7天为0',percent:null};
+ const percent=(now-before)/before*100;
+ return {kind:percent>0?'increase':percent<0?'decrease':'equal',label:percent===0?'较前7天 无变化':`较前7天 ${percent>0?'增长':'下降'} ${fmt(Math.abs(percent),1)}%`,percent};
+}
+function recentValueData(){
+ const periods=recentValuePeriods(),current=data(periods.current),previous=data(periods.previous),funds=financeData(periods.current),previousFunds=financeData(periods.previous),
+ live=isHost()?sessions.filter(r=>inRange(r,periods.current)):[],single=sum(live.filter(r=>r.type==='单人直播'),'minutes'),multi=sum(live.filter(r=>r.type!=='单人直播'),'minutes');
+ return {periods,current,previous,recharge:funds.official+funds.third,previousRecharge:previousFunds.official+previousFunds.third,single,multi};
+}
+function recentValueSection(){
+ const v=recentValueData(),secret=state.permission==='basic',metric=(kind,label,value,previous)=>{
+  const change=recentValueChange(value,previous);
+  return `<div class="recent-value-metric" data-metric="${kind}">${button(`<span class="recent-value-label">${label}</span><strong class="recent-value-number num">${usd(value)}</strong>`,'recent-value-detail',`data-kind="${kind}"`,'recent-value-button')}<span class="recent-change ${change.kind}" title="本期 ${v.periods.current.start} ～ ${v.periods.current.end}；前7天 ${v.periods.previous.start} ～ ${v.periods.previous.end}，金额 ${usd(previous)}">${change.label}</span></div>`;
+ };
+ return `<section class="recent-value-section" data-time-scope="recent"><div class="overview-section-heading"><h2>近期价值</h2><small title="前7天：${v.periods.previous.start} ～ ${v.periods.previous.end}；今日数据截至${state.updated.slice(11,16)}">近7天 ${v.periods.current.start} ～ ${v.periods.current.end} · 含今日</small></div><div class="recent-value-grid ${isHost()?'':'user-only'}">
+ ${isHost()?`<section class="recent-value-card host-value"><h3>主播价值</h3>${secret?locked('主播价值'):`<div class="recent-value-columns">${metric('income','近7天总收入',v.current.income,v.previous.income)}<div class="recent-value-metric duration" data-metric="duration">${button(`<span class="recent-value-label">直播总时长</span><strong class="recent-duration-number num">${overviewDuration(v.single+v.multi)}</strong><span class="recent-duration-split"><span>单人 ${overviewDuration(v.single)}</span><span>多人 ${overviewDuration(v.multi)}</span></span>`,'recent-value-detail','data-kind="duration"','recent-value-button')}</div></div>`}</section>`:''}
+ <section class="recent-value-card user-value"><h3>用户价值</h3>${secret?locked('用户价值'):`<div class="recent-value-columns">${metric('recharge','充值成功金额',v.recharge,v.previousRecharge)}${metric('consume','消费金额',v.current.consume,v.previous.consume)}</div>`}</section></div></section>`;
+}
+function openRecentValueDetail(kind){
+ if(state.permission==='basic')return toast('无权限查看近期价值');const v=recentValueData(),range=v.periods.current,period=`${range.start} ～ ${range.end} · UTC+8`;
+ if(kind==='income'){state.income={...range};openDialog('近7天主播收入',incomeBody(),{drawer:true,type:'income',subtitle:period+' · 实际获得的分层收入'});return}
+ if(kind==='duration'){
+  const rows=isHost()?sessions.filter(r=>inRange(r,range)):[];
+  openDialog('近7天直播记录',`<div class="dialog-meta"><div><small>直播总时长</small><b>${overviewDuration(v.single+v.multi)}</b></div><div><small>单人直播</small>${overviewDuration(v.single)}</div><div><small>多人直播</small>${overviewDuration(v.multi)}</div><div><small>统计日期</small>${period}</div></div>${table(['日期','房间ID','直播类型','有效时长','操作'],rows.map(r=>row([r.date,r.id,r.type,r.minutes+'分钟',button('场次详情','session',`data-id="${r.id}"`,'text')])) )}`,{drawer:true});return;
+ }
+ if(kind==='recharge'){
+  const rows=transactions.filter(r=>inRange(r,range)&&r.status==='成功'&&(r.cat==='official'||r.cat==='third'));
+  openDialog('近7天充值成功明细',`<div class="dialog-meta"><div><small>统计周期</small>${period}</div><div><small>充值成功金额</small><b>${usd(v.recharge)}</b></div></div>${table(['订单号','支付成功时间','渠道','金额（美元）','操作'],rows.slice().reverse().map(r=>row([r.id,r.time,r.channel,usd(r.usd),button('订单详情','order',`data-id="${r.id}"`,'text')])) )}`);return;
+ }
+ openDialog('近7天消费明细',`<div class="dialog-meta"><div><small>统计周期</small>${period}</div><div><small>消费金额</small><b>${usd(v.current.consume)}</b></div></div>${table(['日期','普通礼物','幸运礼物','游戏','商城道具','VIP','合计（美元）','操作'],v.current.rows.map(r=>row([r.date,usd(r.consumeNormal),usd(r.consumeLucky),usd(r.consumeGame),usd(r.shop),usd(r.vip),usd(r.consume),button('当日明细','chart-day',`data-date="${r.date}" data-domain="consume"`,'text')])) )}`,{drawer:true});
+}
+
+function overviewConsumptionChart(rows){
+ const types=[['consumeNormal','普通礼物','#8272e7'],['consumeLucky','幸运礼物','#f4aa32'],['consumeGame','游戏','#5ab69b'],['shop','商城道具','#64aee5'],['vip','VIP','#dc84b5']],W=overviewPlotWidth(),H=224,L=45,R=15,T=18,B=30,pw=W-L-R,ph=H-T-B,max=Math.max(1,...rows.map(r=>r.consume)),axis=Math.ceil(max/200)*200,slot=pw/Math.max(1,rows.length),bar=Math.min(43,slot*.45);
+ return `<svg class="overview-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="近7天五类消费堆叠柱状图"><text x="${L-9}" y="10" text-anchor="end">$</text>${Array.from({length:5},(_,i)=>{const y=T+ph*i/4;return `<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" class="gridline"/><text x="${L-9}" y="${y+4}" text-anchor="end">${fmt(axis*(1-i/4))}</text>`}).join('')}${rows.map((r,i)=>{let accum=0,x=L+slot*(i+.5);return `<g data-a="overview-day" data-domain="consume" data-date="${r.date}" tabindex="0" role="button" aria-label="${r.date} 消费${usd(r.consume)}，查看明细"><rect class="overview-day-highlight" x="${L+slot*i}" y="${T}" width="${slot}" height="${ph}" fill="transparent"/>${types.map(([key,name,color])=>{let h=r[key]/axis*ph;accum+=h;return `<rect x="${x-bar/2}" y="${T+ph-accum}" width="${bar}" height="${Math.max(h,0)}" fill="${color}"/>`}).join('')}<rect x="${L+slot*i}" y="${T}" width="${slot}" height="${ph}" fill="transparent"/><text x="${x}" y="${H-8}" text-anchor="middle">${r.date.slice(5)}</text></g>`}).join('')}</svg><div class="legend overview-legend">${types.map(([,name,color])=>`<span><i style="--c:${color}"></i>${name}</span>`).join('')}<span class="legend-help">悬浮核对构成 · 点击查看明细</span></div>`;
+}
+function overviewLiveChart(rows){
+ const W=overviewPlotWidth(),H=224,L=38,R=105,T=18,B=30,pw=W-L-R,ph=H-T-B,slot=pw/Math.max(1,rows.length),maxHours=Math.max(5,Math.ceil(Math.max(...rows.map(r=>r.minutes/60))*1.1/5)*5),maxView=Math.max(1000,Math.ceil(Math.max(...rows.map(r=>r.viewers))*1.1/1000)*1000),maxCount=Math.max(5,Math.ceil(Math.max(...rows.map(r=>r.sessions))*1.1/5)*5),x=i=>L+slot*(i+.5),y=(v,max)=>T+ph-v/max*ph;
+ return `<svg class="overview-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="近7天直播时长、观看人次、场次组合趋势图"><text x="${L}" y="10">小时</text><text x="${W-65}" y="10" text-anchor="middle">人次</text><text x="${W-15}" y="10" text-anchor="middle">场次</text>${Array.from({length:6},(_,i)=>{let yy=T+ph*i/5;return `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" class="gridline"/><text x="${L-8}" y="${yy+4}" text-anchor="end">${fmt(maxHours*(1-i/5),0)}</text><text x="${W-65}" y="${yy+4}" text-anchor="middle">${fmt(maxView*(1-i/5))}</text><text x="${W-15}" y="${yy+4}" text-anchor="middle">${fmt(maxCount*(1-i/5))}</text>`}).join('')}${rows.map((r,i)=>`<rect x="${x(i)-18}" y="${y(r.minutes/60,maxHours)}" width="36" height="${r.minutes/60/maxHours*ph}" rx="2" fill="#a5b3ff"/>`).join('')}<polyline fill="none" stroke="#f39a38" stroke-width="2.3" points="${rows.map((r,i)=>`${x(i)},${y(r.viewers,maxView)}`).join(' ')}"/><polyline fill="none" stroke="#9163e9" stroke-width="2.3" points="${rows.map((r,i)=>`${x(i)},${y(r.sessions,maxCount)}`).join(' ')}"/>${rows.map((r,i)=>`<g data-a="overview-day" data-domain="live" data-date="${r.date}" tabindex="0" role="button" aria-label="${r.date} 直播${overviewDuration(r.minutes)}，观看${r.viewers}人次，${r.sessions}场"><rect class="overview-day-highlight" x="${L+slot*i}" y="${T}" width="${slot}" height="${ph}" fill="transparent"/><circle cx="${x(i)}" cy="${y(r.viewers,maxView)}" r="3.2" fill="white" stroke="#f39a38" stroke-width="2"/><circle cx="${x(i)}" cy="${y(r.sessions,maxCount)}" r="3.2" fill="white" stroke="#9163e9" stroke-width="2"/><rect x="${L+slot*i}" y="${T}" width="${slot}" height="${ph}" fill="transparent"/><text x="${x(i)}" y="${H-8}" text-anchor="middle">${r.date.slice(5)}</text></g>`).join('')}</svg><div class="legend overview-legend"><span><i style="--c:#a5b3ff"></i>直播时长（左轴）</span><span><i style="--c:#f39a38"></i>观看人次（右侧人次刻度）</span><span><i style="--c:#9163e9"></i>场次（右侧场次刻度）</span></div>`;
+}
+const overviewGuilds={'G-1024':{name:'Bright Star',owner:'22019384'},'G-2048':{name:'FIREFOX AGENCY',owner:'96431340'},'G-3091':{name:'Fox Agency',owner:'28446310'},'G-7621':{name:'Luxe',owner:'12030377'}};
+function overviewRankCard(kind){
+ const d=data(rangeFor(7)),source=kind==='source',total=source?d.roomNormal+d.roomLucky+d.roomGame:sum(d.rows,'consumeNormal')+sum(d.rows,'consumeLucky')+sum(d.rows,'consumeGame'),list=source&&!isHost()?[]:people.slice(0,3),mix=source?[d.roomNormal,d.roomLucky,d.roomGame]:[sum(d.rows,'consumeNormal'),sum(d.rows,'consumeLucky'),sum(d.rows,'consumeGame')],names=['普通礼物','幸运礼物','游戏'],colors=['#8272e7','#f4aa32','#5ab69b'];
+ return `<section class="card overview-rank" data-rank="${kind}"><div class="card-head"><div><h3>近7天${source?'收入来源':'消费去处'} Top 3</h3><p>${source?'谁给当前用户消费':'当前用户给谁消费'}</p></div></div>${table(['排名',source?'消费者':'收益者','公会信息','近7天金额'],list.map(([name,id,guild,share],i)=>{if(!source)share=[.28,.2,.14][i];const g=overviewGuilds[guild]||{name:'—',owner:'—'};return row([i+1,`${button(esc(name),'person',`data-id="${id}"`,'text rank-person')}<small>${id}</small>`,`<div class="rank-guild"><span>公会ID：<b>${guild}</b></span><span>公会长ID：<b>${g.owner}</b></span><span>公会名称：${button(esc(g.name),'overview-guild',`data-guild="${guild}"`,'text')}</span></div>`,`<span class="rank-amount">${usd(total*share)}</span>`])}),'该用户暂无收入来源记录')}<div class="rank-composition"><div>${mix.map((v,i)=>`<span><i style="--c:${colors[i]}"></i>${names[i]} ${total?fmt(v/total*100,0):0}%</span>`).join('')}</div><div class="composition-track">${mix.map((v,i)=>`<i style="width:${total?v/total*100:0}%;background:${colors[i]}"></i>`).join('')}</div></div><div class="rank-footer">${button(source?'查看全部收入来源':'查看全部消费去处','overview-rank',`data-kind="${kind}"`,'text')}<small>${source?'按贡献消费金额排序':'仅统计礼物与游戏消费'}</small></div></section>`;
+}
+function overviewStatusCard(){
+ const pending=risks.filter(r=>r.status==='待处理');return `<section class="card overview-status"><div class="card-head"><div><h3>当前关系与状态</h3><p>当前组织归属与生效限制</p></div></div><dl class="overview-status-list"><div><dt>当前公会</dt><dd>${button('Bright Star / G-1024','guild','','text')}</dd></div><div><dt>所属运营</dt><dd>Nita / OP-208</dd></div></dl><div class="current-restrictions"><span>当前有效限制</span>${button('0项','tab','data-tab="risk"','badge green')}</div>${pending.length?`<div class="pending-fact"><span><b>${pending.length}条</b> 检测记录待处理</span>${button('查看证据','risk-evidence',`data-id="${pending[0].id}"`,'text')}</div>`:''}<div class="status-footer">${button('身份与关系','tab','data-tab="identity"','text')}${button('风控记录','tab','data-tab="risk"','text')}</div></section>`;
+}
+function overviewFunds(kind){
+ if(state.permission==='basic')return toast('无权限查看资金明细');const withdraw=kind==='withdraw',rows=transactions.filter(r=>r.date===TODAY&&r.status==='成功'&&(withdraw?r.kind==='成功打款':r.cat==='official'||r.cat==='third'));
+ openDialog(withdraw?'今日提现明细':'今日充值明细',`<div class="dialog-meta"><div><small>统计自然日 · UTC+8</small>${TODAY}</div><div><small>${withdraw?'实际打款成功金额':'支付成功金额'}</small><b>${usd(sum(rows,'usd'))}</b></div></div>${table(['订单号','业务时间','渠道','金额（美元）','操作'],rows.map(r=>row([r.id,r.time,r.channel,usd(r.usd),button('详情','order',`data-id="${r.id}"`,'text')])) )}`);
+}
+function overviewLiveRecords(kind,date=TODAY){
+ const rows=isHost()?sessions.filter(r=>r.date===date&&(kind==='all'||(kind==='single'?r.type==='单人直播':r.type!=='单人直播'))):[];
+ openDialog(date+' · '+(kind==='single'?'单人直播':kind==='multi'?'多人直播':'直播')+'记录',`<div class="dialog-meta"><div><small>有效直播总时长</small><b>${overviewDuration(sum(rows,'minutes'))}</b></div><div><small>直播场次</small><b>${rows.length}场</b></div><div><small>日期 · UTC+8</small>${date}</div></div>${table(['房间ID','开播时间','直播类型','时长','操作'],rows.map(r=>row([r.id,r.time,r.type,r.minutes+'分钟',button('场次详情','session',`data-id="${r.id}"`,'text')])) )}`,{drawer:true});
+}
+function showOverviewTooltip(target,event){
+ const card=target.closest('.overview-chart'),tip=card?.querySelector('.overview-tooltip'),r=daily.find(d=>d.date===target.dataset.date);if(!tip||!r)return;
+ const values=target.dataset.domain==='consume'?[['普通礼物',usd(r.consumeNormal),'#8272e7'],['幸运礼物',usd(r.consumeLucky),'#f4aa32'],['游戏',usd(r.consumeGame),'#5ab69b'],['商城道具',usd(r.shop),'#64aee5'],['VIP',usd(r.vip),'#dc84b5'],['消费合计',usd(r.consume),'#52637e']]:[['直播时长',overviewDuration(r.minutes),'#a5b3ff'],['观看人次',fmt(r.viewers)+'人次','#f39a38'],['直播场次',r.sessions+'场','#9163e9']];
+ tip.innerHTML=`<b>${r.date}</b>${values.map(([k,v,c])=>`<div><span><i style="--c:${c}"></i>${k}</span><strong>${v}</strong></div>`).join('')}${r.date===TODAY?`<small>今日数据截至${state.updated.slice(11,16)}</small>`:''}`;tip.hidden=false;
+ const bounds=card.getBoundingClientRect(),x=event?.clientX?event.clientX-bounds.left:target.getBoundingClientRect().left-bounds.left;
+ tip.style.left=Math.max(12,Math.min(x+12,card.clientWidth-tip.offsetWidth-12))+'px';tip.style.top='65px';
+}
+function events(){return [['今天 10:18','挂播检测已处理','risk-evidence','RK-3001'],['11-29 09:42','真人比对不一致，策略已关播','risk-evidence','RK-2901'],['11-23 00:00','上周任务周期开始','task-last',''],['11-20 15:30','优质主播身份生效','tab','identity']].map(([time,text,a,id])=>`<div class="event"><span class="event-dot"></span><div><small>${time}</small>${button(text,a,a==='tab'?`data-tab="${id}"`:`data-id="${id}"`,'text')}</div></div>`).join('')}
+function activity(){const month=state.calendarMonth,start=month+'-01',next=new Date(Date.UTC(Number(month.slice(0,4)),Number(month.slice(5,7)),1)).toISOString().slice(0,10),days=Math.round((Date.parse(next)-Date.parse(start))/86400000),weekday=(new Date(start+'T12:00:00+08:00').getUTCDay()+6)%7,chosen=daily.find(d=>d.date===state.calendarDay);return `${heading('活跃日历','累计反映历史规模，连续反映近期稳定性')}<div class="grid cols4 mb">${metric('累计登录天数','418天','本月28天 · 较上月同期 +2天')}${metric('连续登录天数','18天','当前连续 · 截至今天')}${metric('累计直播天数',isHost()?'196天':'0天','按UTC+8自然日去重')}${metric('连续直播天数',isHost()?'10天':'0天','今日未结束前不提前判定中断')}</div><div class="grid main-side">${card('月度活跃日历',`<div class="between mb">${button('上个月','calendar-month','data-step="-1"')}<b>${month.replace('-','年')}月</b>${button('下个月','calendar-month','data-step="1"')}<span class="spacer"></span>${button('返回本月','calendar-current','','text')}</div><div class="calendar">${['一','二','三','四','五','六','日'].map(t=>`<div class="weekday">周${t}</div>`).join('')}${Array.from({length:weekday},()=>'<div></div>').join('')}${Array.from({length:days},(_,i)=>{const date=month+'-'+String(i+1).padStart(2,'0'),d=daily.find(r=>r.date===date);return button(`<span>${i+1}</span><span class="daymarks">${d?.login?'<span>登录</span>':''}${d?.minutes&&isHost()?'<span class="live">直播</span>':''}</span>`,'calendar-day',`data-date="${date}" ${date>TODAY?'disabled':''}`,date===state.calendarDay?'active':'')}).join('')}</div>`)}<div class="grid">${card(state.calendarDay+' · 当日详情',chosen?`${badge(chosen.login?'已登录':'未登录',chosen.login?'green':'')}${isHost()&&chosen.minutes?badge('已直播','purple'):''}<div class="rule"></div>${kv([['登录次数',chosen.login?chosen.loginTimes+'次':'0'],['首次登录',chosen.login?'08:11:06':'—'],['最近登录',chosen.login?'10:58:32':'—'],['有效直播时长',isHost()?fmt(chosen.minutes/60,1)+'小时':'—'],['直播场次',isHost()?chosen.sessions+'场':'—'],['最近活跃','11:17:09']])}<div class="mt">${button('查看当天直播记录','live-day',`data-date="${chosen.date}"`,'text')}</div>`:'<div class="empty">当前示例未提供该日期的历史记录</div>')}${card('统计口径','<p class="small muted">同日多次登录只计1个登录日。跨零点直播按覆盖的自然日分别标记。当天尚未结束且没有行为时，连续记录以前一完整自然日判断。</p><div class="insight">本月数据截至11月30日；切换月份仅改变日历，不改变累计和当前连续指标。</div>')}</div></div>`}
+function identity(){return `${heading('身份、资料与关系','当前身份与历史变化分开呈现，认证状态与认证限制分别展示')}<div class="grid cols2 mb">${card('基础资料',kv([['昵称','Lina_Star'],['用户ID','102938475 '+button('复制','copy','data-value="102938475"','copy')],['国家 / 语言','泰国 / 泰语'],['性别 / 年龄','女 / 30'],['注册时间','2025-03-18 14:22:06'],['注册渠道','Google Ads / TH'],['最近登录',TODAY+' 10:58:32'],['最近活跃',TODAY+' 11:17:09'],['邮箱',state.permission==='basic'?'li***@mail.com':'lina@example.com'],['最近登录IP',state.permission==='basic'?'49.228.***.***':'192.0.2.180'],['账号状态',badge('正常','green')],['是否首充','是']] ))}${card('认证与账户',`${state.permission==='full'?`<div class="id-photos">${['证件正面','证件背面','真人照片'].map((t,i)=>`<div class="id-photo">${button(photo(i),'auth',`data-index="${i}"`,'photo-btn wide')}<small>${t}</small></div>`).join('')}</div>`:locked('认证图片')}<div class="rule"></div>${kv([['实名认证',badge('已通过','green')],['禁止真人认证','否'],['财富 / 魅力等级','Lv.42 / Lv.36'],['幸运礼物EV','96.55%']])}`)}</div><div class="card mb"><div class="card-head"><h3>主播与业务角色</h3>${badge('多角色独立展示')}</div><div class="grid cols3">${roles().map(r=>`<div class="role-card"><div class="between"><h3>${r}</h3>${badge('有效','green')}</div><p>生效时间：2026-11-20 15:30:00</p><p>有效至：2026-12-31 23:59:59</p>${isHost()?button('查看对应任务','role-task',`data-kind="${r==='超级主播'?'super':'premium'}"`,'text'):''}</div>`).join('')}<div class="role-card"><div class="between"><h3>会员 VIP 6</h3>${badge('有效','orange')}</div><p>生效于2026-09-18</p><p>到期于2026-12-18</p></div><div class="role-card"><h3>其他业务角色</h3><p>公会长：未开通 · 币商：未开通</p><p>Payroll：有效 · BD：未开通</p><p>所属运营：Nita / OP-208</p></div></div><div class="table-note">超级主播与原资料中“高级主播”的对应关系待确认，当前分别按用户提供的任务名称展示。</div></div><div class="grid cols2 mb">${card('当前公会与运营归属',kv([['当前公会',button('Bright Star / G-1024','guild','','text')],['公会长','Araya / 22019384'],['所属运营','Nita / OP-208'],['加入公会时间','2025-05-01 09:30:00'],['上级公会','Galaxy / G-0088'],['公会层级','二级公会'],['公会分层比例','18%'],['实际分层比例','16.5% · 已有业务结果']]))}${card('身份与关系变化',events())}</div>${card('最近一次上报与设备关联',`${kv([['服务器接收时间',TODAY+' 09:47:04.652'],['设备型号','itel P663LN'],['系统版本','Android 13'],['App版本 / 构建号','1.8.0 / 57'],['网络类型','4G'],['模拟器 / VPN','否 / 否'],['上报IP',state.permission==='basic'?'无权限':'192.0.2.180'],['IP国家 / 注册国家','TH / TH'],['客户端类型','Android']],true)}<div class="rule"></div><div class="grid cols2">${[['安装实例ID','android-ab3ea1e0-833a-4e96-9069-33ecbd3a9703'],['设备标识','9c2e4e851da0a4cdb7b3e6f4ccb9bc59']].map(([label,v])=>`<div><small>${label}</small><p class="small" style="overflow-wrap:anywhere;margin:7px 0">${state.permission==='basic'?'无权限':v}</p>${state.permission==='full'?button('复制','copy',`data-value="${v}"`,'text')+'　'+button('查询关联账号','device',`data-kind="${label}"`,'text'):''}</div>`).join('')}</div>`,'','按服务器接收时间取最近一条；设备关联只作为证据，不直接判定同一自然人')}`}
+function finance(){if(state.permission==='basic')return heading('资产与交易','敏感资金数据需要独立授权')+locked('资产、汇总及交易明细');const f=financeData(),all=financeData({start:'2026-11-01',end:TODAY}),lines=(cat,labels)=>labels.map(label=>`<div class="mini-stat"><span class="muted">${label}</span><b>${usd(sum(f.ok.filter(r=>r.cat===cat&&r.channel===label),'usd'))}</b></div>`).join('');let rows=f.rows.filter(r=>(state.financeType==='all'||r.cat===state.financeType)&&(state.financeStatus==='all'||r.status===state.financeStatus)&&(!state.financeQuery||r.id.toLowerCase().includes(state.financeQuery.toLowerCase()))).sort((a,b)=>b.time.localeCompare(a.time));return `${heading('资产与交易','余额看当前，累计看历史，查询期间看资金变化',period('finance',state.finance))}<div class="grid cols4 mb">${metric('金币余额','1,286,400','当前业务金币 · 不折算美元')}${metric('钻石余额','92,680,000','当前业务钻石 · 不折算美元')}${metric('累计成功充值',usd(all.official+all.third),'本示例覆盖2026年11月')}${metric('累计成功打款',usd(all.withdraw),'仅统计最终打款成功')}</div><div class="card mb"><div class="card-head"><div><h3>所选期间充值与提现</h3><p>${state.finance.start} ～ ${state.finance.end} · 美元</p></div>${button(f.risk?'需核查充值结构':'未触发充值风险','finance-risk','',`badge ${f.risk?'orange':'green'}`)}</div><div class="grid cols4">${[['official','官方充值',f.official,lines('official',['Google','Apple'])],['third','用户三方充值',f.third,lines('third',['USDT','非USDT','找币商'])],['dealer','币商用户充值',f.dealer,lines('dealer',['USDT','非USDT','找币商'])],['withdraw','提现情况',f.withdraw,`<div class="mini-stat"><span class="muted">提现申请金额</span><b>${usd(f.apply)}</b></div>`+lines('withdraw',['非Payroll','Payroll'])]].map(([cat,label,value,body])=>`<section class="role-card"><div class="metric-label">${label}</div><div class="metric-value">${usd(value)}</div>${body}<div class="mt">${button('查看明细','finance-detail',`data-cat="${cat}"`,'text')}</div></section>`).join('')}</div><div class="insight">充值只计成功记录；提现申请与成功打款分开统计。风险判断使用所选期间美元原值，不使用卡片四舍五入后的金额。</div></div><div class="card"><div class="card-head"><h3>交易记录</h3>${button('导出当前结果','export-finance','','text')}</div><form id="finance-filter" class="filters"><input type="search" name="query" value="${esc(state.financeQuery)}" placeholder="订单号 / 流水号" aria-label="订单号或流水号"><select name="type" aria-label="业务类型">${[['all','全部业务'],['official','官方充值'],['third','用户三方充值'],['dealer','币商用户充值'],['withdraw','提现']].map(([v,t])=>`<option value="${v}" ${state.financeType===v?'selected':''}>${t}</option>`).join('')}</select><select name="status" aria-label="交易状态">${['all','成功','处理中','失败','已申请'].map(v=>`<option value="${v}" ${state.financeStatus===v?'selected':''}>${v==='all'?'全部状态':v}</option>`).join('')}</select><button class="primary">查询</button>${button('重置','finance-reset')}</form>${table(['订单号 / 流水号','记录时间 · UTC+8','业务','渠道','金额（USD）','状态','操作'],rows.slice((state.financePage-1)*6,state.financePage*6).map(r=>row([r.id,r.time,r.kind,r.channel,'<span class="num">'+usd(r.usd)+'</span>',badge(r.status,r.status==='成功'?'green':r.status==='失败'?'red':'orange'),button('详情','order',`data-id="${r.id}"`,'text')])))}${pager(rows.length,state.financePage,'finance-page')}<div class="table-note">统一账目时间：充值成功时间、提现申请时间或成功打款时间。订单详情同时保留各业务时间。</div></div>`}
+function consumption(){if(state.permission==='basic')return heading('消费与收益','消费关系与金额按独立权限开放')+locked('消费与收益');const d=data(),types=[['consumeNormal','普通礼物','#8c70d7'],['consumeLucky','幸运礼物','#edb763'],['consumeGame','游戏','#54aa93'],['shop','商城道具','#a5b3dc'],['vip','VIP','#de94b6']],today=daily.at(-1),rankTotal=state.rankKind==='normal'?sum(d.rows,'consumeNormal'):state.rankKind==='lucky'?sum(d.rows,'consumeLucky'):sum(d.rows,'consumeGame');return `${heading('消费与收益','钱花在哪里，收入由谁贡献，返奖单独观察',period())}<div class="grid cols4 mb">${metric('所选期间消费',usd(d.consume),'普通礼物 + 幸运礼物 + 游戏 + 道具 + VIP',true)}${metric('所选期间返奖',usd(d.returns),'幸运礼物与游戏返奖，不含Jackpot')}${metric('所选期间Jackpot',usd(d.jackpot),'与返奖分开统计')}${metric('今日返奖率',fmt(today.returnLucky/today.consumeLucky*100,2)+'%','幸运礼物 · 游戏 '+fmt(today.returnGame/today.consumeGame*100,2)+'%')}</div><div class="grid cols2 mb">${card('每日消费趋势',chart(d.rows,types.map(([key,name,color])=>({key,name,color})),{domain:'consume'}))}${card('消费构成',`<div class="donut-layout"><div class="donut" style="background:conic-gradient(${(()=>{let at=0;return types.map(([k,n,c])=>{let start=at;at+=sum(d.rows,k)/Math.max(1,d.consume)*100;return `${c} ${start}% ${at}%`}).join(',')})()})"><div class="donut-center"><small>消费合计</small><b>${usd(d.consume)}</b></div></div><div class="breakdown">${types.map(([k,n,c])=>`<p><span><i style="--c:${c}"></i>${n}</span><b>${usd(sum(d.rows,k))}</b></p>`).join('')}</div></div><div class="insight">悬浮趋势点可看原值，点击查看当天五类消费明细。</div>`)}</div><div class="grid cols2 mb">${card('收入来源用户',`${ranks(d.roomNormal+d.roomLucky+d.roomGame,'source',5)}<div class="insight">付费贡献者46人 · Top 1占31% · Top 3占71%</div>`,button('完整Top 10','rank-detail','data-kind="source"','text'),'排名金额按用户贡献消费统计；主播分层收入在经营模块查看')}${card('消费去处用户',`<div class="segmented mb">${[['normal','普通礼物'],['lucky','幸运礼物'],['game','游戏']].map(([v,t])=>button(t,'rank-kind',`data-kind="${v}"`,state.rankKind===v?'active':'')).join('')}</div>${ranks(rankTotal,'dest',5)}<div class="insight">收益者23人 · 集中度随业务类型同步计算</div>`,button('完整Top 10','rank-detail','data-kind="dest"','text'))}</div><div class="grid cols2 mb">${card('返奖趋势',chart(d.rows,[{key:'returnLucky',name:'幸运礼物返奖',color:'#e9b25d'},{key:'returnGame',name:'游戏返奖',color:'#4aa38a'}],{domain:'returns'}))}${card('主播礼物收入构成',table(['收入类型','业务钻石','实际收入（$）'],[['普通礼物','normal'],['豪华礼物','luxury'],['幸运礼物','lucky'],['游戏','game']].map(([t,k])=>row([t,fmt(sum(d.rows,k),2),usd(sum(d.rows,k)/10000)]))))}</div><div class="card"><div class="card-head"><h3>礼物与游戏类型排行</h3>${button('查看全部类型','gift-ranking','','text')}</div><div class="grid cols3">${['普通礼物消费','幸运礼物消费','游戏消费'].map((t,k)=>`<div><h3 class="small">${t}</h3>${['星河城堡','豪华跑车','皇冠','幸运宝箱','幸运骰子'].slice(k===2?3:0,k===2?5:3).map((n,i)=>`<div class="mini-stat">${button(n,'gift-record',`data-name="${n}"`,'text')}<b>${usd(sum(d.rows,types[k][0])*[.42,.3,.18][i])}</b></div>`).join('')}</div>`).join('')}</div><div class="table-note">“豪华礼物”保留独立名称；与原画像“普通礼物”的业务映射待确认，不合并计算。</div></div>`}
+function live(){if(!isHost())return heading('直播分析','该用户当前无主播身份')+`<div class="card"><div class="empty"><b>当前没有直播经营数据</b>可继续查看用户消费、资产与活跃情况。</div></div>`;if(state.permission==='basic')return heading('直播分析','经营与任务金额需要独立授权')+locked('主播经营、任务及奖励');return `${heading('直播分析','从经营结果到每日记录，再到任务与奖励')}<div class="subnav">${[['business','经营与贡献'],['tasks','主播任务'],['records','直播与奖励记录']].map(([v,t])=>button(t,'live-sub',`data-sub="${v}"`,state.liveSub===v?'active':'')).join('')}<span class="spacer"></span>${button('近七天巡查','gallery','','text')}</div>${state.liveSub==='business'?business():state.liveSub==='tasks'?card('主播任务',`<p class="small muted">按当前有效身份查看任务进度、奖励及每日记录。</p><div class="mt">${button('查看主播任务','tasks','','primary')}</div>`):liveRecords()}`}
+function business(){const d=data(),rows=d.rows.map(r=>({...r,net:r.roomNormal*.16+r.roomLucky*.011+r.roomGame*.02+r.roomShop,profit:r.roomNormal*.16+r.roomLucky*.011+r.roomGame*.02+r.roomShop-r.reward}));return `<div class="between mb"><h3>主播经营表现</h3>${period()}</div><div class="grid cols4 mb">${metric('实际分层收入',usd(d.income),button('收入与工作统计','income-detail','','text'),true)}${metric('有效直播时长',fmt(d.minutes/60,1)+'小时',d.count+'场 · 跨日按自然日拆分')}${metric('观看人次',fmt(d.viewers),'同场用户去重，跨场累计')}${metric('每小时主播收入',d.minutes?usd(d.income/(d.minutes/60)):'—','实际收入 ÷ 有效直播小时数')}</div><div class="grid cols3 mb">${metric('房间消费',usd(d.roomNormal+d.roomLucky+d.roomGame),'普通礼物 + 幸运礼物 + 游戏')}${metric('每场平均收入',d.count?usd(d.income/d.count):'—','实际收入 ÷ 直播场次')}${metric('每百人房间消费',d.viewers?usd((d.roomNormal+d.roomLucky+d.roomGame)/d.viewers*100):'—','消费 ÷ 观看人次 × 100')}</div><div class="card mb"><div class="card-head"><div><h3>平台贡献净收益</h3><p>该主播在所选周期内为平台带来的直接经营贡献</p></div>${button('口径与计算依据','contribution-rule','','text')}</div><div class="grid cols4 mb">${metric('平台业务净收入',usd(d.net),'四类业务净收入之和')}${metric('已发放激励成本',usd(d.cost),'时长、优质、周奖励与其他奖励')}${metric('平台贡献净收益',usd(d.profit),'业务净收入 − 激励成本',true)}${metric('平台贡献净收益率',d.net?fmt(d.profit/d.net*100,2)+'%':'—','净收益 / 业务净收入')}</div><div class="grid cols2"><div><div class="flow">${[[d.net,'业务净收入','#cbbcf5'],[-d.cost,'激励成本','#efc68e'],[d.profit,'贡献净收益','#9bd2bc']].map(([v,t,c])=>`<div class="flow-col"><b>${usd(v)}</b><div class="column" style="height:${Math.max(12,Math.abs(v)/Math.max(d.net,1)*118)}px;background:${c}"></div><small>${t}</small></div>`).join('')}</div>${chart(rows,[{key:'net',name:'业务净收入',color:'#8a6bd0'},{key:'reward',name:'激励成本',color:'#e4ac55'},{key:'profit',name:'贡献净收益',color:'#45a38a'}],{domain:'contribution'})}</div><div>${table(['业务','消费金额','采用比例','净收入'],[['普通礼物',d.roomNormal,.16],['幸运礼物',d.roomLucky,.011],['游戏',d.roomGame,.02],['道具',d.roomShop,1]].map(([t,v,r])=>row([t,usd(v),fmt(r*100,1)+'%',usd(v*r)])))}<div class="insight">采用查询时生效比例。幸运礼物1.1%、游戏2%均已扣除0.5%池贡献。</div><div class="insight warning"><b>Jackpot池观察 · 不再从贡献中扣减</b><br>幸运池贡献 ${usd(d.roomLucky*.005)} · 游戏池贡献 ${usd(d.roomGame*.005)}<br>所选周期实际爆奖 ${usd(d.jackpot)} ${button('查看爆奖记录','jackpot','','text')}</div></div></div></div><div class="grid cols2">${card('直播活跃趋势',chart(d.rows,[{key:'minutes',name:'直播分钟',color:'#9e83e0'}],{unit:'分钟',domain:'live'}),button('每日记录','live-sub','data-sub="records"','text'))}${card('收入与工作统计',`<div class="mini-stat"><span>所选期间主播收入</span><b>${usd(d.income)}</b></div><div class="mini-stat"><span>冻结钻石</span><b>261.32 ◆</b></div><div class="mini-stat"><span>本人同期消费</span><b>${usd(d.consume)}</b></div><div class="insight">冻结钻石属于资产状态，不直接作为本期收入扣减项。</div>`,button('打开完整统计','income-detail','','text'))}</div>`}
+function taskRows(){let dates=Array.from({length:7},(_,i)=>addDays(state.week==='last'?'2026-11-23':'2026-11-30',i));return dates.map(date=>{const r=daily.find(d=>d.date===date);return r?{...r,minutes:state.taskKind==='super'?sum(sessions.filter(s=>s.date===date&&['单人直播','语音房','多人语音','音频直播'].includes(s.type)),'minutes'):r.taskMinutes}:{date,minutes:0,peak:0,normal:0,luxury:0,lucky:0,game:0,income:0,future:true}})}
+function premiumProgress(rule,rows){
+ const minutes=sum(rows,'minutes'),validDays=rows.filter(r=>!r.future&&r.minutes>=rule.validDayHours*60).length,
+ peakDays=rule.dailyPeakHours?rows.filter(r=>!r.future&&r.peak>=rule.dailyPeakHours*60).length:0;
+ return {minutes,validDays,peakDays,eligible:minutes>=rule.totalLiveHours*60&&validDays>=rule.validDays&&(!rule.dailyPeakHours||peakDays>=rule.validDays)};
+}
+function premiumEval(){
+ const config=PREMIUM_HOST_CONFIG[state.premium],rows=taskRows(),base=config.incomeRules[0],progress=premiumProgress(base,rows),
+ income=sum(rows,'normal')+sum(rows,'luxury')+sum(rows,'lucky')+sum(rows,'game'),lucky=sum(rows,'lucky'),
+ pick=(rules,value)=>[...rules].sort((a,b)=>a.level-b.level).filter(rule=>premiumProgress(rule,rows).eligible&&value>=rule.incomeThreshold).at(-1),
+ ir=pick(config.incomeRules,income),lr=pick(config.luckyGiftIncomeRules,lucky),share=state.shareCounts?.[state.week]??(state.week==='last'?1:0),
+ sr=share>=config.shareRewardRule.validCount?config.shareRewardRule.hostReward:0;
+ return {config,rows,base,...progress,income,lucky,ir,lr,share,sr,total:(ir?.hostReward||0)+(lr?.hostReward||0)+sr,agent:(ir?.agentReward||0)+(lr?.agentReward||0)};
+}
+
+
+function taskDailyRule(){
+ const c=PREMIUM_HOST_CONFIG[state.premium],key=state.dailyRule||'income:1',parts=key.split(':'),type=parts[0]==='lucky'?'lucky':'income',rules=type==='lucky'?c.luckyGiftIncomeRules:c.incomeRules,rule=rules.find(r=>r.level===Number(parts[1]))||rules[0];
+ return {key:type+':'+rule.level,label:(type==='lucky'?'幸运礼物收入奖励':'收入奖励')+' Lv.'+rule.level,rule};
+}
+function taskDailyRuleSelect(){
+ const c=PREMIUM_HOST_CONFIG[state.premium],active=taskDailyRule().key;
+ return `<label class="daily-rule-select">核对档位 <select id="task-daily-rule" aria-label="每日达标核对档位">${[['income','收入奖励',c.incomeRules],['lucky','幸运礼物收入奖励',c.luckyGiftIncomeRules]].flatMap(([type,name,rules])=>rules.map(r=>`<option value="${type}:${r.level}" ${active===type+':'+r.level?'selected':''}>${name} Lv.${r.level}</option>`)).join('')}</select></label>`;
+}
+function superProgress(rule,rows){
+ const minutes=sum(rows,'minutes'),validDays=rows.filter(r=>!r.future&&r.minutes>=rule.validDayHours*60).length;
+ return {minutes,validDays,eligible:validDays>=rule.validDays&&minutes>=rule.totalLiveHours*60};
+}
+function superEval(rows=taskRows()){
+ const income=sum(rows,'normal')+sum(rows,'luxury')+sum(rows,'lucky')+sum(rows,'game'),lucky=sum(rows,'lucky');
+ const pick=(rules,value)=>[...rules].filter(r=>superProgress(r,rows).eligible&&value>=r.incomeThreshold).sort((a,b)=>a.level-b.level).at(-1);
+ const ir=pick(SUPER_HOST_CONFIG.incomeRules,income),lr=pick(SUPER_HOST_CONFIG.luckyGiftIncomeRules,lucky);
+ return {config:SUPER_HOST_CONFIG,rows,income,lucky,ir,lr,total:(ir?.hostReward||0)+(lr?.hostReward||0),agent:(ir?.agentReward||0)+(lr?.agentReward||0)};
+}
+function taskRewardOverview(superMode,last,p){
+ return `<section class="task-reward-overview" data-section="reward-overview"><div class="task-total-reward"><span>${last?'奖励金额（上周）':'预计奖励（本周）'}</span><div><b>◆ ${fmt(p.total)}</b><span class="reward-unit">钻石</span></div><small>${last?'主播奖励合计':'按当前达成进度计算'}</small></div><div class="task-reward-breakdown"><span>收入 <b>${fmt(p.ir?.hostReward||0)}</b></span><span>幸运礼物 <b>${fmt(p.lr?.hostReward||0)}</b></span>${!superMode?`<span>分享 <b>${fmt(p.sr)}</b></span>`:''}</div><div class="task-agent-reward"><span>${last?'代理奖励':'代理预计奖励'}</span><b>◆ ${fmt(p.agent)}</b></div><div class="task-reward-side">${badge(last?'上周已结束':'本周进行中',last?'':'purple')}${button('查看奖励明细','reward','','text')}</div></section>`;
+}
+function taskIncomeProgress(value,rule,incomeKey){
+ return `<div class="task-income-ratio" aria-label="实际收入 ${fmt(value,2)} 钻石，门槛 ${fmt(rule.incomeThreshold)} 钻石">${button('◆ '+fmt(value,2),'task-income',`data-key="${incomeKey}" aria-label="实际收入 ${fmt(value,2)} 钻石，查看收入明细"`,'text task-actual-income')}<span class="ratio-divider">/</span>${button(fmt(rule.incomeThreshold),'task-rules',`aria-label="收入门槛 ${fmt(rule.incomeThreshold)} 钻石，查看任务规则"`,'text task-income-threshold')}</div><div class="task-inline-progress">${progress(value,rule.incomeThreshold)}<small>${fmt(Math.min(100,value/rule.incomeThreshold*100),2)}%</small></div>`;
+}
+function taskDurationRatio(minutes,thresholdHours,future,kind){return `<span class="task-duration-ratio" data-duration="${kind}"><span>${future?'—':fmt(minutes)}</span><span class="ratio-divider">/</span><span class="duration-threshold">${fmt(thresholdHours*60)}</span><span>分钟</span></span>`}
+
+function superTaskTable(){
+ const p=superEval(),last=state.week==='last';
+ return [['收入奖励（总收入）','income',p.income,p.config.incomeRules,p.ir],['幸运礼物收入奖励','lucky',p.lucky,p.config.luckyGiftIncomeRules,p.lr]].map(([name,type,value,rules,hit])=>{
+  const expanded=!!state.superExpanded?.[type],focus=hit||rules[0],next=rules.find(r=>r.level>focus.level),shown=expanded?rules:[focus,...(hit&&next?[next]:[])];
+  const tr=shown.map(rule=>{const prog=superProgress(rule,p.rows),met=prog.eligible&&value>=rule.incomeThreshold,selected=hit?.level===rule.level,status=selected?(last?'计入奖励':'计入预计奖励'):met?'已达成 · 不叠加':!prog.eligible?'直播条件未达':'收入未达标';
+   return `<tr data-super-tier="${type}:${rule.level}" class="${selected?'selected-tier':''}"><td><span class="tier-label">Lv.${rule.level}</span>${!expanded?`<small>${selected?'当前达成档':hit?'下一档':'首档目标'}</small>`:''}</td><td>${button(prog.validDays+' / '+rule.validDays+'天','task-daily','','text task-gate-link')}</td><td>${button(fmt(prog.minutes)+' / '+fmt(rule.totalLiveHours*60)+'分钟','task-daily','','text task-gate-link')}</td><td class="tier-income-target">${taskIncomeProgress(value,rule,type==='lucky'?'lucky':'all')}</td><td>◆ ${fmt(rule.hostReward)}</td><td>◆ ${fmt(rule.agentReward)}</td><td>${badge(status,selected?'green':met?'purple':'orange')}</td></tr>`;
+  });
+  return `<div class="super-task-group" data-super-task="${type}"><div class="super-task-heading"><h3>${name}</h3><span>当前${type==='lucky'?'幸运礼物收入':'总收入'} ${button('◆ '+fmt(value,2),'task-income',`data-key="${type==='lucky'?'lucky':'all'}"`,'text task-current-income')}</span><span class="spacer"></span>${button(expanded?'收起档位':'查看全部16档','super-tiers',`data-kind="${type}" aria-expanded="${expanded}"`,'text')}</div>${table(['等级','有效开播天数','总有效直播时长','收入门槛 / 进度（钻石）','主播奖励（钻石）','代理奖励（钻石）','达成状态'],tr)}</div>`;
+ }).join('');
+}
+function premiumTaskTable(p){
+ const rows=p.rows,last=state.week==='last',gateLink=(text,key)=>button(text,'task-tier-daily',`data-rule="${key}"`,'text task-gate-link');
+ return [['收入奖励（总收入）','all','income',p.income,p.config.incomeRules,p.ir],['幸运礼物收入奖励','lucky','lucky',p.lucky,p.config.luckyGiftIncomeRules,p.lr]].map(([name,incomeKey,type,value,rules,hit])=>{
+  const tierRows=rules.map(rule=>{
+   const prog=premiumProgress(rule,rows),met=prog.eligible&&value>=rule.incomeThreshold,highest=hit?.level===rule.level,key=type+':'+rule.level;
+   const status=highest?(last?'计入奖励':'计入预计奖励'):met?'已达成 · 不叠加':!prog.eligible?'直播条件未达':'收入未达标';
+   return `<tr data-tier="${key}" class="${highest?'selected-tier':''}"><td><span class="tier-label">Lv.${rule.level}</span></td><td>${gateLink(prog.validDays+' / '+rule.validDays+'天',key)}<small>每日有效 ≥ ${fmt(rule.validDayHours*60)}分钟</small></td><td>${gateLink(fmt(prog.minutes)+' / '+fmt(rule.totalLiveHours*60)+'分钟',key)}</td><td>${rule.dailyPeakHours?`${gateLink(prog.peakDays+' / '+rule.validDays+'天',key)}<small>每日高峰 ≥ ${fmt(rule.dailyPeakHours*60)}分钟</small>`:'<span class="peak-exempt">不考核</span>'}</td><td class="tier-income-target">${taskIncomeProgress(value,rule,incomeKey)}</td><td>◆ ${fmt(rule.hostReward)}</td><td>◆ ${fmt(rule.agentReward)}</td><td>${badge(status,highest?'green':met?'purple':'orange')}</td></tr>`;
+  });
+  return `<div class="premium-task-group" data-premium-task="${type}"><div class="super-task-heading premium-task-heading"><h3>${name}</h3><span>当前${type==='lucky'?'幸运礼物收入':'总收入'} ${button('◆ '+fmt(value,2),'task-income',`data-key="${incomeKey}"`,'text task-current-income')}</span></div>${table(['等级','有效开播天数','总直播时长','高峰要求','收入门槛 / 进度（钻石）','主播奖励（钻石）','代理奖励（钻石）','达成状态'],tierRows)}</div>`;
+ }).join('');
+}
+function tasks(){
+ const superMode=state.taskKind==='super',last=state.week==='last',rows=taskRows(),start=last?'2026-11-23':'2026-11-30',end=last?'2026-11-29':'2026-12-06',minutes=sum(rows,'minutes'),superDays=last?7:1,p=superMode?superEval():premiumEval();
+
+ return `<div class="task-control-row">${!superMode?`<label class="task-config-label">任务类型 <select id="premium-config" aria-label="优质主播任务配置">${PREMIUM_HOST_CONFIG.map((c,i)=>`<option value="${i}" ${state.premium===i?'selected':''}>${c.name}</option>`).join('')}</select></label>`:''}<div class="task-period-inline"><span>${start} ～ ${end}</span><small>UTC+8 · ${last?'已结束':'进行中'}</small></div><span class="spacer"></span><div class="segmented">${button('本周','task-week','data-week="current"',!last?'active':'')}${button('上周','task-week','data-week="last"',last?'active':'')}</div>${button('任务规则','task-rules','','text')}</div>
+ ${taskRewardOverview(superMode,last,p)}
+ <section class="task-section task-table" data-section="income-tasks"><div class="compact-section-heading"><h3>任务门槛与奖励</h3><small>${superMode?'各任务分别核对直播与收入条件':'各任务独立考核，同类只取最高达成档位'}</small></div>
+ ${superMode?superTaskTable():premiumTaskTable(p)}
+ ${superMode?'<div class="task-context-note">默认展示当前达成档及下一档，可展开全部16档。直播与语音房计入任务；两类任务分别取最高档，奖励不叠加。</div>':''}</section>
+ ${!superMode?`<section class="task-section share-reward compact-share" data-section="share-reward"><div class="share-intro"><h3>分享奖励</h3><small>独立任务，不受直播条件限制</small></div><div><small>有效分享（实际 / 目标）</small><b>${p.share} / ${p.config.shareRewardRule.validCount}次</b>${progress(p.share,p.config.shareRewardRule.validCount)}</div><div><small>达标主播奖励</small><b>◆ ${fmt(p.config.shareRewardRule.hostReward)}</b></div><div><small>${last?'奖励金额':'预计奖励'}</small><b class="purple">◆ ${fmt(p.sr)}</b></div><div class="share-state"><small>达成状态</small>${badge(p.sr?'已达成':'未达成',p.sr?'green':'orange')}<small>${last?(p.sr?'计入奖励':'未计入奖励'):'按当前进度预计'}</small></div></section>`:''}
+ <section class="task-section task-table task-daily-section" data-section="daily-tasks"><div class="compact-section-heading"><h3>每日任务与直播记录</h3>${superMode?'<small>按日核对有效直播与收入</small>':taskDailyRuleSelect()}<span class="spacer"></span>${button('展开每日证据','task-daily','','text')}</div><p class="daily-rule-caption">时长按实际 / 当日门槛展示。${superMode?'每日有效直播门槛为60分钟。':`当日状态按 ${taskDailyRule().label} 的每日条件判断，周期天数、总时长及收入在上方逐档核对。`}</p>${taskDailyTable()}</section>`;
+}
+function openTaskDrawer(){
+ if(!isHost())return toast('当前用户没有主播身份');
+ if(state.permission==='basic')return toast('无权限查看主播任务');
+ state.taskKind=state.role;
+ openDialog(state.role==='super'?'超级主播任务':'优质主播任务',tasks(),{drawer:true,type:'tasks',variant:'task-drawer',subtitle:'Lina_Star · ID 102938475',foot:`<small>数据截至 ${state.updated.slice(11,16)} · Sano Time · UTC+8</small>`+button('关闭','close')});
+}
+function refreshTasks(){
+ const panel=modalStack.at(-1);if(panel?.type!=='tasks')return;
+ const scroll=panel.el.querySelector('.dialog-body').scrollTop,active=document.activeElement;
+ const action=active?.dataset.a,week=active?.dataset.week,ruleKey=active?.dataset.rule,kind=active?.dataset.kind,select=active?.id;
+ replaceBody(tasks());panel.el.querySelector('.dialog-body').scrollTop=scroll;
+ const target=select?panel.el.querySelector('#'+select):action?panel.el.querySelector(`[data-a="${action}"]${week?`[data-week="${week}"]`:''}${ruleKey?`[data-rule="${ruleKey}"]`:''}${kind?`[data-kind="${kind}"]`:''}`):null;
+ (target||panel.el.querySelector('.close'))?.focus({preventScroll:true});
+}
+function taskDailyTable(){
+ const isSuper=state.taskKind==='super',b=isSuper?SUPER_HOST_CONFIG.incomeRules[0]:taskDailyRule().rule,showPeak=!isSuper&&b.dailyPeakHours>0;
+ const headers=['日期','有效直播时长',...(showPeak?['高峰直播时长']:[]),isSuper?'任务状态':'是否达标','收入（钻石）',...(!isSuper?['幸运礼物收入（钻石）']:[]),'操作'];
+ return table(headers,taskRows().map(r=>{
+  const dailyMet=r.minutes>=b.validDayHours*60&&(!showPeak||r.peak>=b.dailyPeakHours*60),status=r.future?'未开始':isSuper?(dailyMet?'有效日':'未达有效日'):dailyMet?'已达标':'未达标';
+  const cells=[r.date,taskDurationRatio(r.minutes,b.validDayHours,r.future,'effective')];
+  if(showPeak)cells.push(taskDurationRatio(r.peak,b.dailyPeakHours,r.future,'peak'));
+  cells.push(badge(status,dailyMet&&!r.future?'green':r.future?'':'orange'),r.future?'—':fmt(r.income*10000,2));
+  if(!isSuper)cells.push(r.future?'—':fmt(r.lucky,2));
+  cells.push(r.future?'—':button('收入与场次','chart-day',`data-date="${r.date}" data-domain="income"`,'text'));
+  return row(cells,r.future?'task-future':'');
+ }));
+}
+function liveRecords(){let rows=sessions.filter(r=>inRange(r,state.range)&&(state.liveType==='all'||r.type===state.liveType)&&(!state.liveQuery||r.id.toLowerCase().includes(state.liveQuery.toLowerCase()))).sort((a,b)=>b.date.localeCompare(a.date));return `<div class="between mb"><h3>直播间记录</h3>${period()}</div><section class="card mb"><form id="live-filter" class="filters"><input type="search" name="query" placeholder="房间ID" value="${esc(state.liveQuery)}" aria-label="房间ID"><select name="type" aria-label="直播类型">${['all','单人直播','多人视频'].map(t=>`<option value="${t}" ${state.liveType===t?'selected':''}>${t==='all'?'全部直播类型':t}</option>`).join('')}</select><button class="primary">查询</button>${button('重置','live-reset')}</form>${table(['房间ID','开播日期','类型','直播时长','观看人次','主播实际收入','状态','操作'],rows.slice((state.livePage-1)*6,state.livePage*6).map(r=>row([r.id,r.date+' '+r.time,r.type,r.minutes+'分钟',fmt(r.viewers),usd(r.income),badge('已关播'),button('场次详情','session',`data-id="${r.id}"`,'text')])))}${pager(rows.length,state.livePage,'live-page')}</section><div class="grid cols2">${card('奖励记录',table(['周期','类型','奖励钻石','状态','操作'],[row(['11-23 ～ 11-29',(state.taskKind==='super'?'超级主播任务':'优质主播任务'),fmt(taskEvalLast().total),badge('已结束'),button('明细','task-last','','text')]),row(['11-27','时长奖励','280,000',badge('已发放','green'),button('明细','reward-record','','text')])]))}${card('PK记录',table(['PKID','对手','结果','操作'],[row(['PK-622018','Ploy / 991205',badge('胜','green'),button('展开对局','pk','','text')]),row(['PK-621772','June / 620418',badge('平局'),button('展开对局','pk','','text')])]))}</div>`}
+function taskEvalLast(){const week=state.week;state.week='last';const p=state.taskKind==='super'?superEval():premiumEval();state.week=week;return p}
+function premiumEvalLast(){const week=state.week;state.week='last';let p=premiumEval();state.week=week;return p}
+function risk(){let rows=risks.filter(r=>(state.riskDate==='all'||r.date===TODAY)&&(state.riskType==='all'||r.type===state.riskType));return `${heading('风控记录','当前限制、历史记录和检测证据分开查看',button('查看近七天巡查','gallery','','primary'))}<div class="grid cols4 mb">${metric('当前账号状态','正常','当前无封禁 / 注销')}${metric('当前有效黑名单','0条','历史限制不等于当前受限')}${metric('真人认证限制','允许','无生效中的禁止认证状态')}${metric('近30天异常','3条','含已处理与待处理记录')}</div><div class="grid cols2 mb">${card('当前判断与需关注事实','<div class="insight warning" style="margin-top:0"><b>近期存在异常记录，当前无有效限制</b><br>11月29日出现真人比对不一致，已执行关播；11月28日无人像检测待处理。请结合截图与策略记录核查。</div><div class="rule"></div>'+kv([['实名认证',badge('已通过','green')],['认证最近时间','2025-03-19 15:40:28'],['禁止真人认证','否'],['历史黑名单','3条 · 均已失效']] ))}${card('认证材料与巡查入口',state.permission==='basic'?locked('认证及检测图片'):`<div class="flex"><div class="id-photo">${button(photo(0),'auth','','photo-btn wide')}<small>真人认证照片</small></div><div><p class="small muted">预览包含查看人和时间水印。</p><div class="mt">${button('查看认证照片','auth','','text')}</div><div class="mt">${button('打开七天巡查','gallery','','text')}</div></div></div>`)}</div>${state.permission==='basic'?locked('风控明细'):`<section class="card mb"><div class="card-head"><h3>检测与比对记录</h3><small>列表筛选独立于其他模块</small></div><form id="risk-filter" class="filters"><select name="date" aria-label="风控日期段"><option value="all" ${state.riskDate==='all'?'selected':''}>近30天</option><option value="today" ${state.riskDate==='today'?'selected':''}>今日</option></select><select name="type" aria-label="检测类型">${['all','挂播检测','真人比对'].map(t=>`<option value="${t}" ${state.riskType===t?'selected':''}>${t==='all'?'全部检测类型':t}</option>`).join('')}</select><button class="primary">查询</button>${button('重置','risk-reset')}</form>${table(['记录ID / 房间','时间','类型','策略','结果','处理状态','证据'],rows.map(r=>row([r.id+'<br><small>'+r.room+'</small>',r.date+' '+r.time,r.type,r.strategy,badge(r.result,r.result==='一致'?'green':'orange'),badge(r.status,r.status==='待处理'?'orange':''),button('查看 '+r.photos+' 张图片','risk-evidence',`data-id="${r.id}"`,'text')])) )}</section>${card('黑名单历史',table(['类型','期限','创建时间','状态','原因','操作'],[['直播限制','7天','2026-10-12','异常直播处理'],['发言限制','1天','2026-08-22','违规发言'],['直播限制','3天','2026-06-15','直播内容核查']].map(([t,days,date,reason])=>row([t,days,date,badge('已过期'),reason,button('查看记录','blacklist',`data-date="${date}"`,'text')]))),'','保留历史证据；该页面不提供新增或解除处罚操作')}`}`}
+const modalStack=[];
+function openDialog(title,body,options={}){const opener=document.activeElement,overlay=document.createElement('div');overlay.className='overlay'+(options.drawer?' drawer':'')+(options.variant?' '+options.variant:'');overlay.innerHTML=`<section class="dialog" role="dialog" aria-modal="true" aria-label="${esc(title)}"><header class="dialog-head"><div><h2>${title}</h2>${options.subtitle?`<p>${options.subtitle}</p>`:''}</div>${button('×','close','aria-label="关闭弹窗"','close')}</header><div class="dialog-body">${body}</div><footer class="dialog-foot">${options.foot||button('关闭','close')}</footer></section>`;if(modalStack.length){modalStack.at(-1).el.inert=true;modalStack.at(-1).el.setAttribute('aria-hidden','true')}else{$('#app').inert=true;$('#app').setAttribute('aria-hidden','true')}$('#layers').append(overlay);modalStack.push({el:overlay,opener,type:options.type||'',context:options.context});document.body.style.overflow='hidden';overlay.querySelector('button,input,select')?.focus()}
+function closeDialog(){const m=modalStack.pop();if(!m)return;m.el.remove();if(modalStack.length){modalStack.at(-1).el.inert=false;modalStack.at(-1).el.removeAttribute('aria-hidden')}else{$('#app').inert=false;$('#app').removeAttribute('aria-hidden');document.body.style.overflow=''}if(m.opener?.isConnected)m.opener.focus({preventScroll:true})}
+function replaceBody(body){modalStack.at(-1).el.querySelector('.dialog-body').innerHTML=body}
+let toastTimer;function toast(text){$('#toast').textContent=text;$('#toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').style.display='none',2600)}
+function navigate(tab,sub){state.showList=false;state.tab=tab;if(sub)state.liveSub=sub;render();window.scrollTo({top:210,behavior:'instant'})}
+function financeModal(cat,channel='all'){if(state.permission==='basic')return toast('无权限查看交易明细');const f=financeData(),names={official:'官方充值',third:'用户三方充值',dealer:'币商用户充值',withdraw:'提现'},channels=cat==='official'?['Google','Apple']:cat==='withdraw'?['提现申请','非Payroll','Payroll']:['USDT','非USDT','找币商'],rows=f.rows.filter(r=>r.cat===cat&&(channel==='all'||r.channel===channel)&&(cat==='withdraw'?r.status==='成功'||r.kind==='提现申请':r.status==='成功')).sort((a,b)=>b.time.localeCompare(a.time)),body=`<div class="dialog-meta"><div><small>主播</small>Lina_Star · 102938475</div><div><small>统计期间 · UTC+8</small>${state.finance.start} ～ ${state.finance.end}</div><div><small>${cat==='withdraw'?'成功打款':'成功充值'}美元原值</small><b>$${fmt(f[cat==='withdraw'?'withdraw':cat],6)}</b></div></div><div class="segmented mb">${['all',...channels].map(c=>button(c==='all'?'全部':c,'finance-channel',`data-cat="${cat}" data-channel="${c}"`,channel===c?'active':'')).join('')}</div>${table(['订单号','记录时间','业务分类','金额（USD原值）','状态','操作'],rows.map(r=>row([r.id,r.time,r.channel,'$'+fmt(r.usd,6),badge(r.status,r.status==='成功'?'green':''),button('订单详情','order',`data-id="${r.id}"`,'text')])))}<div class="insight">${cat==='withdraw'?'提现申请金额独立展示；成功打款只统计非Payroll与Payroll的成功记录，不把申请重复计入。':'仅统计成功充值；渠道金额已统一为美元，主金额显示2位小数，明细保留原始精度。'}</div>`;if(modalStack.at(-1)?.type==='finance'){replaceBody(body)}else openDialog(names[cat]+'明细',body,{type:'finance',subtitle:'关闭后返回用户详情，保留筛选条件和浏览位置'})}
+function orderModal(id){const r=transactions.find(r=>r.id===id);if(!r)return;openDialog(r.kind+'订单详情',`${badge(r.status,r.status==='成功'?'green':'orange')}<div class="rule"></div>${kv([['订单号',r.id+' '+button('复制','copy',`data-value="${r.id}"`,'copy')],['用户','Lina_Star / 102938475'],['业务类型',r.kind],['支付 / 提现渠道',r.channel],['美元原值','$'+fmt(r.usd,6)],['国家','泰国 / TH'],['业务记录时间',r.time],['币商ID',r.dealer],['金币或钻石原值',fmt(r.usd*10000,0)],['关键时间字段',r.kind==='充值'?'支付成功时间':r.kind==='提现申请'?'申请时间':'实际打款时间']])}<div class="insight">订单号与金额为交互示例。页面直接读取业务美元金额，不按汇率进行二次换算。</div>`)}
+function riskRule(){const f=financeData();openDialog('充值风险判断',`<div class="notice ${f.risk?'warning':''}"><b>${f.risk?'触发充值结构核查条件':'未触发充值风险'}</b><br>${state.finance.start} ～ ${state.finance.end} · UTC+8</div><div class="finance-rule">官方充值 × 0.8 ＞ 用户三方充值</div><div class="grid cols3">${metric('官方充值原值','$'+fmt(f.official,6))}${metric('官方充值 × 0.8','$'+fmt(f.official*.8,7))}${metric('用户三方充值原值','$'+fmt(f.third,6))}</div><div class="insight">${usd(f.official*.8)} ${f.risk?'＞':'≤'} ${usd(f.third)}，${f.risk?'满足':'未满足'}当前期间的比较条件。<br>用户三方充值 = USDT + 非USDT + 找币商。币商用户充值单独统计，不参与该比较。等于时不触发。</div><div class="table-note">金额判断使用六位定点原值；这是特定充值规则的核查标识，不替代完整风险评估。</div>`)}
+function dayModal(date,domain){const r=daily.find(d=>d.date===date);if(!r)return;if(state.permission==='basic'&&domain!=='live')return toast('无权限查看金额明细');const isConsume=domain==='consume',rrows=isConsume?[['普通礼物',r.consumeNormal],['幸运礼物',r.consumeLucky],['游戏',r.consumeGame],['商城道具',r.shop],['VIP',r.vip]]:domain==='returns'?[['幸运礼物返奖',r.returnLucky],['游戏返奖',r.returnGame],['Jackpot中奖',r.jackpot]]:[['普通礼物收入',r.normal/10000],['豪华礼物收入',r.luxury/10000],['幸运礼物收入',r.lucky/10000],['游戏收入',r.game/10000]];openDialog(date+' · '+(isConsume?'消费':domain==='returns'?'返奖':'收入与直播')+'明细',`${kv([['用户','Lina_Star / 102938475'],['自然日边界',date+' 00:00:00 ～ 23:59:59'],['有效直播时长',r.minutes+'分钟'],['高峰直播时长',r.peak+'分钟']])}<div class="rule"></div>${table(['业务类型','金额（美元）','业务钻石 / 金币'],rrows.map(([t,v])=>row([t,usd(v),fmt(v*10000,2)])))}<div class="rule"></div><h3 class="mb">当日直播场次</h3>${table(['房间ID','类型','时长','操作'],sessions.filter(s=>s.date===date).map(s=>row([s.id,s.type,s.minutes+'分钟',button('查看场次','session',`data-id="${s.id}"`,'text')])))}<div class="table-note">收入展示实际分层所得；消费为用户付出，两者不是同一指标。</div>`,{drawer:true})}
+function incomeBody(){const d=data(state.income);return `<div class="between mb"><h3>查询条件</h3>${button(state.incomeCollapsed?'展开':'收起','income-collapse','','text')}</div>${state.incomeCollapsed?'':`<form id="income-form" class="filters"><label>开始日期 <input type="date" name="start" value="${state.income.start}" required></label><label>结束日期 <input type="date" name="end" value="${state.income.end}" required></label><button class="primary">查询</button></form><div id="income-error" class="error"></div>`}<div class="grid cols4 mb">${metric('所选期间收入',usd(d.income))}${metric('本人同期消费',usd(d.consume))}${metric('冻结钻石','261.32 ◆','查询时点余额，不参与期间收入计算')}${metric('工作时长',fmt(d.minutes)+'分钟')}</div>${table(['日期','收入（美元）','普通礼物','豪华礼物','幸运礼物','游戏','时长（分钟）'],d.rows.slice().reverse().map(r=>row([button(r.date,'chart-day',`data-date="${r.date}" data-domain="income"`,'text'),usd(r.income),usd(r.normal/10000),usd(r.luxury/10000),usd(r.lucky/10000),usd(r.game/10000),r.minutes])))}<div class="table-note">本查询周期独立于资产与交易查询；收入合计与每日记录使用相同数据。</div>`}
+
+function openTaskDailyEvidence(){
+ const superMode=state.taskKind==='super',selected=taskDailyRule();
+ openDialog((superMode?'超级主播':selected.label)+' · 每日任务证据',taskDailyTable()+`<div class="insight">${superMode?'超级主播每日有效直播满60分钟计为有效日；仅计直播与语音房，档位分别核对有效天数、总时长及总收入/幸运礼物收入。':`核对档位：${selected.label}；每日有效直播 ≥ ${fmt(selected.rule.validDayHours*60)}分钟；${selected.rule.dailyPeakHours?'每日高峰 ≥ '+fmt(selected.rule.dailyPeakHours*60)+'分钟':'不要求高峰'}。`}周期总时长与收入门槛在任务档位表分别判断。</div>`,{drawer:true});
+}
+function taskRules(){
+ if(state.taskKind==='super'){
+  openDialog('超级主播 · 任务规则',`<div class="notice">superhonst 100K · 直播 + 语音房；收入任务按总收入计算，幸运礼物任务单独按幸运礼物收入计算。</div>${[['收入奖励（总收入）',SUPER_HOST_CONFIG.incomeRules],['幸运礼物收入奖励',SUPER_HOST_CONFIG.luckyGiftIncomeRules]].map(([name,rules])=>`<h3 class="mt mb">${name} · 16档</h3>${table(['等级','有效天数','总有效直播时长','收入门槛（钻石）','主播奖励（钻石）','代理奖励（钻石）'],rules.map(r=>row(['Lv.'+r.level,r.validDays+'天',fmt(r.totalLiveHours*60)+'分钟',fmt(r.incomeThreshold),fmt(r.hostReward),fmt(r.agentReward)])))}`).join('')}<div class="insight">各档位分别核对天数、时长与对应收入，取各类任务最高达成档位，奖励不跨档叠加。每日有效直播满60分钟计为有效日，当前配置不考核高峰时长。</div>`,{drawer:true});return;
+ }
+ const c=PREMIUM_HOST_CONFIG[state.premium];
+ openDialog(c.name+' · 任务规则',table(['任务','等级','有效天数','每日有效直播','总直播时长','高峰要求','对应收入门槛（钻石）','主播奖励','代理奖励'],[['收入奖励',c.incomeRules],['幸运礼物收入奖励',c.luckyGiftIncomeRules]].flatMap(([name,rules])=>rules.map(rule=>row([name,'Lv.'+rule.level,rule.validDays+'天',fmt(rule.validDayHours*60)+'分钟',fmt(rule.totalLiveHours*60)+'分钟',rule.dailyPeakHours?'每日'+fmt(rule.dailyPeakHours*60)+'分钟；达标'+rule.validDays+'天':'不考核',fmt(rule.incomeThreshold),fmt(rule.hostReward),fmt(rule.agentReward)]))))+`<div class="insight">每个任务、每个等级独立判断其全部条件，同类只取最高达成等级。分享满${c.shareRewardRule.validCount}条，主播奖励${fmt(c.shareRewardRule.hostReward)}钻石，与上述条件独立。仅统计单场≥25分钟的单人有效直播；身份需满足周期结算资格。</div>`,{drawer:true});
+}
+function taskIncome(key){const rows=taskRows().filter(r=>!r.future),title={luxury:'豪华礼物收入',lucky:'幸运礼物收入',all:'主播总收入'}[key]||'收入';openDialog(title+' · 周期明细',`${table(['日期','业务钻石','美元参考值','操作'],rows.map(r=>{let v=key==='all'?r.income*10000:r[key];return row([r.date,fmt(v,2),usd(v/10000),button('当日收入','chart-day',`data-date="${r.date}" data-domain="income"`,'text')])}))}<div class="insight">任务门槛和奖励以业务钻石判断。美元只帮助理解经营规模，不代替任务单位。</div>`)}
+function rewardModal(){
+ const superMode=state.taskKind==='super',p=superMode?superEval():premiumEval(),last=state.week==='last';
+ openDialog((superMode?'超级主播':'优质主播')+' · '+(last?'上周奖励明细':'本周预计奖励明细'),`<div class="dialog-meta"><div><small>统计周期</small>${last?'2026-11-23 ～ 2026-11-29':'2026-11-30 ～ 2026-12-06'}</div><div><small>任务配置</small>${p.config.name}</div><div><small>${last?'主播奖励金额':'主播预计奖励'}</small><b>◆ ${fmt(p.total)}</b></div></div>${table(['奖励类别','最高达成档位','主播奖励（钻石）','代理奖励（钻石）'],[row(['收入奖励',p.ir?'Lv.'+p.ir.level:'未达成',fmt(p.ir?.hostReward||0),fmt(p.ir?.agentReward||0)]),row(['幸运礼物收入奖励',p.lr?'Lv.'+p.lr.level:'未达成',fmt(p.lr?.hostReward||0),fmt(p.lr?.agentReward||0)]),...(!superMode?[row(['分享奖励',p.sr?'已达成':'未达成',fmt(p.sr),'—'])]:[])])}<div class="insight">${last?'按上周结束时的任务结果查看奖励金额。':'按截至当前的数据计算，周期结束前预计奖励可能变化。'}同类收入任务只计最高达成档位。${superMode?'':'分享奖励独立计入。'}</div>`,{foot:button('关闭','close')});
+}
+const galleryDays=Array.from({length:7},(_,i)=>({date:addDays(TODAY,-i),total:[18,12,8,0,6,10,4][i]}));
+function galleryBody(){
+ const days=galleryDays.filter(d=>state.galDay==='all'||d.date===state.galDay);
+ return `<section class="inspection-identity"><div class="between"><div class="flex"><div class="inspection-avatar">L</div><div><h3>昵称：Lina_Star</h3><p class="small muted">主播ID：102938475</p></div>${badge('未在播')}</div><small>Sano Time · UTC+8</small></div><div class="inspection-meta"><span>房间ID：<b>7535381</b></span><span>代理名称：<b>Bright Star</b></span><span>代理ID：<b>136203</b></span></div></section>
+ <div class="inspection-layout"><aside class="inspection-room"><div class="inspection-cover"><span>▧</span><small>Lina_Star / 7535381</small></div><div class="inspection-room-facts"><p>直播类型：<b>音频直播</b></p><p>已播时长：<b>—</b></p><p>当前观众：<b>—</b></p></div></aside>
+ <div class="inspection-content"><section class="inspection-gallery"><div class="between inspection-heading"><h3>巡查截图</h3><small>近七天共58张</small></div><div class="segmented inspection-dates wrap">${['all',...galleryDays.map(d=>d.date)].map(d=>button(d==='all'?'全部':d.slice(5),'gallery-day',`data-date="${d}"`,d===state.galDay?'active':'')).join('')}</div><div class="inspection-gallery-scroll">${days.map(d=>{let count=Math.min(state.galCount[d.date]||10,d.total);return `<section class="mb"><div class="between mb"><h3>${d.date}</h3><small>共${d.total}张</small></div>${d.total?`<div class="photos mb">${Array.from({length:count},(_,i)=>button(photo(i)+`<span class="photo-time">${9+Math.floor(i/3)}:${String(i%3*20).padStart(2,'0')}:00</span>`,'gallery-photo',`data-date="${d.date}" data-index="${i}" aria-label="${d.date} 第${i+1}张巡查图片"`,'photo-btn')).join('')}</div>${button(count<d.total?'加载当天更多图片 · 还有'+(d.total-count)+'张':'当天图片已全部加载','gallery-more',`data-date="${d.date}" ${count>=d.total?'disabled':''}`,'wide')}`:'<div class="empty">当天暂无巡查截图</div>'}</section>`}).join('')}</div><p class="table-note inspection-note">巡查图片为示意占位，正式展示对应日期的实际截图。</p></section>
+ <section class="inspection-detection"><div class="between inspection-heading"><h3>房间检测</h3><small>近七天检测记录</small></div>${table(['时间','房间','检测类型','结果','操作'],risks.filter(r=>state.galDay==='all'||r.date===state.galDay).map(r=>row([r.date+' '+r.time,r.room,r.type,r.result,button('查看证据','risk-evidence',`data-id="${r.id}"`,'text')])) )}</section></div></div>`;
+}
+function refreshGallery(reset=false){
+ const panel=modalStack.at(-1),gallery=panel.el.querySelector('.inspection-gallery-scroll'),top=reset?0:gallery.scrollTop,bodyTop=panel.el.querySelector('.dialog-body').scrollTop;
+ replaceBody(galleryBody());panel.el.querySelector('.inspection-gallery-scroll').scrollTop=top;panel.el.querySelector('.dialog-body').scrollTop=bodyTop;
+ panel.el.querySelector(`[data-a="gallery-day"][data-date="${state.galDay}"]`)?.focus({preventScroll:true});
+}
+function openGallery(){if(state.permission==='basic')return toast('无权限查看巡查图片');openDialog('近七天巡查记录',galleryBody(),{drawer:true,type:'gallery',variant:'inspection-drawer',subtitle:'2026-11-24 ～ 2026-11-30 · 按日查看截图与房间检测记录'})}
+function previewPhoto(date,index){const d=galleryDays.find(r=>r.date===date),n=d?.total||1,i=(index+n)%n,body=`<div class="preview-portrait">${photo(i,true)}<div class="watermark">运营管理员 · ${state.updated}</div></div><div class="lightbox-caption">Lina_Star / 102938475 · ${date} · 第 ${i+1} / ${n} 张<br>示意图片 · 实际照片按权限读取</div><div class="flex" style="justify-content:center">${button('上一张','photo-step','data-step="-1"')}${button('下一张','photo-step','data-step="1"')}</div>`;if(modalStack.at(-1)?.type==='photo'){modalStack.at(-1).context={date,index:i};replaceBody(body)}else openDialog('巡查截图预览',body,{type:'photo',context:{date,index:i}})}
+function riskEvidence(id){if(state.permission==='basic')return toast('无权限查看检测证据');const r=risks.find(r=>r.id===id)||risks[0];openDialog(r.type+' · 证据记录',`${kv([['记录ID',r.id],['用户 / 房间','102938475 / '+r.room],['检测时间',r.date+' '+r.time+' · UTC+8'],['检测策略',r.strategy],['检测结果',badge(r.result,r.result==='一致'?'green':'orange')],['处理状态',badge(r.status,r.status==='待处理'?'orange':'')]])}<div class="rule"></div><h3 class="mb">${r.type==='真人比对'?'直播截图与认证照片':'检测图片组 · '+r.photos+'张'}</h3><div class="photos" style="grid-template-columns:repeat(${r.type==='真人比对'?2:4},minmax(0,1fr))">${Array.from({length:r.photos},(_,i)=>button(photo(i)+`<span class="photo-time">${r.type==='真人比对'?(i===0?'直播截图':'认证照片'):'检测截图 '+(i+1)}</span>`,'evidence-photo',`data-index="${i}" data-id="${r.id}"`,'photo-btn')).join('')}</div><div class="insight">${r.type==='真人比对'?`对比分数：${r.result==='一致'?'0.94':'0.38'} · 结果：${r.result} · 策略操作：${r.status}。分数沿用现有策略，不在前端判断。`:'图片为检测证据，策略命中不等于人工确认违规；请结合处理状态核查。'}</div>`,{drawer:true})}
+function rankDetail(kind,options={}){const range=options.range||state.range,d=data(range),total=options.total??(kind==='source'?d.roomNormal+d.roomLucky+d.roomGame:d.consume);openDialog(kind==='source'?'收入来源用户 Top 10':'消费去处用户 Top 10',`<div class="dialog-meta"><div><small>统计期间</small>${range.start} ～ ${range.end}</div><div><small>排名金额</small>${kind==='source'?'对当前主播的贡献消费':'当前用户的消费'}</div><div><small>全部金额</small>${usd(total)}</div></div>${table(['排名','用户','公会ID','金额','占比','操作'],people.map(([name,id,guild,share],i)=>{if(kind==='dest')share=[.28,.2,.14,.1,.07,.05,.04,.03,.02,.01][i];return row([i+1,name+' / '+id,guild,usd(total*share),fmt(share*100,1)+'%',button('关系详情','person',`data-id="${id}"`,'text')])}))}<div class="table-note">Top 10以外的金额归入其他；集中度仅作为事实，不直接判定违规。</div>`,{drawer:true})}
+function exportCSV(name,headers,rows){const csv='\ufeff'+[headers,...rows].map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);toast('已导出当前筛选结果')}
+document.addEventListener('click',async e=>{const el=e.target.closest('[data-a]');if(!el||el.disabled)return;const a=el.dataset.a,d=el.dataset;
+ if(a==='close'){closeDialog();return}
+ if(a==='recent-value-detail'){openRecentValueDetail(d.kind);return}
+ if(a==='overview-today'){
+  if(d.kind==='recharge'||d.kind==='withdraw')overviewFunds(d.kind);
+  else if(d.kind==='consume'||d.kind==='returns')dayModal(TODAY,d.kind==='consume'?'consume':'returns');
+  else if(d.kind==='jackpot'){if(state.permission==='basic')return toast('无权限查看Jackpot');const rows=daily.filter(r=>r.date===TODAY&&r.jackpot);openDialog('今日Jackpot中奖记录',table(['日期','业务','中奖金额（美元）'],rows.map(r=>row([r.date,'游戏Jackpot',usd(r.jackpot)])),'今日暂无Jackpot中奖记录'))}
+  else overviewLiveRecords(d.kind);return;
+ }
+ if(a==='overview-day'){if(d.domain==='consume')dayModal(d.date,'consume');else overviewLiveRecords('all',d.date);return}
+ if(a==='overview-guild'){const guild=overviewGuilds[d.guild];if(guild)openDialog(esc(guild.name)+' · 公会资料',kv([['公会ID',esc(d.guild)],['公会名称',esc(guild.name)],['公会长ID',esc(guild.owner)],['关系依据','当前榜单用户的有效公会归属']]));return}
+ if(a==='overview-rank'){const range=rangeFor(7),v=data(range),total=d.kind==='source'?v.roomNormal+v.roomLucky+v.roomGame:sum(v.rows,'consumeNormal')+sum(v.rows,'consumeLucky')+sum(v.rows,'consumeGame');rankDetail(d.kind,{range,total});return}
+
+ if(a==='profile-finance'){if(state.permission==='basic')return toast('无权限查看资产');navigate('finance');return}
+ if(a==='profile-income'){if(state.permission==='basic')return toast('无权限查看收入');state.income=rangeFor(7);openDialog('收入与工作统计',incomeBody(),{drawer:true,type:'income'});return}
+ if(a==='profile-cumulative'){
+  if(state.permission==='basic')return toast('无权限查看资金明细');
+  const withdraw=d.kind==='withdraw',rows=transactions.filter(r=>r.status==='成功'&&(withdraw?r.kind==='成功打款':r.cat==='official'||r.cat==='third'));
+  openDialog(withdraw?'累计成功提现明细':'累计成功充值明细',`<div class="dialog-meta"><div><small>用户</small>Lina_Star / 102938475</div><div><small>全部成功记录</small>本示例覆盖2026年11月</div><div><small>累计金额</small><b>${usd(sum(rows,'usd'))}</b></div></div>${table(['订单号','业务时间','渠道','金额（美元）','操作'],rows.slice().reverse().map(r=>row([r.id,r.time,r.channel,usd(r.usd),button('订单详情','order',`data-id="${r.id}"`,'text')])) )}`);return;
+ }
+ if(a==='ev-info'){openDialog('幸运礼物EV',`<div class="metric-value purple">96.55%</div><p class="small muted">直接读取已有业务EV结果，页面不执行二次计算。</p><div class="insight">更新时间：${state.updated}</div>`);return}
+
+ if(a==='tab'){navigate(d.tab);return}
+ if(a==='list'||a==='host-list'){state.showList=true;render();window.scrollTo(0,0);return}
+ if(a==='list-reset'){state.listQuery='';render();return}
+ if(a==='open-user'){state.origin=true;state.showList=false;state.tab='overview';render();window.scrollTo(0,0);return}
+ if(a==='back-list'){state.showList=true;render();window.scrollTo(0,0);return}
+ if(a==='tasks'||a==='role-task'||a==='task-last'){if(a==='task-last')state.week='last';else state.week='current';openTaskDrawer();return}
+ if(a==='live-sub'){if(d.sub==='tasks'){openTaskDrawer();return}state.liveSub=d.sub;render();return}
+ if(a==='task-kind'){state.taskKind=state.role;refreshTasks();return}
+ if(a==='task-week'){state.week=d.week;refreshTasks();return}
+ if(a==='super-tiers'){state.superExpanded={...state.superExpanded,[d.kind]:!state.superExpanded?.[d.kind]};refreshTasks();return}
+ if(a==='task-rules'){taskRules();return}
+ if(a==='task-tier-daily'){state.dailyRule=d.rule;refreshTasks();openTaskDailyEvidence();return}
+ if(a==='task-daily'){openTaskDailyEvidence();return}
+ if(a==='task-income'){taskIncome(d.key);return}
+ if(a==='reward'){rewardModal();return}
+ if(a==='range'){let range=rangeFor(Number(d.days));if(d.kind==='finance'){state.finance=range;state.financePage=1}else state.range=range;render();return}
+ if(a==='custom-range'){let range=d.kind==='finance'?state.finance:state.range;openDialog('自定义统计周期',`<form id="range-form" data-kind="${d.kind}"><div class="grid cols2"><label>开始日期<input name="start" type="date" value="${range.start}" class="wide" required></label><label>结束日期<input name="end" type="date" value="${range.end}" class="wide" required></label></div><div id="range-error" class="error"></div><div class="insight">当前演示数据覆盖2026年11月。超出数据范围会显示无记录，不生成虚假数据。</div><div class="mt"><button type="submit" class="primary">应用周期</button></div></form>`);return}
+ if(a==='finance-today'){state.finance={start:TODAY,end:TODAY};state.financePage=1;navigate('finance');return}
+ if(a==='finance-detail'||a==='finance-channel'){financeModal(d.cat,d.channel||'all');return}
+ if(a==='finance-risk'){riskRule();return}
+ if(a==='finance-page'){state.financePage=Number(d.page);render();return}
+ if(a==='finance-reset'){state.financeType='all';state.financeStatus='all';state.financeQuery='';state.financePage=1;render();return}
+ if(a==='order'){orderModal(d.id);return}
+ if(a==='export-finance'){const rows=financeData().rows.filter(r=>(state.financeType==='all'||r.cat===state.financeType)&&(state.financeStatus==='all'||r.status===state.financeStatus)&&(!state.financeQuery||r.id.toLowerCase().includes(state.financeQuery.toLowerCase())));exportCSV('SANO交易记录.csv',['订单号','记录时间UTC+8','业务','渠道','美元金额','状态'],rows.map(r=>[r.id,r.time,r.kind,r.channel,r.usd,r.status]));return}
+ if(a==='chart-day'){dayModal(d.date,d.domain);return}
+ if(a==='activity-day'){state.calendarDay=d.date;state.calendarMonth=d.date.slice(0,7);navigate('activity');return}
+ if(a==='calendar-day'){state.calendarDay=d.date;render();return}
+ if(a==='calendar-current'){state.calendarMonth='2026-11';state.calendarDay=TODAY;render();return}
+ if(a==='calendar-month'){const [year,month]=state.calendarMonth.split('-').map(Number),next=new Date(Date.UTC(year,month-1+Number(d.step),1));state.calendarMonth=next.toISOString().slice(0,7);state.calendarDay=state.calendarMonth+'-01';render();return}
+ if(a==='live-day'){state.range={start:d.date,end:d.date};state.livePage=1;navigate('live','records');return}
+ if(a==='income-detail'){openDialog('收入与工作统计',incomeBody(),{drawer:true,type:'income'});return}
+ if(a==='income-collapse'){state.incomeCollapsed=!state.incomeCollapsed;replaceBody(incomeBody());return}
+ if(a==='live-page'){state.livePage=Number(d.page);render();return}
+ if(a==='live-reset'){state.liveType='all';state.liveQuery='';state.livePage=1;render();return}
+ if(a==='session'){const s=sessions.find(r=>r.id===d.id);if(!s)return;openDialog('直播场次详情',kv([['房间ID',s.id],['主播','Lina_Star / 102938475'],['开播时间',s.date+' '+s.time],['直播类型',s.type],['直播时长',s.minutes+'分钟'],['累计观看人次',fmt(s.viewers)],['主播实际收入',usd(s.income)],['状态',badge('已关播')]])+'<div class="mt">'+button('查看该日收入证据','chart-day',`data-date="${s.date}" data-domain="income"`,'text')+'</div>');return}
+ if(a==='rank-kind'){state.rankKind=d.kind;render();return}
+ if(a==='rank-detail'){rankDetail(d.kind);return}
+ if(a==='person'){const p=people.find(p=>p[1]===d.id)||people[0];openDialog('关联用户 · '+esc(p[0]),kv([['昵称 / ID',esc(p[0])+' / '+p[1]],['所属公会',p[2]],['关系类型','近7天产生礼物或游戏消费'],['与当前用户关系','贡献者 / 收益者'],['当前用户','Lina_Star / 102938475'],['核查提示','集中关系不直接代表违规']])+'<div class="insight">正式系统点击用户ID进入同一套用户详情。本地演示展示关联资料，关闭后返回原排行榜。</div>');return}
+ if(a==='guild'){openDialog('Bright Star · 公会关系',kv([['公会ID','G-1024'],['公会长','Araya / 22019384'],['所属运营','Nita / OP-208'],['上级公会','Galaxy / G-0088'],['层级','二级公会'],['当前用户加入时间','2025-05-01 09:30:00']])+'<div class="rule"></div>'+table(['直接下级公会','公会长','创建时间'],[row(['Moon TH / G-2011','Mira / 66302','2026-02-18']),row(['Peach Live / G-2210','Nok / 88120','2026-05-09'])]));return}
+ if(a==='auth'){if(state.permission==='basic')return toast('无权限查看认证图片');openDialog('实名认证照片',`<div class="preview-portrait">${photo(Number(d.index)||0,true)}<div class="watermark">运营管理员 · ${state.updated}</div></div><div class="lightbox-caption">Lina_Star / 102938475 · 认证通过<br>敏感资料查看需独立权限，正式系统记录审计日志。当前为示意图片。</div>`);return}
+ if(a==='gallery'){openGallery();return}
+ if(a==='gallery-day'){state.galDay=d.date;refreshGallery(true);return}
+ if(a==='gallery-more'){state.galCount[d.date]=(state.galCount[d.date]||10)+10;refreshGallery();return}
+ if(a==='gallery-photo'){previewPhoto(d.date,Number(d.index));return}
+ if(a==='photo-step'){const c=modalStack.at(-1).context;previewPhoto(c.date,c.index+Number(d.step));return}
+ if(a==='risk-evidence'){riskEvidence(d.id);return}
+ if(a==='evidence-photo'){const r=risks.find(r=>r.id===d.id);openDialog('检测图片预览',`<div class="preview-portrait">${photo(Number(d.index),true)}<div class="watermark">运营管理员 · ${state.updated}</div></div><div class="lightbox-caption">${r.id} · ${r.date} ${r.time} · 第${Number(d.index)+1}张</div>`);return}
+ if(a==='risk-reset'){state.riskDate='all';state.riskType='all';render();return}
+ if(a==='blacklist'){openDialog('黑名单历史记录',kv([['类型','直播或发言限制'],['当前状态',badge('已过期')],['创建日期',d.date],['创建人','风控管理员'],['原因','历史异常处理'],['说明','已失效记录不影响当前限制状态']]));return}
+ if(a==='device'){if(state.permission==='basic')return toast('无权限查询设备');openDialog('同设备关联账号',`<div class="notice">查询字段：${d.kind} · 当前用户102938475。关联证据不等于同一自然人。</div>${table(['用户ID','昵称','最近上报时间','关系依据','操作'],[['102938475','Lina_Star'],['882016','Arun'],['552193','Mina']].map(([id,n],i)=>row([id,n,'2026-11-'+(30-i)+' 09:47:04',esc(d.kind),id==='102938475'?badge('当前用户'):button('关联资料','person',`data-id="${id}"`,'text')])))}<div class="insight">正式查询复用现有设备记录；共享网络、重装与标识缺失均需结合时间和其他证据判断。</div>`,{drawer:true});return}
+ if(a==='copy'){try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(d.value);toast('已复制')}catch{openDialog('复制内容',`<input class="wide" value="${esc(d.value)}" readonly aria-label="待复制内容"><div class="insight">浏览器限制自动复制，可选中后手动复制。</div>`)}return}
+ if(a==='score'){openDialog('评分与证据说明',`<div class="notice">${d.kind==='host'?'主播评分86.4':'用户评分79.8'}为已有结果示例，前端不新建评分模型。</div>${kv([['评分更新时间',state.updated],['观察周期','近7天'],['可核对证据',d.kind==='host'?'实际收入、直播时长、贡献集中度、平台贡献':'成功充值、消费金额、活跃与消费去处'],['风险处理','展示事实，不在前端直接扣分']])}<div class="insight warning">评分分值范围、权重、版本与详情接口仍待业务确认；当前不虚构权重。</div>`);return}
+ if(a==='contribution-rule'){openDialog('平台贡献净收益 · 计算依据','<div class="finance-rule">业务净收入 − 已发放主播激励成本</div>'+kv([['普通礼物净收入','房间消费 × 16%'],['幸运礼物净收入','房间消费 × 1.1%'],['游戏净收入','房间消费 × 2%'],['道具净收入','房间消费 × 100%'],['激励成本','时长、优质、周奖励与其他奖励'],['比例使用方式','按查询时生效配置计算整个周期']])+'<div class="insight">幸运礼物和游戏比例已经扣除0.5%池贡献，Jackpot池贡献和实际爆奖不再重复扣减。该指标不代表公司整体净利润。</div>');return}
+ if(a==='jackpot'){openDialog('Jackpot爆奖记录',table(['发生日期','类型','中奖金额（美元）','归属'],daily.filter(r=>inRange(r,state.range)&&r.jackpot).map(r=>row([r.date,'游戏Jackpot',usd(r.jackpot),'当前主播房间']))));return}
+ if(a==='pk'){openDialog('PK对局详情',kv([['PKID','PK-622018'],['类型','好友PK'],['蓝方','Lina_Star / 102938475'],['红方','Ploy / 991205'],['蓝方积分','8,620'],['红方积分','8,140'],['发起时间',TODAY+' 10:08:00'],['结束时间',TODAY+' 10:18:00'],['结果',badge('蓝方胜','green')],['时长','10分钟']]));return}
+ if(a==='reward-record'){openDialog('时长奖励发放记录',kv([['记录ID','RW-22018'],['日期','2026-11-27'],['奖励来源','有效开播时长奖励'],['奖励钻石','280,000'],['发放状态',badge('已发放','green')],['钱包流水','DEMO-WALLET-22018']]));return}
+ if(a==='gift-record'||a==='gift-ranking'){const name=d.name||'礼物与游戏类型';openDialog(esc(name)+' · 类型明细',table(['业务日期','类型','消费金额（美元）','次数'],selected().map((r,i)=>row([r.date,esc(name),usd(r.consumeNormal*.42),3+i%5])))+'<div class="table-note">按当前统计周期过滤，具体类型维度为本地示例。</div>');return}
+ if(a==='refresh'){state.updated='2026-11-30 '+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date());render();toast('页面已刷新，示例数据保持不变');return}
+});
+document.addEventListener('change',e=>{if(e.target.id==='task-daily-rule'){state.dailyRule=e.target.value;refreshTasks();}if(e.target.id==='demo-role'){state.role=e.target.value;if(state.role==='premium')state.taskKind='premium';else if(state.role==='super')state.taskKind='super';render()}if(e.target.id==='demo-permission'){state.permission=e.target.value;render()}if(e.target.id==='premium-config'){state.premium=Number(e.target.value);refreshTasks()}});
+document.addEventListener('submit',e=>{e.preventDefault();const form=e.target,fd=new FormData(form);if(form.id==='list-form'){state.listQuery=fd.get('query');render()}if(form.id==='finance-filter'){state.financeQuery=String(fd.get('query'));state.financeType=fd.get('type');state.financeStatus=fd.get('status');state.financePage=1;render()}if(form.id==='live-filter'){state.liveQuery=String(fd.get('query'));state.liveType=fd.get('type');state.livePage=1;render()}if(form.id==='risk-filter'){state.riskDate=fd.get('date');state.riskType=fd.get('type');render()}if(form.id==='range-form'||form.id==='income-form'){const start=String(fd.get('start')),end=String(fd.get('end'));if(!start||!end||start>end){$(form.id==='range-form'?'#range-error':'#income-error').textContent='结束日期不得早于开始日期。';return}if((Date.parse(end)-Date.parse(start))/86400000>366){$(form.id==='range-form'?'#range-error':'#income-error').textContent='单次查询请控制在一年以内。';return}if(form.id==='income-form'){state.income={start,end};replaceBody(incomeBody())}else{if(form.dataset.kind==='finance'){state.finance={start,end};state.financePage=1}else{state.range={start,end};state.livePage=1}closeDialog();render()}}});
+document.addEventListener('keydown',e=>{if(e.target.matches?.('circle[role=button]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));return}if(!modalStack.length)return;if(e.key==='Escape'){e.preventDefault();closeDialog()}if(e.key==='Tab'){const nodes=[...modalStack.at(-1).el.querySelectorAll('button:not(:disabled),input,select,[tabindex="0"]')].filter(el=>el.getClientRects().length);if(!nodes.length)return;const first=nodes[0],last=nodes.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+
+// Deep links retain the same drawer-based interaction as the top actions.
+function applyHashRoute(){
+ const route=location.hash.slice(1).split('/');if(!tabs.some(t=>t[0]===route[0]))return false;
+ state.tab=route[0];state.showList=false;
+ if(['business','records'].includes(route[1]))state.liveSub=route[1];
+ if(route[1]==='tasks'){state.liveSub='business';if(['super','premium'].includes(route[2]))state.role=route[2];state.taskKind=state.role;return true}
+ return false;
+}
+const initialTaskDrawer=applyHashRoute();
+window.addEventListener('hashchange',()=>{while(modalStack.length)closeDialog();const task=applyHashRoute();render();window.scrollTo(0,0);if(task)openTaskDrawer()});
+render();if(initialTaskDrawer)openTaskDrawer();
+
+document.addEventListener('pointerover',e=>{const target=e.target.closest?.('[data-a="overview-day"]');if(target)showOverviewTooltip(target,e)});
+document.addEventListener('pointerout',e=>{const target=e.target.closest?.('[data-a="overview-day"]');if(target&&!target.contains(e.relatedTarget))target.closest('.overview-chart')?.querySelector('.overview-tooltip')?.setAttribute('hidden','')});
+document.addEventListener('focusin',e=>{if(e.target.matches?.('[data-a="overview-day"]'))showOverviewTooltip(e.target)});
+document.addEventListener('focusout',e=>{if(e.target.matches?.('[data-a="overview-day"]'))e.target.closest('.overview-chart')?.querySelector('.overview-tooltip')?.setAttribute('hidden','')});
+document.addEventListener('keydown',e=>{if(e.target.matches?.('[data-a="overview-day"]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+
+let overviewResizeTimer;window.addEventListener('resize',()=>{clearTimeout(overviewResizeTimer);overviewResizeTimer=setTimeout(()=>{if(!state.showList&&state.tab==='overview'&&!modalStack.length&&overviewRenderedWidth!==window.innerWidth){const content=document.querySelector('#content');if(content)content.innerHTML=overview()}},120)});
+</script></body></html>
