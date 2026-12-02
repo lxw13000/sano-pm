@@ -251,10 +251,82 @@ const NU_NAMES={country:{ALL:'所有国家',PH:'菲律宾',BR:'巴西',ID:'印�
 const NU_SERIES=[{key:'install',name:'安装人数',color:'#819bb7'},{key:'register',name:'注册人数',color:'#14785f'},{key:'asOfLoginCount',name:'统计日登录人数',color:'#d09441',dash:true}];
 const nuState={filters:null,rows:[],asOf:null,quick:'7',selected:null,hidden:new Set(),initialized:false,busy:false,dirty:false};
 let currentView='business';
-const nuRound=(v,n=6)=>Math.round((v+Number.EPSILON)*10**n)/10**n;
-const nuRatio=(a,b)=>b?nuRound(a/b):null;
-const nuUsd=v=>v==null?'-':money(Math.round(v*10000));
-const nuPercent=v=>v==null?'-':`${(100*v).toFixed(2)}%`;
+// SQL返回基础聚合；金额以精确十进制字符串传递，内部单位为0.0001美元。
+function nuDecimalUnits(value,scale=4){
+ const text=String(value).trim(),match=/^([+-]?)(\d+)(?:\.(\d+))?$/.exec(text);
+ if(!match)throw new TypeError('无效的十进制金额：'+text);
+ const fraction=match[3]||'';
+ if(fraction.length>scale&&/[1-9]/.test(fraction.slice(scale)))throw new RangeError('金额精度超出当前单位：'+text);
+ const unit=10n**BigInt(scale),digits=(fraction.slice(0,scale)+'0'.repeat(scale)).slice(0,scale);
+ const result=BigInt(match[2])*unit+BigInt(digits||'0');
+ return match[1]==='-'?-result:result;
+}
+// 使用与DECIMAL一致的四舍五入，负数中点远离零。
+function nuDivideRounded(numerator,denominator){
+ const n=BigInt(numerator),d=BigInt(denominator);if(d<=0n)throw new RangeError('分母必须大于零');
+ const sign=n<0n?-1n:1n,absolute=n<0n?-n:n;
+ return sign*(absolute/d+(absolute%d*2n>=d?1n:0n));
+}
+function nuDecimalText(units,scale=4){
+ const value=BigInt(units),negative=value<0n,absolute=negative?-value:value,power=10n**BigInt(scale);
+ return (negative?'-':'')+(absolute/power).toString()+(scale?'.'+(absolute%power).toString().padStart(scale,'0'):'');
+}
+function nuFormatUsdUnits(units,decimals=2){
+ const rounded=nuDivideRounded(BigInt(units),10n**BigInt(4-decimals)),negative=rounded<0n,absolute=negative?-rounded:rounded,power=10n**BigInt(decimals);
+ return (negative?'-':'')+'$'+num(absolute/power)+(decimals?'.'+(absolute%power).toString().padStart(decimals,'0'):'');
+}
+function nuUsd(value){return value==null?'-':nuFormatUsdUnits(nuDecimalUnits(value),2);}
+function nuArpu(value){return value==null?'-':nuFormatUsdUnits(nuDecimalUnits(value),4);}
+function nuCount(value){
+ const count=Number(value);if(value==null||!Number.isSafeInteger(count)||count<0)throw new TypeError('无效的基础计数：'+value);
+ return count;
+}
+function nuRatio(numerator,denominator){
+ if(!denominator)return null;
+ return Number(nuDecimalText(nuDivideRounded(BigInt(nuCount(numerator))*1000000n,BigInt(nuCount(denominator))),6));
+}
+function nuPercent(value){
+ if(value==null)return '-';
+ return nuDecimalText(nuDivideRounded(nuDecimalUnits(value,6),100n),2)+'%';
+}
+// 明细、汇总及导出共用；金额始终从未提前舍入的基础累计值计算。
+function nuDerivedValues(registered,login,payers,units){
+ return {keep:nuRatio(login,registered),rechargeRate:nuRatio(payers,registered),
+  ARPU:registered?nuDecimalText(nuDivideRounded(units,BigInt(registered)),4):null,
+  ARPPU:payers?nuDecimalText(nuDivideRounded(units,BigInt(payers)),4):null};
+}
+function nuDeriveCohortRow(raw){
+ const key=String(raw.dayInt),asOf=String(raw.asOfDay);
+ if(!/^\d{8}$/.test(key)||!/^\d{8}$/.test(asOf))throw new TypeError('缺少有效的注册日期或统计日');
+ const date=key.slice(0,4)+'-'+key.slice(4,6)+'-'+key.slice(6),asOfDate=asOf.slice(0,4)+'-'+asOf.slice(4,6)+'-'+asOf.slice(6);
+ const age=nuAge(date,asOfDate);
+ if(!Number.isSafeInteger(age)||age<0||(raw.ageDays!=null&&nuCount(raw.ageDays)!==age))throw new TypeError('统计日与阶段年龄不一致');
+ const row={...raw,dayInt:Number(key),asOfDay:Number(asOf),ageDays:age,date,_age:age,
+  install:nuCount(raw.install),register:nuCount(raw.register),asOfLoginCount:nuCount(raw.asOfLoginCount),totalRechargeCount:nuCount(raw.totalRechargeCount),_stages:{}};
+ const units=nuDecimalUnits(raw.totalRechargeAmount);
+ row.totalRechargeAmount=nuDecimalText(units);row._totalUnits=units.toString();
+ row.installRegRateApplicable=Number(raw.installRegRateApplicable)===1?1:0;
+ row.installRegRateStatus=row.installRegRateApplicable?(row.install?'available':'no_installs'):'scope_mismatch';
+ row.installRegRate=row.installRegRateApplicable?nuRatio(row.register,row.install):null;
+ const total=nuDerivedValues(row.register,row.asOfLoginCount,row.totalRechargeCount,units);
+ row.asOfKeep=total.keep;row.totalRechargeRate=total.rechargeRate;row.totalARPU=total.ARPU;row.totalARPPU=total.ARPPU;
+ for(const n of NU_STAGES){
+  const loginKey='day'+n+'LoginCount',payKey='day'+n+'Recharge',amountKey='day'+n+'RechargeAmount',mature=age>=n;
+  for(const field of [loginKey,payKey,amountKey])if(!(field in raw))throw new TypeError('缺少基础字段：'+field);
+  if(!mature){
+   row[loginKey]=null;row[payKey]=null;row[amountKey]=null;row['day'+n+'RechargeRate']=null;row['day'+n+'ARPU']=null;row['day'+n+'ARPPU']=null;
+   if(n)row['day'+n+'Keep']=null;row._stages[n]=null;continue;
+  }
+  const login=nuCount(raw[loginKey]),pay=nuCount(raw[payKey]),amount=nuDecimalUnits(raw[amountKey]),derived=nuDerivedValues(row.register,login,pay,amount);
+  row[loginKey]=login;row[payKey]=pay;row[amountKey]=nuDecimalText(amount);
+  if(n)row['day'+n+'Keep']=derived.keep;
+  row['day'+n+'RechargeRate']=derived.rechargeRate;row['day'+n+'ARPU']=derived.ARPU;row['day'+n+'ARPPU']=derived.ARPPU;
+  row._stages[n]={login,pay,units:amount.toString()};
+ }
+ return row;
+}
+function nuDeriveCohortRows(rawRows){return rawRows.map(nuDeriveCohortRow);}
+
 const nuISO=d=>sanoParts(d).date;
 function nuShift(key,days){return nuISO(new Date(Date.parse(key+'T12:00:00+08:00')+days*86400000));}
 function nuAge(start,end){return Math.round((Date.parse(end+'T12:00:00+08:00')-Date.parse(start+'T12:00:00+08:00'))/86400000);}
@@ -269,10 +341,25 @@ function nuUserPayments(atom,index,seed,age,minute){const events=[];const isD0=i
 function nuUserActive(seed,day,age,minute,payments,isD0){if(day===0)return isD0||((seed>>>3)%100>=3);if(payments.some(e=>e.day===day))return true;const h=hash(seed+'active'+day),prob=.34*Math.exp(-(day-1)/24)+.055;if(h%10000>=prob*10000)return false;return day!==age||((h>>>13)%1440)<=minute;}
 function nuBuildRow(key,f,snapshot){const today=nuISO(snapshot),age=nuAge(key,today),parts=sanoParts(snapshot),minute=parts.hour*60+parts.minute;const row={date:key,dayInt:Number(key.replaceAll('-','')),install:nuInstallCount(key,f,snapshot),register:0,asOfLoginCount:0,totalRechargeCount:0,_totalUnits:0,_age:age,_stages:{}};for(const n of NU_STAGES)row._stages[n]=age>=n?{login:0,pay:0,units:0}:null;
  for(const c of COUNTRIES){if(!c.weight||(f.country!=='ALL'&&c.id!==f.country))continue;for(const atom of nuAtoms(c,key,snapshot)){if(!atom.reg||!nuMatches(atom,f))continue;row.register+=atom.reg;for(let i=0;i<atom.reg;i++){const seed=hash(c.id+key+atom.key+'#'+i),isD0=i<atom.d0Pay,payments=nuUserPayments(atom,i,seed,age,minute);if(payments.length)row.totalRechargeCount++;row._totalUnits+=payments.reduce((s,e)=>s+e.units,0);let asOfActive=null;for(const n of NU_STAGES){const stage=row._stages[n];if(!stage)continue;const active=nuUserActive(seed,n,age,minute,payments,isD0);if(active)stage.login++;if(n===age)asOfActive=active;const prefix=payments.filter(e=>e.day<=n);if(prefix.length)stage.pay++;stage.units+=prefix.reduce((s,e)=>s+e.units,0);}if(asOfActive===null)asOfActive=nuUserActive(seed,age,age,minute,payments,isD0);if(asOfActive)row.asOfLoginCount++;}}}
- row.asOfKeep=nuRatio(row.asOfLoginCount,row.register);row.installRegRateApplicable=f.country==='ALL'&&f.sex==='ALL'&&f.source==='ALL'?1:0;row.installRegRateStatus=!row.installRegRateApplicable?'scope_mismatch':row.install?'available':'no_installs';row.installRegRate=row.installRegRateApplicable?nuRatio(row.register,row.install):null;row.totalRechargeAmount=row._totalUnits/10000;row.totalRechargeRate=nuRatio(row.totalRechargeCount,row.register);row.totalARPU=row.register?nuRound(row.totalRechargeAmount/row.register,4):null;row.totalARPPU=row.totalRechargeCount?nuRound(row.totalRechargeAmount/row.totalRechargeCount,4):null;
- for(const n of NU_STAGES){const s=row._stages[n];row[`day${n}LoginCount`]=s?s.login:null;if(n)row[`day${n}Keep`]=s?nuRatio(s.login,row.register):null;row[`day${n}Recharge`]=s?s.pay:null;row[`day${n}RechargeAmount`]=s?s.units/10000:null;row[`day${n}RechargeRate`]=s?nuRatio(s.pay,row.register):null;row[`day${n}ARPU`]=s&&row.register?nuRound(s.units/10000/row.register,4):null;row[`day${n}ARPPU`]=s&&s.pay?nuRound(s.units/10000/s.pay,4):null;}return row;}
+ const applicable=f.country==='ALL'&&f.sex==='ALL'&&f.source==='ALL'?1:0;
+ const raw={dayInt:row.dayInt,asOfDay:Number(today.replaceAll('-','')),ageDays:age,install:row.install,register:row.register,asOfLoginCount:row.asOfLoginCount,
+  installFilterScope:'日期、广告渠道、广告账户',installRegRateApplicable:applicable,
+  installRegRateStatus:applicable?(row.install?'available':'no_installs'):'scope_mismatch',
+  totalRechargeCount:row.totalRechargeCount,totalRechargeAmount:nuDecimalText(BigInt(row._totalUnits))};
+ for(const n of NU_STAGES){const stage=row._stages[n];raw['day'+n+'LoginCount']=stage?stage.login:null;raw['day'+n+'Recharge']=stage?stage.pay:null;raw['day'+n+'RechargeAmount']=stage?nuDecimalText(BigInt(stage.units)):null;}
+ return nuDeriveCohortRow(raw);
+}
 function nuBuildRows(f,snapshot){return nuDateKeys(f.start,f.end).map(key=>nuBuildRow(key,f,snapshot)).reverse();}
-function nuSummary(rows,f){const s={install:0,register:0,asOfLoginCount:0,totalRechargeCount:0,units:0};for(const r of rows){for(const k of ['install','register','asOfLoginCount','totalRechargeCount'])s[k]+=r[k];s.units+=r._totalUnits;}s.rate=f.country==='ALL'&&f.sex==='ALL'&&f.source==='ALL'?nuRatio(s.register,s.install):null;return s;}
+function nuSummary(rows,f){
+ const s={install:0,register:0,asOfLoginCount:0,totalRechargeCount:0};let units=0n;
+ for(const row of rows){for(const key of ['install','register','asOfLoginCount','totalRechargeCount'])s[key]+=row[key];units+=BigInt(row._totalUnits);}
+ const applicable=rows.length?rows.every(row=>row.installRegRateApplicable===1):f.country==='ALL'&&f.sex==='ALL'&&f.source==='ALL';
+ s.units=units.toString();s.totalRechargeAmount=nuDecimalText(units);s.rate=applicable?nuRatio(s.register,s.install):null;
+ const derived=nuDerivedValues(s.register,s.asOfLoginCount,s.totalRechargeCount,units);
+ s.asOfKeep=derived.keep;s.totalRechargeRate=derived.rechargeRate;s.totalARPU=derived.ARPU;s.totalARPPU=derived.ARPPU;
+ return s;
+}
+
 const NU_BASE=[{key:'date',label:'注册日期',type:'date',width:128,sticky:'sticky-date'},{key:'register',label:'注册人数',type:'count',width:108,sticky:'sticky-reg'},{key:'install',label:'安装人数',type:'count',width:120},{key:'installRegRate',label:'安装注册转化率',type:'rate',width:150}];
 const NU_TOTAL=[{key:'asOfLoginCount',label:'统计日登录人数',type:'count',width:150},{key:'asOfKeep',label:'统计日留存率',type:'rate',width:150},{key:'totalRechargeCount',label:'累计充值人数',type:'count',width:140},{key:'totalRechargeAmount',label:'累计充值金额',type:'money',width:150},{key:'totalRechargeRate',label:'累计充值率',type:'rate',width:130},{key:'totalARPU',label:'ARPU',type:'arpu',width:130},{key:'totalARPPU',label:'ARPPU',type:'arpu',width:130}];
 function nuStageColumns(n){const list=[{key:`day${n}LoginCount`,label:'登录人数',type:'count',width:120}];if(n)list.push({key:`day${n}Keep`,label:'留存率',type:'rate',width:120});return [...list,{key:`day${n}Recharge`,label:'累计充值人数',type:'count',width:140},{key:`day${n}RechargeAmount`,label:'累计充值金额',type:'money',width:150},{key:`day${n}RechargeRate`,label:'累计充值率',type:'rate',width:130},{key:`day${n}ARPU`,label:'ARPU',type:'arpu',width:130},{key:`day${n}ARPPU`,label:'ARPPU',type:'arpu',width:130}].map(d=>({...d,stage:n}));}
@@ -445,10 +532,12 @@ function nuMetricHeader(c){return `${c.label}<button type="button" class="nu-met
 function nuMetricRating(row,c){
  if(!nuReferenceEligible(c))return {status:'none',title:''};
  if(c.stage!=null&&row._age<c.stage)return {status:'unmatured',title:'未到观察日期，不评级。'};
- const value=row[c.key];if(value==null||!Number.isFinite(value))return {status:'unavailable',title:'当前无有效指标值，不评级。'};
+ const value=row[c.key];
+ if(value==null||(c.type!=='arpu'&&!Number.isFinite(value)))return {status:'unavailable',title:'当前无有效指标值，不评级。'};
  if((c.stage!=null&&row._age===c.stage)||(c.key==='installRegRate'&&row.date===nuISO(nuState.asOf)))return {status:'collecting',title:'观察日正在统计，暂不评级。'};
  const rule=nuReferenceRule(c);if(!rule)return {status:'pending',title:nuReferenceText(c)};
- const status=value<rule.low?'low':value>=rule.high?'high':'normal',label={low:'偏低',normal:'正常',high:'优秀'}[status];
+ const compare=c.type==='arpu'?nuDecimalUnits(value):value,low=c.type==='arpu'?nuDecimalUnits(rule.low):rule.low,high=c.type==='arpu'?nuDecimalUnits(rule.high):rule.high;
+ const status=compare<low?'low':compare>=high?'high':'normal',label={low:'偏低',normal:'正常',high:'优秀'}[status];
  return {status,label,title:label+' · '+nuReferenceText(c)};
 }
 function nuRatedCell(row,c,value){const rating=nuMetricRating(row,c);return ['low','high'].includes(rating.status)?`<span class="nu-rating nu-rating--${rating.status}" title="${nuEsc(rating.title)}">${value}<span class="sr-only">（${rating.label}）</span></span>`:value;}
@@ -506,7 +595,7 @@ function nuSelectDate(key){
  },100);
 }
 
-function nuCellValue(row,col){const v=row[col.key];if(v==null)return '-';if(col.type==='date')return row.date.replaceAll('-','/');if(col.type==='money')return nuUsd(v);if(col.type==='arpu')return '$'+v.toFixed(4);if(col.type==='rate')return nuPercent(v);return num(v);}
+function nuCellValue(row,col){const v=row[col.key];if(v==null)return '-';if(col.type==='date')return row.date.replaceAll('-','/');if(col.type==='money')return nuUsd(v);if(col.type==='arpu')return nuArpu(v);if(col.type==='rate')return nuPercent(v);return num(v);}
 function nuSetRange(days){const today=nuISO(new Date());$('nu-start').value=nuShift(today,-days);$('nu-end').value=today;nuState.quick=String(days);document.querySelectorAll('[data-quick]').forEach(b=>b.classList.toggle('is-active',b.dataset.quick===String(days)));nuUpdateRangeHint();}
 function nuUpdateRangeHint(){
  const start=$('nu-start').value,end=$('nu-end').value,days=nuAge(start,end);
@@ -518,7 +607,7 @@ function nuReadDraft(){return {start:$('nu-start').value,end:$('nu-end').value,.
 function nuMarkDirty(){nuState.dirty=true;$('nu-dirty').hidden=false;}
 function nuValidate(f,snapshot){if(!/^\d{4}-\d{2}-\d{2}$/.test(f.start)||!/^\d{4}-\d{2}-\d{2}$/.test(f.end))return '请选择完整的注册开始日期和结束日期。';if(f.start>f.end)return '注册开始日期不能晚于结束日期。';if(f.end>nuISO(snapshot))return '注册日期不能晚于统计日（今天）。';if(nuAge(f.start,f.end)>=1000)return '一次最多查询 1,000 个注册日期，请缩小范围。';return '';}
 function nuFilterText(f){return ['country','sex','source','channel','account'].filter(k=>f[k]!=='ALL').map(k=>NU_NAMES[k][f[k]]).join(' · ')||'所有国家 · 全部性别 / 来源 / 渠道 / 账户';}
-function nuRenderCards(){const s=nuSummary(nuState.rows,nuState.filters);const cards=[['安装人数',num(s.install),'仅日期 / 渠道 / 账户'],['注册人数',num(s.register),'所选注册日期范围'],['安装注册转化率',nuPercent(s.rate),s.rate==null?'当前筛选范围不适用':'注册合计 / 安装合计'],['统计日登录人数',num(s.asOfLoginCount),'所选批次今天打开 App'],['累计充值人数',num(s.totalRechargeCount),'注册日至今天 · 去重'],['累计充值金额',money(s.units),'注册日至今天 · 美元']];$('nu-kpis').innerHTML=cards.map(([label,value,sub],i)=>`<div class="nu-kpi ${i===3?'accent':''}"><label>${label}</label><strong class="nu-kpi-value">${value}</strong><small>${sub}</small></div>`).join('');$('nu-no-reg').hidden=s.register>0;}
+function nuRenderCards(){const s=nuSummary(nuState.rows,nuState.filters);const cards=[['安装人数',num(s.install),'仅日期 / 渠道 / 账户'],['注册人数',num(s.register),'所选注册日期范围'],['安装注册转化率',nuPercent(s.rate),s.rate==null?'当前筛选范围不适用':'注册合计 / 安装合计'],['统计日登录人数',num(s.asOfLoginCount),'所选批次今天打开 App'],['累计充值人数',num(s.totalRechargeCount),'注册日至今天 · 去重'],['累计充值金额',nuFormatUsdUnits(BigInt(s.units)),'注册日至今天 · 美元']];$('nu-kpis').innerHTML=cards.map(([label,value,sub],i)=>`<div class="nu-kpi ${i===3?'accent':''}"><label>${label}</label><strong class="nu-kpi-value">${value}</strong><small>${sub}</small></div>`).join('');$('nu-no-reg').hidden=s.register>0;}
 function nuChartSVG(){const rows=[...nuState.rows].reverse(),width=Math.max(260,Math.floor(($('nu-chart-box').clientWidth||1100))),H=230,L=width<500?46:58,R=18,T=18,B=40,pw=width-L-R,ph=H-T-B;const peak=Math.max(1,...rows.flatMap(r=>NU_SERIES.map(s=>r[s.key]))),rawStep=peak/4,base=10**Math.floor(Math.log10(rawStep)),step=([1,1.5,2,2.5,5,10].find(n=>n*base>=rawStep)||10)*base,max=step*4,x=i=>L+(rows.length===1?pw/2:i*pw/(rows.length-1)),y=v=>T+ph*(1-v/max),tickSkip=Math.max(1,Math.ceil(rows.length/(width<500?4:9)));let svg=`<svg viewBox="0 0 ${width} ${H}" role="group" aria-label="按注册日期展示安装、注册与统计日登录人数趋势"><title>新增与统计日活跃趋势</title><desc>日期点代表注册批次；统计日登录人数为这些用户在${nuISO(nuState.asOf)}当天的活跃。点击日期可定位明细。</desc>`;
  for(let i=0;i<=4;i++){const v=step*i,yy=y(v);svg+=`<line x1="${L}" x2="${width-R}" y1="${yy}" y2="${yy}" stroke="#e8eef2" stroke-dasharray="${i?'3 5':'none'}"/><text x="${L-10}" y="${yy+4}" text-anchor="end">${num(v)}</text>`;}svg+=`<text x="${L-10}" y="9" text-anchor="end" style="font-size:11px">人数</text>`;
  for(const s of NU_SERIES){if(nuState.hidden.has(s.key))continue;const points=rows.map((r,i)=>`${x(i)},${y(r[s.key])}`).join(' ');svg+=`<polyline points="${points}" stroke="${s.color}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" ${s.dash?'stroke-dasharray="5 4"':''} pointer-events="none"/>`;rows.forEach((r,i)=>{if(rows.length<=14||i%tickSkip===0||i===rows.length-1)svg+=`<circle cx="${x(i)}" cy="${y(r[s.key])}" r="3" fill="#fff" stroke="${s.color}" stroke-width="1.8" pointer-events="none"/>`;});}
@@ -529,10 +618,10 @@ function nuHideTip(){$('nu-tooltip').hidden=true;}
 function nuRender(){const p=sanoParts(nuState.asOf);$('nu-stat-day').textContent=p.date.replaceAll('-','/');$('nu-applied-filters').innerHTML=`<strong>${nuState.filters.start.replaceAll('-','/')} — ${nuState.filters.end.replaceAll('-','/')}</strong>　${nuFilterText(nuState.filters)}`;$('nu-updated').textContent=`数据截至 ${p.clock} · 演示快照`;$('nu-scope-note').innerHTML=nuState.rows[0]?.installRegRateApplicable?'安装数据仅支持安装日期、广告渠道和广告账户筛选。':'<strong>当前安装数未按国家 / 性别 / 主要来源筛选，安装注册转化率显示“-”。</strong>';nuRenderCards();nuRenderChart();nuRenderTable();}
 async function nuQuery(){if(nuState.busy)return;const snapshot=new Date(),f=nuReadDraft(),error=nuValidate(f,snapshot);$('nu-error').textContent=error;$('nu-error').hidden=!error;if(error)return;nuState.busy=true;$('nu-query').disabled=true;$('nu-query').textContent='查询中…';$('nu-export').disabled=true;try{await new Promise(resolve=>setTimeout(resolve,100));state.asOf=snapshot;nuState.filters=f;nuState.asOf=snapshot;nuState.rows=nuBuildRows(f,snapshot);nuState.selected=null;nuState.initialized=true;nuState.dirty=false;$('nu-dirty').hidden=true;nuHideTip();nuRender();$('nu-table-scroll').scrollLeft=0;$('nu-table-scroll').scrollTop=0;$('live-status').textContent=`新增用户查询完成，${nuState.rows.length}个注册日期，统计日${nuISO(snapshot)}。`;}catch(e){$('nu-error').textContent='演示数据计算失败，请重试。';$('nu-error').hidden=false;console.error(e);}finally{nuState.busy=false;$('nu-query').disabled=false;$('nu-query').textContent='查询数据';$('nu-export').disabled=false;}}
 function nuJump(group){const box=$('nu-table-scroll'),header=$('nu-head-'+group);if(group==='base')box.scrollTo({top:0,behavior:'smooth'});else if(header){const top=header.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop-56;box.scrollTo({top:Math.max(0,top),behavior:'smooth'});}document.querySelectorAll('[data-jump]').forEach(b=>b.classList.toggle('is-active',b.dataset.jump===group));}
-function nuCSV(){const columns=nuAllColumns(),filterKeys=['country','sex','source','channel','account'],header=['统计日','国家筛选','性别筛选','主要来源筛选','广告渠道筛选','广告账户筛选',...columns.map(c=>c.stage!=null?`D${c.stage} ${c.label}`:NU_TOTAL.includes(c)&&!c.key.startsWith('asOf')?'截至统计日 '+c.label:c.label)];const quote=v=>'"'+String(v).replaceAll('"','""')+'"';const records=nuState.rows.map(row=>[nuISO(nuState.asOf),...filterKeys.map(k=>NU_NAMES[k][nuState.filters[k]]),...columns.map(c=>{const v=row[c.key];if(v==null)return '-';if(c.type==='money')return v.toFixed(2);if(c.type==='arpu')return v.toFixed(4);if(c.type==='rate')return (v*100).toFixed(2)+'%';return v;})]);return '\ufeff'+[header,...records].map(r=>r.map(quote).join(',')).join('\r\n');}
+function nuCSV(){const columns=nuAllColumns(),filterKeys=['country','sex','source','channel','account'],header=['统计日','国家筛选','性别筛选','主要来源筛选','广告渠道筛选','广告账户筛选',...columns.map(c=>c.stage!=null?`D${c.stage} ${c.label}`:NU_TOTAL.includes(c)&&!c.key.startsWith('asOf')?'截至统计日 '+c.label:c.label)];const quote=v=>'"'+String(v).replaceAll('"','""')+'"';const records=nuState.rows.map(row=>[nuISO(nuState.asOf),...filterKeys.map(k=>NU_NAMES[k][nuState.filters[k]]),...columns.map(c=>{const v=row[c.key];if(v==null)return '-';if(c.type==='money'||c.type==='arpu')return v;if(c.type==='rate')return nuPercent(v);return v;})]);return '\ufeff'+[header,...records].map(r=>r.map(quote).join(',')).join('\r\n');}
 function nuExport(){if(!nuState.initialized||nuState.busy)return;const a=document.createElement('a'),url=URL.createObjectURL(new Blob([nuCSV()],{type:'text/csv;charset=utf-8'}));a.href=url;a.download=`SANO-新增用户-${nuState.filters.country}-${nuState.filters.start}-${nuState.filters.end}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast(`已导出当前查询的全部 ${nuState.rows.length} 个注册日期`);}
 function nuRules(){return `<div class="rule-list"><div class="rule"><strong>注册日期与统计日</strong>日期筛选选择注册批次，默认今天及前7天，共8个注册日期；其余快捷范围同样覆盖今天及前N天，共N+1个注册日期。统计日固定为每次查询时的当天，统一使用 Sano Time · UTC+8。统计日登录人数是每批用户在今天打开过App的去重人数。</div><div class="rule"><strong>汇总卡片</strong>安装、注册、统计日登录、累计充值人数和金额为所选注册批次的合计。安装注册转化率使用注册合计除以安装合计，不平均每日比例。</div><div class="rule"><strong>安装数据的筛选范围</strong>安装只支持日期、广告渠道、广告账户。国家、性别和主要来源不改变安装数；使用这些条件时，安装注册转化率显示“-”，图表中安装线仍为安装条件下的结果。</div><div class="rule"><strong>Dₙ 的时间口径</strong>登录人数、留存率只统计注册后第N天当天打开App的用户；充值人数、金额、充值率、ARPU和ARPPU累计统计注册日至第N天，包含首尾。D0为注册当天；未到期显示“-”，已到期真实零值为0。没有有效分母的比例显示“-”。</div><div class="rule"><strong>消费者充值与派生指标</strong>Google、Apple、用户三方使用实际支付美元；用户找币商充值按到账金币÷10,000折算美元。累计付费人数去重，付费率=人数÷注册人数，ARPU=累计金额÷注册人数，ARPPU=累计金额÷累计付费人数。</div><div class="rule"><strong>注册日至统计日累计分组</strong>前两项为统计日登录人数和统计日留存率，只统计查询当天；留存率=当天去重登录人数÷该批注册人数。后续充值指标累计至今天，不在D90截断。所有阶段都保留，切换日期范围不会隐藏D60或D90。</div><div class="rule"><strong>演示数据与导出</strong>本原型使用本地生成的演示用户、活跃与充值事件，不连接数据库或生产接口。国家、广告渠道和账户为示例。查询后卡片、图表、明细使用同一时间点；明细不分页，导出与详情包含完整指标；显示设置仅当前页面生效，刷新恢复全部。</div></div>`;}
-function nuBatchDetail(key){const row=nuState.rows.find(r=>r.date===key);if(!row)return;state.selected=null;$('detail-title').textContent=key.replaceAll('-','/')+' · 注册批次';$('detail-subtitle').textContent=`${nuFilterText(nuState.filters)} · 统计日 ${nuISO(nuState.asOf).replaceAll('-','/')} · Sano Time · UTC+8`;$('detail-body').innerHTML=`<div class="nu-batch-summary">${[['注册人数',num(row.register)],['统计日登录人数',num(row.asOfLoginCount)],['统计日留存率',nuPercent(row.asOfKeep)],['累计充值人数',num(row.totalRechargeCount)],['累计充值金额',nuUsd(row.totalRechargeAmount)]].map(([k,v])=>`<div><span>${k}</span><strong>${v}</strong></div>`).join('')}</div><div class="nu-dialog-table"><table><thead><tr><th>阶段</th><th>观察日期</th><th>登录人数</th><th>留存率</th><th>累计充值人数</th><th>累计充值金额</th><th>充值率</th><th>ARPU</th><th>ARPPU</th></tr></thead><tbody>${NU_STAGES.map(n=>`<tr><td class="stage-name">D${n}</td><td>${nuShift(row.date,n).replaceAll('-','/')}</td><td>${row[`day${n}LoginCount`]==null?'-':num(row[`day${n}LoginCount`])}</td><td>${n?nuPercent(row[`day${n}Keep`]):'-'}</td><td>${row[`day${n}Recharge`]==null?'-':num(row[`day${n}Recharge`])}</td><td>${nuUsd(row[`day${n}RechargeAmount`])}</td><td>${nuPercent(row[`day${n}RechargeRate`])}</td><td>${row[`day${n}ARPU`]==null?'-':'$'+row[`day${n}ARPU`].toFixed(4)}</td><td>${row[`day${n}ARPPU`]==null?'-':'$'+row[`day${n}ARPPU`].toFixed(4)}</td></tr>`).join('')}</tbody></table></div><p class="muted-note">统计日登录人数和留存率取查询当天，留存率=当天登录人数÷该批注册人数；Dₙ 登录取对应观察日。充值指标累计到各自Dₙ，未到期阶段显示“-”。</p>`;$('detail-dialog').showModal();}
+function nuBatchDetail(key){const row=nuState.rows.find(r=>r.date===key);if(!row)return;state.selected=null;$('detail-title').textContent=key.replaceAll('-','/')+' · 注册批次';$('detail-subtitle').textContent=`${nuFilterText(nuState.filters)} · 统计日 ${nuISO(nuState.asOf).replaceAll('-','/')} · Sano Time · UTC+8`;$('detail-body').innerHTML=`<div class="nu-batch-summary">${[['注册人数',num(row.register)],['统计日登录人数',num(row.asOfLoginCount)],['统计日留存率',nuPercent(row.asOfKeep)],['累计充值人数',num(row.totalRechargeCount)],['累计充值金额',nuUsd(row.totalRechargeAmount)]].map(([k,v])=>`<div><span>${k}</span><strong>${v}</strong></div>`).join('')}</div><div class="nu-dialog-table"><table><thead><tr><th>阶段</th><th>观察日期</th><th>登录人数</th><th>留存率</th><th>累计充值人数</th><th>累计充值金额</th><th>充值率</th><th>ARPU</th><th>ARPPU</th></tr></thead><tbody>${NU_STAGES.map(n=>`<tr><td class="stage-name">D${n}</td><td>${nuShift(row.date,n).replaceAll('-','/')}</td><td>${row[`day${n}LoginCount`]==null?'-':num(row[`day${n}LoginCount`])}</td><td>${n?nuPercent(row[`day${n}Keep`]):'-'}</td><td>${row[`day${n}Recharge`]==null?'-':num(row[`day${n}Recharge`])}</td><td>${nuUsd(row[`day${n}RechargeAmount`])}</td><td>${nuPercent(row[`day${n}RechargeRate`])}</td><td>${nuArpu(row[`day${n}ARPU`])}</td><td>${nuArpu(row[`day${n}ARPPU`])}</td></tr>`).join('')}</tbody></table></div><p class="muted-note">统计日登录人数和留存率取查询当天，留存率=当天登录人数÷该批注册人数；Dₙ 登录取对应观察日。充值指标累计到各自Dₙ，未到期阶段显示“-”。</p>`;$('detail-dialog').showModal();}
 window.showCurrentRules=function(){if(currentView==='new-users'){$('rules-title').textContent='新增用户看板 · 指标口径';$('rules-body').innerHTML=nuRules();$('rules-dialog').showModal();}else{$('rules-title').textContent='指标口径';showRules();}};
 function setSidebar(open){$('sidebar').classList.toggle('is-open',open);$('nav-mask').classList.toggle('is-open',open);$('menu-toggle').setAttribute('aria-expanded',String(open));}
 function setView(view){nuHideMetricTip();currentView=view==='new-users'?'new-users':'business';$('view-business').hidden=currentView!=='business';$('view-new-users').hidden=currentView!=='new-users';$('breadcrumb-current').textContent=currentView==='business'?'经营看板':'新增用户看板';document.querySelectorAll('[data-view]').forEach(b=>{if(b.dataset.view===currentView)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});document.title='SANO · '+(currentView==='business'?'经营看板':'新增用户看板');setSidebar(false);if(currentView==='new-users'){if(!nuState.initialized)nuQuery();else nuRenderChart();}else renderFromData();}
